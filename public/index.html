@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta
+    name="description"
+    content="Helsingin vaalipiirin vuoden 2023 eduskuntavaalien vaalikoneanalyysi ja poliittinen nelikenttä Ylen vaalikoneen aineistosta."
+  />
+  <title>Helsingin vaalipiirin eduskuntavaalit 2023 – arvokartta</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/vendor/plotly.min.js" defer></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Nelikentän asetukset ja suodattimet">
+      <div class="sidebar-header">
+        <h2 class="sidebar-title">Nelikentän asetukset</h2>
+      </div>
+
+      <section class="control-group" aria-labelledby="coord-mode-label">
+        <div id="coord-mode-label" class="control-label">Näytettävä koordinaatti:</div>
+        <div class="radio-group" role="radiogroup" aria-labelledby="coord-mode-label">
+          <label class="radio-option">
+            <input type="radio" name="coord-mode" value="hybrid" checked />
+            <span>Yhdistetty (Hybrid Score)</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="coord-mode" value="num" />
+            <span>Pelkkä numeerinen (X_num, Y_num)</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="coord-mode" value="qual" />
+            <span>Pelkkä laadullinen (X_qual, Y_qual)</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="control-group">
+        <div class="slider-header">
+          <label for="alpha-slider" class="control-label">Numeerisen datan painokerroin (α):</label>
+          <output id="alpha-value" for="alpha-slider" class="slider-value">0.60</output>
+        </div>
+        <input id="alpha-slider" type="range" min="0" max="1" step="0.05" value="0.6" />
+        <p class="control-hint">X_total = α · X_num + (1 − α) · X_qual</p>
+      </section>
+
+      <section class="control-group checkbox-stack">
+        <label class="check-option">
+          <input id="show-ellipses" type="checkbox" checked />
+          <span>Näytä puolueiden painopisteet ja luottamusellipsit</span>
+        </label>
+        <label class="check-option">
+          <input id="show-shifts" type="checkbox" checked />
+          <span>Näytä siirtymävektorit (Numeerinen → Laadullinen)</span>
+        </label>
+      </section>
+
+      <section class="control-group">
+        <div class="slider-header">
+          <label for="max-arrows-slider" class="control-label">Siirtymänuolten enimmäismäärä:</label>
+          <output id="max-arrows-value" for="max-arrows-slider" class="slider-value">35</output>
+        </div>
+        <input id="max-arrows-slider" type="range" min="5" max="120" step="5" value="35" />
+      </section>
+
+      <hr class="sidebar-divider" />
+
+      <div class="sidebar-header">
+        <h2 class="sidebar-title">Suodata ehdokkaita</h2>
+      </div>
+
+      <section class="control-group">
+        <div class="party-filter-header">
+          <span class="control-label">Puolueet:</span>
+          <div class="party-quick-actions">
+            <button type="button" id="btn-major-parties" class="link-btn">Pääpuolueet</button>
+            <button type="button" id="btn-all-parties" class="link-btn">Kaikki</button>
+            <button type="button" id="btn-clear-parties" class="link-btn">Tyhjennä</button>
+          </div>
+        </div>
+        <div id="party-pills" class="party-pills" role="group" aria-label="Puoluesuodatin"></div>
+      </section>
+
+      <section class="control-group checkbox-stack">
+        <label class="check-option">
+          <input id="only-with-text" type="checkbox" />
+          <span>Vain sanallisia perusteluita kirjoittaneet</span>
+        </label>
+        <label class="check-option">
+          <input id="only-incumbents" type="checkbox" />
+          <span>Vain nykyiset edustajat / valtuutetut</span>
+        </label>
+      </section>
+
+      <section class="control-group">
+        <label for="search-input" class="control-label">Hae ehdokkaan nimellä tai teemalla:</label>
+        <input
+          id="search-input"
+          type="search"
+          class="text-input"
+          placeholder="Esim. koulutus, ilmasto, nimi..."
+          autocomplete="off"
+        />
+      </section>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <h1>Helsingin vaalipiirin eduskuntavaalit 2023 – vaalikoneanalyysi ja poliittinen nelikenttä</h1>
+        <p class="page-subtitle">
+          Ylen vuoden 2023 eduskuntavaalikoneen (Helsingin vaalipiiri) kvantitatiivisten Likert-vastausten ja avoimien perusteluiden laadullisen analyysin yhdistävä arvokartta.
+        </p>
+      </header>
+
+      <section class="metrics-grid" aria-label="Yhteenvetomittarit">
+        <div class="metric-card">
+          <div class="metric-label">Suodatettuja ehdokkaita</div>
+          <div id="metric-count" class="metric-value">–</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Perusteluita antaneet</div>
+          <div id="metric-text-pct" class="metric-value">–</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Keskisiirtymä ||Δ||</div>
+          <div id="metric-shift" class="metric-value">–</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Suurin siirtymä (num. vs. laad.)</div>
+          <div id="metric-top-name" class="metric-value">–</div>
+          <div id="metric-top-delta" class="metric-delta"></div>
+        </div>
+      </section>
+
+      <div id="empty-alert" class="alert-box" hidden>
+        Valituilla suodattimilla ei löytynyt yhtään ehdokasta. Muuta suodattimia sivupalkista.
+      </div>
+
+      <section id="workspace-sections">
+        <div class="chart-card">
+          <div id="compass-plot" class="compass-plot" aria-label="Poliittinen nelikenttä">
+            <div class="loading-placeholder">Ladataan vuoden 2023 eduskuntavaaliaineistoa…</div>
+          </div>
+        </div>
+
+        <details class="disclosure-card" id="party-table-details">
+          <summary>Puolueiden keskiarvot ja numeroiden vs. tekstien erot</summary>
+          <div class="disclosure-body">
+            <p class="scale-caption" id="party-table-caption">
+              Asteikko: Talous -1 (vasemmisto) … +1 (oikeisto) · Arvot -1 (liberaali) … +1 (konservatiivi) · Keskisiirtymä kuvaa numerovastausten ja sanallisten perusteluiden keskimääräistä eroa.
+            </p>
+            <div class="guide-box">
+              <strong>Miten lukuja luetaan (esim. Talous +0.45):</strong>
+              Asteikko kulkee välillä <code>-1.00</code> … <code>+1.00</code>, jossa <code>0.00</code> on keskikohta.
+              Esimerkiksi <strong>+0.45</strong> tarkoittaa selkeää mutta ei äärimmäistä talousoikeistoa (noin puolivälissä keskustan ja äärimmäisen oikeiston välillä; vaalikoneen 1–5-asteikolla <code>+0.50</code> vastaa keskimäärin vastausta <em>"jokseenkin samaa mieltä"</em> oikeistolaisten talousväittämien kanssa).
+              Arvoakselilla miinusluku (esim. <code>-0.45</code>) kuvaa liberaalia ja plusluku (esim. <code>+0.45</code>) konservatiivista linjaa.<br />
+              <strong>Mitä kartan nuolet tarkoittavat:</strong>
+              Nuolen alkupää on ehdokkaan sijainti pelkkien 1–5-numerovastausten perusteella ja nuolen kärki paikka, johon avoimet sanalliset perustelut hänet vievät.
+              Pitkä nuoli kertoo, että tekstiperustelut painottavat eri suuntaan tai eri voimakkuudella kuin pelkät numerovalinnat; lyhyt nuoli tarkoittaa, että numerot ja tekstit ovat hyvin linjassa keskenään.
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="party-table-caption" class="table-wrapper">
+              <table class="summary-table">
+                <thead>
+                  <tr>
+                    <th scope="col" title="Puolueen lyhenne">Lyhenne</th>
+                    <th scope="col" title="Puolueen koko nimi">Puolue</th>
+                    <th scope="col" class="num" title="Suodatettujen ehdokkaiden lukumäärä">Ehdokkaita</th>
+                    <th scope="col" class="num" title="Osuus ehdokkaista, jotka ovat kirjoittaneet sanallisia perusteluita">Perusteluita (%)</th>
+                    <th scope="col" class="num" title="Pelkkien 1–5-numerovastausten talouslinja (-1 vasemmisto, +1 oikeisto)">Talous (numerot)</th>
+                    <th scope="col" class="num" title="Sanallisista perusteluista arvioitu talouslinja (-1 vasemmisto, +1 oikeisto)">Talous (tekstit)</th>
+                    <th scope="col" class="num" title="Kartalla käytetty yhdistetty talouskoordinaatti (-1 vasemmisto, +1 oikeisto)">Talous (kartalla)</th>
+                    <th scope="col" class="num" title="Pelkkien 1–5-numerovastausten arvolinja (-1 liberaali, +1 konservatiivi)">Arvot (numerot)</th>
+                    <th scope="col" class="num" title="Sanallisista perusteluista arvioitu arvolinja (-1 liberaali, +1 konservatiivi)">Arvot (tekstit)</th>
+                    <th scope="col" class="num" title="Kartalla käytetty yhdistetty arvokoordinaatti (-1 liberaali, +1 konservatiivi)">Arvot (kartalla)</th>
+                    <th scope="col" class="num" title="Keskimääräinen etäisyys numerovastausten ja sanallisten perusteluiden välillä">Keskisiirtymä</th>
+                  </tr>
+                </thead>
+                <tbody id="party-summary-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <hr class="section-divider" />
+
+        <section class="inspector-section" aria-labelledby="inspector-heading">
+          <div class="inspector-top">
+            <h2 id="inspector-heading" class="section-heading">Ehdokaskortti</h2>
+            <div class="candidate-select-wrap">
+              <label for="candidate-select" class="control-label">
+                Valitse ehdokas listasta tai klikkaa pistettä nelikentässä:
+              </label>
+              <select id="candidate-select" class="select-input"></select>
+            </div>
+          </div>
+
+          <div class="inspector-grid">
+            <div id="inspector-profile" class="inspector-col"></div>
+            <div id="inspector-quotes" class="inspector-col"></div>
+          </div>
+        </section>
+      </section>
+
+      <footer class="page-footer">
+        Aineisto: Yle Vaalikone – Eduskuntavaalit 2023 (Helsingin vaalipiiri, julkinen rajapinta).
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

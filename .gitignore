@@ -1,0 +1,24 @@
+# Python & virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS & editor
+.DS_Store
+
+# Firebase CLI caches & logs
+.firebase/
+firebase-debug.log*
+ui-debug.log*
+
+# Generated intermediate caches (reproducible via src/01..05)
+data/raw/
+data/llm_cache/
+data/processed/candidates_enriched.json
+public/vendor/
