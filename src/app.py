@@ -274,14 +274,16 @@ def build_compass_figure(
         sel = df[df["candidate_id"] == selected_candidate_id]
         if not sel.empty:
             r = sel.iloc[0]
+            sel_x = float(r["plot_x"])
             sel_y = float(r["plot_y"])
+            ax_offset = -75 if sel_x > 0.62 else (75 if sel_x < -0.62 else 0)
             fig.add_annotation(
-                x=float(r["plot_x"]),
+                x=sel_x,
                 y=sel_y,
                 text=f"<b>{r['full_name']} ({r['party_short']})</b>",
                 showarrow=True,
                 arrowhead=2,
-                ax=0,
+                ax=ax_offset,
                 ay=34 if sel_y > 0.72 else -34,
                 bgcolor="rgba(17, 24, 39, 0.90)",
                 font=dict(color="#FFFFFF", size=12),

@@ -1,0 +1,68 @@
+[
+  {
+    "candidate_id": 2027001,
+    "election_number": null,
+    "first_name": "Harri",
+    "last_name": "Juntunen 2027",
+    "full_name": "Harri Juntunen 2027",
+    "party_id": 9,
+    "party_short": "LIB",
+    "party_name": "Liberaalipuolue",
+    "party_color": "#F95900",
+    "age": null,
+    "gender": "",
+    "education": "",
+    "occupation": "2027 tavoiteprofiili (simuloitu)",
+    "political_experience": "2027 tavoiteprofiili (X=+0.90, Y=-0.90)",
+    "is_incumbent": false,
+    "self_reported_left_right": null,
+    "self_reported_lib_cons": null,
+    "election_promises": [
+      "Julkisen talouden tasapainottaminen ensisijaisesti menoja karsimalla ja verotusta keventämällä.",
+      "Yksilönvapauden, työperäisen maahanmuuton ja markkinaehtoisten ilmastoratkaisujen edistäminen."
+    ],
+    "municipality_pitch": "",
+    "life_values": "Taloudellinen vapaus, yksilönvapaus ja markkinaehtoinen ilmastopolitiikka",
+    "answers": {
+      "1": {"answer": 5, "explanation_fi": "Valtiontalous on tasapainotettava menoja karsimalla ja julkista sektoria tehostamalla, ei veroja korottamalla."},
+      "2": {"answer": 1, "explanation_fi": "Velkaantumisen kasvu on pysäytettävä priorisoimalla julkisia menoja."},
+      "3": {"answer": 1, "explanation_fi": "Pääomatuloverotusta ei tule kiristää; investoinnit ja yrittäjyys luovat kasvua."},
+      "5": {"answer": 5, "explanation_fi": "Ansiosidonnaisen porrastaminen ja keston lyhentäminen vahvistavat työn vastaanottamisen kannustimia."},
+      "6": {"answer": 5, "explanation_fi": "Sosiaaliturvan tulee kannustaa työntekoon ja omaan aktiivisuuteen."},
+      "16": {"answer": 5},
+      "28": {"answer": 5, "explanation_fi": "Saatavuusharkinta tulee poistaa kokonaan, jotta yritykset voivat rekrytoida osaajia vapaasti."},
+      "45": {"answer": 1},
+      "46": {"answer": 3},
+      "48": {"answer": 1},
+      "8": {"answer": 5, "explanation_fi": "Yksilönvapaus ja sääntelyyn perustuva päihdepolitiikka toimivat kieltolakia paremmin."},
+      "9": {"answer": 5, "explanation_fi": "Yhdenvertaisuus ja yksilön itsemääräämisoikeus ovat liberaalin yhteiskunnan perusta."},
+      "11": {"answer": 5, "explanation_fi": "Markkinoita vääristäviä maatalous- ja elinkeinotukia on vähennettävä."},
+      "12": {"answer": 1, "explanation_fi": "Haittoja vähentävä päihdepolitiikka säästää ihmishenkiä ja resursseja."},
+      "15": {"answer": 1},
+      "18": {"answer": 1},
+      "21": {"answer": 5},
+      "22": {"answer": 3},
+      "23": {"answer": 5},
+      "24": {"answer": 4, "explanation_fi": "Markkinaehtoiset päästöhinnoittelun ja puhtaan teknologian ratkaisut ovat tehokkain ilmastopolitiikan keino."},
+      "26": {"answer": 1},
+      "27": {"answer": 5, "explanation_fi": "Avoin työperäinen maahanmuutto on välttämätöntä Suomen kasvulle ja hyvinvoinnille."},
+      "40": {"answer": 1},
+      "90": {"answer": 5},
+      "91": {"answer": 5}
+    },
+    "qualitative_override": {
+      "x_qualitative_score": 0.9,
+      "y_qualitative_score": -0.9,
+      "helsinki_focus_themes": [
+        "Valtiontalous ja verotus",
+        "Yksilönvapaus ja yhdenvertaisuus",
+        "Markkinaehtoinen ilmastopolitiikka",
+        "Työperäinen maahanmuutto"
+      ],
+      "rhetorical_style": "Klassinen markkinaliberaali (2027 profiili)",
+      "contradictions_or_nuances": "Simuloitu 2027 tavoiteprofiili: numeeriset vastaukset (X=+0.90, Y=-0.90) ja sanalliset painotukset ovat täysin linjassa keskenään.",
+      "qualitative_summary": "Harri Juntunen 2027 (LIB) sijoittuu vahvasti oikeistoliberaaliin (oikea alanurkka) lohkoon (X=+0.90, Y=-0.90). Profiilissa yhdistyvät tiukka menokuri, kevyempi verotus ja työmarkkinoiden vapauttaminen vahvaan yksilönvapauteen, avoimeen työperäiseen maahanmuuttoon ja markkinaehtoisiin ilmastoratkaisuihin.",
+      "analysis_source": "custom_profile"
+    }
+  }
+]

@@ -424,6 +424,7 @@ function renderCompass(filtered) {
   // 4. Selected candidate callout pin (klikkaamalla nimeä valinta poistuu)
   const sel = filtered.find((c) => c.id === state.selectedCandidateId);
   if (sel) {
+    const axOffset = sel.plotX > 0.62 ? -75 : sel.plotX < -0.62 ? 75 : 0;
     annotations.push({
       name: "selected-candidate-pin",
       x: sel.plotX,
@@ -433,7 +434,7 @@ function renderCompass(filtered) {
       captureevents: true,
       showarrow: true,
       arrowhead: 2,
-      ax: 0,
+      ax: axOffset,
       ay: sel.plotY > 0.72 ? 34 : -34,
       bgcolor: "rgba(17, 24, 39, 0.92)",
       font: { color: "#FFFFFF", size: 12 },
@@ -985,7 +986,8 @@ async function init() {
     state.selectedParties = new Set(state.data.meta.default_parties);
     const initial = getFilteredCandidates();
     if (initial.length > 0) {
-      const best = [...initial].sort((a, b) => b.expl_count - a.expl_count)[0];
+      const featured = initial.find((c) => c.id === 2027001);
+      const best = featured || [...initial].sort((a, b) => b.expl_count - a.expl_count)[0];
       state.selectedCandidateId = best.id;
     }
     renderPartyPills();

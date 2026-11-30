@@ -11,6 +11,7 @@ from dataclasses import dataclass
 import json
 import logging
 from pathlib import Path
+import re
 from typing import Any, Dict, Iterable, List, Optional, Tuple, Union
 
 import numpy as np
@@ -273,9 +274,49 @@ def build_final_dataset(alpha: float = 0.6) -> pd.DataFrame:
 
     questions_path = RAW_DIR / "questions.json"
     raw_questions = None
+    questions_lookup: Dict[int, Dict[str, str]] = {}
     if questions_path.exists():
         with questions_path.open("r", encoding="utf-8") as f:
             raw_questions = json.load(f)
+        for cat in raw_questions:
+            cat_name = cat.get("name_fi") or "Yleinen"
+            for q in cat.get("questions", []):
+                qid = int(q["id"])
+                txt = re.sub(r"\s*\{\{.*?\}\}", "", q.get("text_fi") or "", flags=re.DOTALL)
+                questions_lookup[qid] = {
+                    "category": cat_name,
+                    "question_text": re.sub(r"\s+", " ", txt).strip() or f"Kysymys {qid}",
+                }
+
+    # Ladataan mahdolliset omat / simuloidut ehdokasprofiilit (esim. 2027 tavoiteprofiili)
+    custom_path = PROJECT_ROOT / "data" / "custom_candidates.json"
+    if custom_path.exists():
+        with custom_path.open("r", encoding="utf-8") as cf:
+            custom_cands: List[Dict[str, Any]] = json.load(cf)
+        existing_ids = {int(c["candidate_id"]) for c in enriched_candidates}
+        for cc in custom_cands:
+            if int(cc["candidate_id"]) in existing_ids:
+                continue
+            expl_by_theme: List[Dict[str, Any]] = []
+            for qid_str, ans_obj in (cc.get("answers") or {}).items():
+                if not isinstance(ans_obj, dict):
+                    continue
+                expl = (ans_obj.get("explanation_fi") or ans_obj.get("explanation") or "").strip()
+                if expl:
+                    qid_int = int(qid_str)
+                    q_meta = questions_lookup.get(qid_int, {"category": "Yleinen", "question_text": f"Kysymys {qid_int}"})
+                    expl_by_theme.append(
+                        {
+                            "question_id": qid_int,
+                            "category": q_meta["category"],
+                            "question_text": q_meta["question_text"],
+                            "answer": ans_obj.get("answer"),
+                            "explanation": expl,
+                        }
+                    )
+            cc_copy = dict(cc)
+            cc_copy.setdefault("explanations_by_theme", expl_by_theme)
+            enriched_candidates.append(cc_copy)
 
     mappings = build_question_mappings_from_raw(raw_questions)
 
@@ -287,10 +328,10 @@ def build_final_dataset(alpha: float = 0.6) -> pd.DataFrame:
         expl_count = count_open_explanations(raw_answers)
         has_explanations = expl_count > 0
 
-        # Lataa laadullinen analyysi välimuistista
+        # Lataa laadullinen analyysi joko suoraan profiilin override-kentästä tai LLM-välimuistista
+        qual_data: Optional[Dict[str, Any]] = cand.get("qualitative_override")
         llm_cache_file = LLM_CACHE_DIR / f"{cid}.json"
-        qual_data: Optional[Dict[str, Any]] = None
-        if llm_cache_file.exists():
+        if qual_data is None and llm_cache_file.exists():
             try:
                 with llm_cache_file.open("r", encoding="utf-8") as lf:
                     qual_data = json.load(lf)
