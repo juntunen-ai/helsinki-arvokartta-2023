@@ -1,15 +1,18 @@
 /**
- * Liberaali vaalikone (Malli A) – Web-moduuli Firebase Hostingiin & Cloud Firestoreen.
+ * Liberaali vaalikone (Malli A) – Web-moduuli Firebase Hostingiin, Firebase AI Logiciin & Cloud Firestoreen.
  *
  * Hybridimalli (20 pääkysymystä × 2 jatkokysymystä):
  * - Jatkokysymys 1 (vakioitu): täsmälleen sama kaikille vastaajille (vertailukelpoisuus & tasapuolisuus).
- * - Jatkokysymys 2 (adaptiivinen): perustuu vastaajan 1–6-valintaan, perusteluun ja 1. jatkovastaukseen
- *   (toimii suoraan selaimessa + tukee halutessa käyttäjän omaa Gemini API -avainta ilman palvelintallennusta).
- * - Sokea rubriikkipisteytys: arvioi vastaukset ilman nimeä tai puoluetta ja sijoittaa tuloksen
- *   Helsingin 2023 nelikentälle epävarmuussäteen ja lähimpien ehdokkaiden kanssa.
+ * - Jatkokysymys 2 (adaptiivinen): live-Gemini-kielimalli (Firebase AI Logic) räätälöi neutraalin
+ *   jatkokysymyksen vastaajan 1–6-valinnan, perustelun ja 1. jatkovastauksen pohjalta (automaattinen
+ *   varamoottori jos yhteys tai kiintiö katkeaa).
+ * - Sokea rubriikkipisteytys: Firebase AI Logic (Gemini) arvioi vastaukset ilman nimeä tai puoluetta
+ *   ja sijoittaa tuloksen Helsingin 2023 nelikentälle epävarmuussäteen ja lähimpien ehdokkaiden kanssa.
  * - Nimetön Firestore-tallennus (`anonymous_submissions`): tallentaa vastaukset ja pisteet täysin
  *   nimettömänä tilastollista analyysia varten (tiukka write-once-sääntö, ei PII-kenttiä).
  */
+
+const FIREBASE_SDK_VERSION = "13.4.0";
 
 const FIREBASE_WEB_CONFIG = {
   projectId: "helsinki-arvokartta-2023",
@@ -20,37 +23,59 @@ const FIREBASE_WEB_CONFIG = {
   messagingSenderId: "640443091094",
 };
 
+// Aseta Firebase Console > App Check > reCAPTCHA Enterprise site key tähän kun App Check otetaan käyttöön.
+const FIREBASE_APP_CHECK_RECAPTCHA_SITE_KEY = "";
+
+// Firebase AI Logic -tuetut mallit (Gemini Developer API, ei vaadi laskutusta)
+const AI_LOGIC_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
+
 const VALID_QUESTION_IDS = new Set([
   "E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "E9", "E10",
   "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "V9", "V10",
 ]);
 
-let firestoreClientPromise = null;
+let firebaseServicesPromise = null;
 
-async function getFirestoreClient() {
-  if (!firestoreClientPromise) {
-    firestoreClientPromise = (async () => {
-      const [appMod, fsMod] = await Promise.all([
-        import("https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js"),
-        import("https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js"),
+async function getFirebaseServices() {
+  if (!firebaseServicesPromise) {
+    firebaseServicesPromise = (async () => {
+      const base = `https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}`;
+      const [appMod, fsMod, aiMod] = await Promise.all([
+        import(`${base}/firebase-app.js`),
+        import(`${base}/firebase-firestore.js`),
+        import(`${base}/firebase-ai.js`),
       ]);
       const app = appMod.getApps().length > 0
         ? appMod.getApps()[0]
         : appMod.initializeApp(FIREBASE_WEB_CONFIG);
+
+      if (FIREBASE_APP_CHECK_RECAPTCHA_SITE_KEY) {
+        const appCheckMod = await import(`${base}/firebase-app-check.js`);
+        appCheckMod.initializeAppCheck(app, {
+          provider: new appCheckMod.ReCaptchaEnterpriseProvider(FIREBASE_APP_CHECK_RECAPTCHA_SITE_KEY),
+          isTokenAutoRefreshEnabled: true,
+        });
+      }
+
       const db = fsMod.getFirestore(app);
+      const ai = aiMod.getAI(app, { backend: new aiMod.GoogleAIBackend() });
+
       return {
+        app,
         db,
+        ai,
         collection: fsMod.collection,
         addDoc: fsMod.addDoc,
         serverTimestamp: fsMod.serverTimestamp,
+        getGenerativeModel: aiMod.getGenerativeModel,
+        Schema: aiMod.Schema,
       };
     })();
   }
-  return firestoreClientPromise;
+  return firebaseServicesPromise;
 }
 
 const STORAGE_KEY = "vaalikone_v2_records_v1";
-const GEMINI_KEY_STORAGE = "vaalikone_v2_gemini_key_session";
 
 const LIKERT_6_LABELS = {
   1: "1 – Täysin eri mieltä",
@@ -164,27 +189,9 @@ function persistRecords() {
   }
 }
 
-function getSessionGeminiKey() {
-  try {
-    return (sessionStorage.getItem(GEMINI_KEY_STORAGE) || "").trim();
-  } catch {
-    return "";
-  }
-}
-
-function setSessionGeminiKey(key) {
-  try {
-    const cleaned = (key || "").trim();
-    if (cleaned) sessionStorage.setItem(GEMINI_KEY_STORAGE, cleaned);
-    else sessionStorage.removeItem(GEMINI_KEY_STORAGE);
-  } catch {
-    // ignore
-  }
-}
-
 /**
- * Luo neutraalin, vastaukseen aidosti reagoivan 2. jatkokysymyksen paikallisesti,
- * kun live Gemini API -avainta ei ole syötetty (0-konfiguraatio kaikille kävijöille).
+ * Luo neutraalin, vastaukseen reagoivan 2. jatkokysymyksen paikallisesti varamoottorina,
+ * jos Firebase AI Logic (Gemini) ei ole tilapäisesti tavoitettavissa.
  */
 function generateLocalAdaptiveFollowup2(q, likertAnswer, initialExplanation, followup1Answer) {
   const agrees = Number(likertAnswer) >= 4;
@@ -193,7 +200,6 @@ function generateLocalAdaptiveFollowup2(q, likertAnswer, initialExplanation, fol
     ? `Valitsit kannan "${LIKERT_6_LABELS[likertAnswer]}" (väitteen puolesta)`
     : `Valitsit kannan "${LIKERT_6_LABELS[likertAnswer]}" (väitettä vastaan)`;
 
-  // Poimitaan vastaajan tekstistä ytimekäs avainkatkelma neutraaliin viittaukseen
   let refSnippet = "";
   if (combined.length >= 16) {
     const firstSentence = combined.split(/[.!?\n]/)[0].trim();
@@ -207,9 +213,7 @@ function generateLocalAdaptiveFollowup2(q, likertAnswer, initialExplanation, fol
 }
 
 async function generateAdaptiveFollowup2(q, likertAnswer, initialExplanation, followup1Question, followup1Answer) {
-  const apiKey = getSessionGeminiKey();
-  if (apiKey) {
-    const prompt = `PÄÄVÄITE (${q.id}, ${q.subdimension}):
+  const prompt = `PÄÄVÄITE (${q.id}, ${q.subdimension}):
 "${q.statement}"
 Keskeinen jännite: ${q.tradeoff_hint}
 
@@ -220,32 +224,44 @@ VAKIOITU JATKOKYSYMYS 1: "${followup1Question}"
 VASTAAJAN VASTAUS 1: "${followup1Answer || "(ei vastausta)"}"
 
 TEHTÄVÄ:
-Esitä JATKOKYSYMYS 2 (steelman_stress_test): Esitä neutraalisti ja rakentavasti vahvin asiallinen vastanäkökulma tai reunaehto vastaajan kannalle, viittaa lyhyesti hänen äskeisiin vastauksiinsa, ja kysy missä hänen kipurajansa menee. Palauta JSON: {"question_text": "...", "internal_probe_goal": "..."}`;
+Esitä JATKOKYSYMYS 2 (steelman_stress_test): Esitä neutraalisti ja rakentavasti vahvin asiallinen vastanäkökulma tai reunaehto vastaajan kannalle, viittaa lyhyesti hänen äskeisiin vastauksiinsa, ja kysy missä hänen kipurajansa menee.`;
 
-    try {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const resp = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: NEUTRAL_INTERVIEWER_SYSTEM_PROMPT }] },
-          contents: [{ role: "user", parts: [{ text: prompt }] }],
+  try {
+    const { ai, getGenerativeModel, Schema } = await getFirebaseServices();
+    const responseSchema = Schema.object({
+      properties: {
+        question_text: Schema.string({
+          description: "Ytimekäs, täysin neutraali suomenkielinen jatkokysymys (1–2 lausetta, ei moralisointia).",
+        }),
+        internal_probe_goal: Schema.string({
+          description: "Lyhyt sisäinen kuvaus kipurajasta tai nyanssista.",
+        }),
+      },
+    });
+
+    for (const modelName of AI_LOGIC_MODELS) {
+      try {
+        const model = getGenerativeModel(ai, {
+          model: modelName,
+          systemInstruction: NEUTRAL_INTERVIEWER_SYSTEM_PROMPT,
           generationConfig: {
             temperature: 0.0,
+            maxOutputTokens: 320,
             responseMimeType: "application/json",
+            responseSchema,
           },
-        }),
-      });
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const data = await resp.json();
-      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-      const parsed = JSON.parse(rawText);
-      if (parsed?.question_text && parsed.question_text.trim().length >= 15) {
-        return { question_text: parsed.question_text.trim(), source: "gemini" };
+        });
+        const result = await model.generateContent(prompt);
+        const parsed = JSON.parse(result.response.text());
+        if (parsed?.question_text && parsed.question_text.trim().length >= 15) {
+          return { question_text: parsed.question_text.trim(), source: "gemini" };
+        }
+      } catch (modelErr) {
+        console.warn(`Firebase AI Logic (${modelName}) jatkokysymys epäonnistui:`, modelErr);
       }
-    } catch (err) {
-      console.warn("Gemini API -jatkokysymys epäonnistui, käytetään paikallista adaptiivista moottoria:", err);
     }
+  } catch (err) {
+    console.warn("Firebase AI Logic -alustus epäonnistui, käytetään paikallista varamoottoria:", err);
   }
 
   return {
@@ -398,8 +414,7 @@ function buildBlindTranscript(records) {
 
 async function scoreInterviewBlind(records, alpha) {
   const local = scoreLocalBlind(records, alpha);
-  const apiKey = getSessionGeminiKey();
-  if (!apiKey || records.length === 0) return local;
+  if (records.length === 0) return local;
 
   const transcript = buildBlindTranscript(records);
   const prompt = `Arvioi seuraava täysin anonyymi haastattelutranskripti rubriikkien perusteella.
@@ -416,82 +431,82 @@ TRANSKRIPTI:
 ${transcript}`;
 
   try {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const resp = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: BLIND_SCORER_SYSTEM_PROMPT }] },
-        contents: [{ role: "user", parts: [{ text: prompt }] }],
-        generationConfig: {
-          temperature: 0.1,
-          responseMimeType: "application/json",
-        },
-      }),
-    });
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    const data = await resp.json();
-    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-    const parsed = JSON.parse(rawText);
-    if (!Array.isArray(parsed?.question_scores) || parsed.question_scores.length === 0) {
-      return local;
-    }
+    const { ai, getGenerativeModel } = await getFirebaseServices();
+    for (const modelName of AI_LOGIC_MODELS) {
+      try {
+        const model = getGenerativeModel(ai, {
+          model: modelName,
+          systemInstruction: BLIND_SCORER_SYSTEM_PROMPT,
+          generationConfig: {
+            temperature: 0.1,
+            responseMimeType: "application/json",
+          },
+        });
+        const result = await model.generateContent(prompt);
+        const parsed = JSON.parse(result.response.text());
+        if (!Array.isArray(parsed?.question_scores) || parsed.question_scores.length === 0) {
+          continue;
+        }
 
-    let xQualSum = 0, xQualW = 0, yQualSum = 0, yQualW = 0;
-    const validScores = [];
-    for (const qs of parsed.question_scores) {
-      const q = v2State.questionsById[qs.question_id];
-      if (!q) continue;
-      const sc = clamp(Number(qs.qualitative_score) || 0, -1, 1);
-      validScores.push({
-        question_id: q.id,
-        axis: q.axis,
-        subdimension: q.subdimension,
-        qualitative_score: Number(sc.toFixed(3)),
-        concreteness: clamp(Number(qs.concreteness) || 50, 0, 100),
-        consistency_with_number: clamp(Number(qs.consistency_with_number) || 75, 0, 100),
-        uncertainty: clamp(Number(qs.uncertainty) || 0.2, 0.05, 0.55),
-        supporting_quote: String(qs.supporting_quote || ""),
-        rationale: String(qs.rationale || ""),
-      });
-      if (q.axis === "X") {
-        xQualSum += sc * q.weight;
-        xQualW += q.weight;
-      } else {
-        yQualSum += sc * q.weight;
-        yQualW += q.weight;
+        let xQualSum = 0, xQualW = 0, yQualSum = 0, yQualW = 0;
+        const validScores = [];
+        for (const qs of parsed.question_scores) {
+          const q = v2State.questionsById[qs.question_id];
+          if (!q) continue;
+          const sc = clamp(Number(qs.qualitative_score) || 0, -1, 1);
+          validScores.push({
+            question_id: q.id,
+            axis: q.axis,
+            subdimension: q.subdimension,
+            qualitative_score: Number(sc.toFixed(3)),
+            concreteness: clamp(Number(qs.concreteness) || 50, 0, 100),
+            consistency_with_number: clamp(Number(qs.consistency_with_number) || 75, 0, 100),
+            uncertainty: clamp(Number(qs.uncertainty) || 0.2, 0.05, 0.55),
+            supporting_quote: String(qs.supporting_quote || ""),
+            rationale: String(qs.rationale || ""),
+          });
+          if (q.axis === "X") {
+            xQualSum += sc * q.weight;
+            xQualW += q.weight;
+          } else {
+            yQualSum += sc * q.weight;
+            yQualW += q.weight;
+          }
+        }
+
+        if (validScores.length === 0) continue;
+        const xQual = xQualW > 0 ? clamp(xQualSum / xQualW) : local.x_num;
+        const yQual = yQualW > 0 ? clamp(yQualSum / yQualW) : local.y_num;
+        const xTotal = clamp(alpha * local.x_num + (1 - alpha) * xQual);
+        const yTotal = clamp(alpha * local.y_num + (1 - alpha) * yQual);
+        const avgConcrete = validScores.reduce((a, s) => a + s.concreteness, 0) / validScores.length;
+        const avgConsist = validScores.reduce((a, s) => a + s.consistency_with_number, 0) / validScores.length;
+        const coveragePenalty = Math.max(0, 1 - records.length / Math.max(1, v2State.questions.length)) * 0.22;
+        const avgUnc = validScores.reduce((a, s) => a + s.uncertainty, 0) / validScores.length;
+
+        return {
+          ...local,
+          x_qual: Number(xQual.toFixed(4)),
+          y_qual: Number(yQual.toFixed(4)),
+          x_total: Number(xTotal.toFixed(4)),
+          y_total: Number(yTotal.toFixed(4)),
+          shift_distance: Number(Math.hypot(xQual - local.x_num, yQual - local.y_num).toFixed(4)),
+          concreteness_score: Number(avgConcrete.toFixed(1)),
+          consistency_score: Number(avgConsist.toFixed(1)),
+          uncertainty_radius: Number(clamp(avgUnc + coveragePenalty, 0.06, 0.55).toFixed(4)),
+          rhetorical_style: String(parsed.rhetorical_style || local.rhetorical_style),
+          qualitative_summary: String(parsed.qualitative_summary || local.qualitative_summary),
+          scoring_source: "gemini_blind_llm",
+          question_scores: validScores,
+        };
+      } catch (modelErr) {
+        console.warn(`Firebase AI Logic (${modelName}) sokea pisteytys epäonnistui:`, modelErr);
       }
     }
-
-    if (validScores.length === 0) return local;
-    const xQual = xQualW > 0 ? clamp(xQualSum / xQualW) : local.x_num;
-    const yQual = yQualW > 0 ? clamp(yQualSum / yQualW) : local.y_num;
-    const xTotal = clamp(alpha * local.x_num + (1 - alpha) * xQual);
-    const yTotal = clamp(alpha * local.y_num + (1 - alpha) * yQual);
-    const avgConcrete = validScores.reduce((a, s) => a + s.concreteness, 0) / validScores.length;
-    const avgConsist = validScores.reduce((a, s) => a + s.consistency_with_number, 0) / validScores.length;
-    const coveragePenalty = Math.max(0, 1 - records.length / Math.max(1, v2State.questions.length)) * 0.22;
-    const avgUnc = validScores.reduce((a, s) => a + s.uncertainty, 0) / validScores.length;
-
-    return {
-      ...local,
-      x_qual: Number(xQual.toFixed(4)),
-      y_qual: Number(yQual.toFixed(4)),
-      x_total: Number(xTotal.toFixed(4)),
-      y_total: Number(yTotal.toFixed(4)),
-      shift_distance: Number(Math.hypot(xQual - local.x_num, yQual - local.y_num).toFixed(4)),
-      concreteness_score: Number(avgConcrete.toFixed(1)),
-      consistency_score: Number(avgConsist.toFixed(1)),
-      uncertainty_radius: Number(clamp(avgUnc + coveragePenalty, 0.06, 0.55).toFixed(4)),
-      rhetorical_style: String(parsed.rhetorical_style || local.rhetorical_style),
-      qualitative_summary: String(parsed.qualitative_summary || local.qualitative_summary),
-      scoring_source: "gemini_blind_llm",
-      question_scores: validScores,
-    };
   } catch (err) {
-    console.warn("Gemini sokea pisteytys epäonnistui, käytetään paikallista sokeaa rubriikkimoottoria:", err);
-    return local;
+    console.warn("Firebase AI Logic sokea pisteytys epäonnistui, käytetään paikallista sokeaa rubriikkimoottoria:", err);
   }
+  return local;
 }
 
 function getCurrentQuestion() {
@@ -609,7 +624,7 @@ function renderInterviewCard() {
     f2Container.hidden = !hasF2;
     if (hasF2) {
       const srcTxt = existing.followup_2_source === "gemini"
-        ? "Jatkokysymys 2 (Adaptiivinen · live Gemini API):"
+        ? "Jatkokysymys 2 (Adaptiivinen · live Gemini -kielimalli):"
         : "Jatkokysymys 2 (Adaptiivinen · vastauksesi pohjalta):";
       if (f2LabelEl) f2LabelEl.textContent = srcTxt;
       if (f2TextEl) f2TextEl.textContent = existing.followup_2_question;
@@ -735,7 +750,7 @@ async function saveAnonymousSubmissionToFirestore(records, assessment) {
 
   setDbStatus("Tallennetaan nimetöntä vastausta tietokantaan analyysia varten…", "info");
   try {
-    const { db, collection, addDoc, serverTimestamp } = await getFirestoreClient();
+    const { db, collection, addDoc, serverTimestamp } = await getFirebaseServices();
     const payload = buildAnonymousSubmissionPayload(records, assessment, serverTimestamp);
     if (!payload) return;
     await addDoc(collection(db, "anonymous_submissions"), payload);
@@ -1034,23 +1049,6 @@ function bindV2Events() {
     v2State.alpha = parseFloat(e.target.value);
     if (alphaOut) alphaOut.textContent = v2State.alpha.toFixed(2);
   });
-
-  const keyInput = document.getElementById("v2-gemini-key");
-  const keyStatus = document.getElementById("v2-gemini-key-status");
-  if (keyInput) {
-    keyInput.value = getSessionGeminiKey();
-    if (keyStatus && keyInput.value) {
-      keyStatus.textContent = "Oma Gemini API -avain aktiivinen tässä selainistunnossa.";
-    }
-    keyInput.addEventListener("change", (e) => {
-      setSessionGeminiKey(e.target.value);
-      if (keyStatus) {
-        keyStatus.textContent = e.target.value.trim()
-          ? "Oma Gemini API -avain tallennettu vain tämän selainistunnon muistiin."
-          : "Ei omaa avainta — käytössä paikallinen adaptiivinen & sokea rubriikkimoottori.";
-      }
-    });
-  }
 
   document.getElementById("v2-gen-f2-btn")?.addEventListener("click", async () => {
     const q = getCurrentQuestion();

@@ -1130,32 +1130,6 @@ input[type="range"]:disabled {
   color: var(--text-primary);
 }
 
-.v2-api-details {
-  background: #ffffff;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius);
-  padding: 0.55rem 0.9rem;
-  font-size: 0.84rem;
-  color: var(--text-secondary);
-}
-
-.v2-api-details summary {
-  cursor: pointer;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.v2-api-body {
-  margin-top: 0.7rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.v2-key-input {
-  max-width: 460px;
-}
-
 .v2-chips-bar {
   margin-top: 0.1rem;
 }
