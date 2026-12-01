@@ -1,4 +1,11 @@
-"""Adaptiivinen 2 jatkokysymyksen haastattelumoottori (Malli A) neutraaleilla suojakaiteilla."""
+"""Hybridi 2 jatkokysymyksen haastattelumoottori (Malli A) neutraaleilla suojakaiteilla.
+
+Rakenne jokaisessa 20 pääkysymyksessä:
+- Jatkokysymys 1 (standardized): Täsmälleen sama, ennalta lukittu jatkokysymys kaikille vastaajille
+  tasapuolisuuden ja suoran vertailukelpoisuuden varmistamiseksi.
+- Jatkokysymys 2 (adaptive): Kielimallin neutraalisti räätälöimä stressitesti vastaajan oman
+  numerovalinnan, perustelun ja 1. jatkovastauksen pohjalta.
+"""
 
 from __future__ import annotations
 
@@ -34,9 +41,9 @@ class _GeminiFollowupPayload(BaseModel):
 
 
 class FollowupQuestion(BaseModel):
-    """Kielimallin generoima jäsennelty jatkokysymys."""
+    """Jäsennelty jatkokysymys (vaihe 1 = kaikille sama vakioitu, vaihe 2 = adaptiivinen)."""
 
-    step: int = Field(..., ge=1, le=2, description="1 = konkretia & hintalappu, 2 = vastanäkökulman stressitesti.")
+    step: int = Field(..., ge=1, le=2, description="1 = kaikille sama vakioitu konkretiakysymys, 2 = adaptiivinen stressitesti.")
     followup_type: Literal["mechanism_tradeoff", "steelman_stress_test"]
     question_text: str = Field(
         ...,
@@ -48,9 +55,9 @@ class FollowupQuestion(BaseModel):
         ...,
         description="Lyhyt sisäinen kuvaus siitä, mitä nyanssia tai kipurajaa kysymys selvittää (auditointia varten).",
     )
-    source: Literal["llm", "fallback"] = Field(
-        default="llm",
-        description="Käytettiinkö live-kielimallia vai determinististä varakysymystä.",
+    source: Literal["standardized", "llm", "fallback"] = Field(
+        default="standardized",
+        description="standardized = kaikille sama vakioitu kysymys; llm = adaptiivinen kielimalli; fallback = varakysymys.",
     )
 
 
@@ -133,7 +140,7 @@ def generate_followup(
     use_llm: bool = True,
     model_name: Optional[str] = None,
 ) -> FollowupQuestion:
-    """Generoi joko 1. tai 2. adaptiivisen jatkokysymyksen Gemini API:lla tai varakysymyksellä."""
+    """Palauttaa jatkokysymyksen 1 (kaikille täsmälleen sama vakioitu) tai 2 (adaptiivinen LLM)."""
     if question_id not in QUESTIONS_BY_ID:
         raise ValueError(f"Tuntematon kysymys-ID: {question_id}")
     question = QUESTIONS_BY_ID[question_id]
@@ -141,16 +148,29 @@ def generate_followup(
         "mechanism_tradeoff" if step == 1 else "steelman_stress_test"
     )
 
+    # Jatkokysymys 1 on aina täsmälleen sama vakioitu kysymys kaikille vastaajille
+    # (ei live-variaatiota), jotta vastausten vertailukelpoisuus ja tasapuolisuus on 100 %.
+    if step == 1:
+        return FollowupQuestion(
+            step=1,
+            followup_type="mechanism_tradeoff",
+            question_text=question.fallback_followup_1,
+            internal_probe_goal=f"Vakioitu konkretia- ja priorisointikysymys (sama kaikille) teemassa {question.subdimension}",
+            source="standardized",
+        )
+
+    # Jatkokysymys 2 on adaptiivinen: kielimalli räätälöi neutraalin stressitestin
+    # vastaajan 1–6-valinnan, perustelun ja 1. jatkovastauksen pohjalta.
     client = _get_gemini_client() if use_llm else None
     active_model = model_name or os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip()
 
     if client is not None:
         prompt = _build_followup_prompt(
             question=question,
-            step=step,
+            step=2,
             likert_answer=likert_answer,
             initial_explanation=initial_explanation,
-            followup_1_question=followup_1_question,
+            followup_1_question=followup_1_question or question.fallback_followup_1,
             followup_1_answer=followup_1_answer,
         )
         try:
@@ -161,31 +181,25 @@ def generate_followup(
                     system_instruction=NEUTRAL_INTERVIEWER_SYSTEM_PROMPT,
                     response_mime_type="application/json",
                     response_schema=_GeminiFollowupPayload,
-                    temperature=0.3,
+                    temperature=0.0,
                 ),
             )
             parsed = json.loads(resp.text)
             return FollowupQuestion(
-                step=step,
-                followup_type=expected_type,
+                step=2,
+                followup_type="steelman_stress_test",
                 question_text=parsed["question_text"],
                 internal_probe_goal=parsed["internal_probe_goal"],
                 source="llm",
             )
         except Exception as exc:
-            logger.warning("Jatkokysymyksen LLM-generointi epäonnistui (%s), käytetään varakysymystä.", exc)
+            logger.warning("Adaptiivisen jatkokysymyksen 2 LLM-generointi epäonnistui (%s), käytetään varakysymystä.", exc)
 
-    # Laadukas deterministinen varakysymys (toimii myös ilman API-avainta tai kiintiön täyttyessä)
-    fallback_text = question.fallback_followup_1 if step == 1 else question.fallback_followup_2
-    probe_goal = (
-        f"Konkretia ja priorisointi teemassa {question.subdimension}"
-        if step == 1
-        else f"Vastanäkökulman ja kipurajan testaus teemassa {question.subdimension}"
-    )
+    # Deterministinen varakysymys jatkokysymykselle 2 (jos API-avain puuttuu tai kiintiö täynnä)
     return FollowupQuestion(
-        step=step,
+        step=2,
         followup_type=expected_type,
-        question_text=fallback_text,
-        internal_probe_goal=probe_goal,
+        question_text=question.fallback_followup_2,
+        internal_probe_goal=f"Vastanäkökulman ja kipurajan testaus teemassa {question.subdimension}",
         source="fallback",
     )

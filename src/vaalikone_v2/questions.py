@@ -520,7 +520,11 @@ def export_questions_json(path: Path) -> Path:
     """Tallentaa Malli A:n 20 kysymyksen pankin JSON-muodossa jatkokäyttöä (esim. Firestore / web) varten."""
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
-        "version": "2.0-malli-a-20q",
+        "version": "2.0-malli-a-20q-hybrid",
+        "followup_policy": {
+            "followup_1": "standardized_identical_for_all",
+            "followup_2": "adaptive_llm_based_on_answers",
+        },
         "scale": {"min": 1, "max": 6, "labels": LIKERT_6_LABELS},
         "questions": [asdict(q) for q in CORE_QUESTIONS_MALLI_A],
     }

@@ -56,9 +56,19 @@ def test_scale_likert_6_bounds_and_symmetry():
     assert scale_likert_6(None, +1) is None
 
 
+def test_followup_1_is_strictly_identical_for_all_respondents():
+    """Jatkokysymys 1 on täsmälleen sama vakioitu kysymys kaikille vastaajille kannasta ja perustelusta riippumatta."""
+    for q in CORE_QUESTIONS_MALLI_A:
+        f1_a = generate_followup(q.id, step=1, likert_answer=1, initial_explanation="Täysin eri mieltä, julkinen ensin.", use_llm=True)
+        f1_b = generate_followup(q.id, step=1, likert_answer=6, initial_explanation="Täysin samaa mieltä, markkinat ensin.", use_llm=True)
+        assert f1_a.source == "standardized"
+        assert f1_b.source == "standardized"
+        assert f1_a.question_text == f1_b.question_text == q.fallback_followup_1
+
+
 def test_followup_generation_returns_valid_two_step_structure():
-    """Kaksi jatkokysymystä palauttavat oikeat tyypit (mechanism_tradeoff -> steelman_stress_test)."""
-    f1 = generate_followup("E1", step=1, likert_answer=5, initial_explanation="Menoja on karsittava.", use_llm=False)
+    """Hybridi 2-vaiheinen jatkokysymysrakenne: 1 = vakioitu (mechanism_tradeoff), 2 = adaptiivinen (steelman_stress_test)."""
+    f1 = generate_followup("E1", step=1, likert_answer=5, initial_explanation="Menoja on karsittava.", use_llm=True)
     f2 = generate_followup(
         "E1",
         step=2,
@@ -68,7 +78,7 @@ def test_followup_generation_returns_valid_two_step_structure():
         followup_1_answer="Karsisin yritystukia 500 miljoonaa.",
         use_llm=False,
     )
-    assert f1.step == 1 and f1.followup_type == "mechanism_tradeoff"
+    assert f1.step == 1 and f1.followup_type == "mechanism_tradeoff" and f1.source == "standardized"
     assert f2.step == 2 and f2.followup_type == "steelman_stress_test"
     assert len(f1.question_text) >= 15 and len(f2.question_text) >= 15
 

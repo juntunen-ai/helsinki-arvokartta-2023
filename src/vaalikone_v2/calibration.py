@@ -182,7 +182,7 @@ def run_calibration(seed: int = 42) -> Dict[str, Any]:
     blind_check_ok = ("puolue" not in blind_text.lower()) and ("nimi" not in blind_text.lower())
 
     report = {
-        "model": "Vaalikone 2.0 – Malli A (20 kysymystä × 2 jatkokysymystä)",
+        "model": "Vaalikone 2.0 – Malli A (20 kysymystä × 1 vakioitu + 1 adaptiivinen jatkokysymys)",
         "question_counts": {"total": len(CORE_QUESTIONS_MALLI_A), "X": len(x_qs), "Y": len(y_qs)},
         "polarity_balance": {"X_sum": x_pol_sum, "Y_sum": y_pol_sum, "balanced": (x_pol_sum == 0 and y_pol_sum == 0)},
         "psychometrics": {

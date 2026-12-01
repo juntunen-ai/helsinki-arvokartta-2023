@@ -1,5 +1,5 @@
 {
-  "model": "Vaalikone 2.0 – Malli A (20 kysymystä × 2 jatkokysymystä)",
+  "model": "Vaalikone 2.0 – Malli A (20 kysymystä × 1 vakioitu + 1 adaptiivinen jatkokysymys)",
   "question_counts": {
     "total": 20,
     "X": 10,

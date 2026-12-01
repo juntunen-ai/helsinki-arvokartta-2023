@@ -133,17 +133,23 @@ def main() -> None:
     init_session_state()
 
     st.markdown(
-        "<h1 style='margin:0 0 0.2rem; font-size:1.55rem;'>Vaalikone 2.0 – Adaptiivinen kielimallihaastattelu (Malli A · Vaihe 1 prototyyppi)</h1>",
+        "<h1 style='margin:0 0 0.2rem; font-size:1.55rem;'>Vaalikone 2.0 – Hybridi kielimallihaastattelu (Malli A · Vaihe 1 prototyyppi)</h1>",
         unsafe_allow_html=True,
     )
     st.caption(
-        "20 ortogonaalista trade-off-kysymystä (10 Talous + 10 Arvot, ml. vesistönsuojelu ja vaelluskalavesistöt, 1–6-asteikko) × 2 kohdennettua jatkokysymystä per väite + sokea rubriikkipisteytys."
+        "20 ortogonaalista trade-off-kysymystä (10 Talous + 10 Arvot, ml. vesistönsuojelu ja vaelluskalavesistöt, 1–6-asteikko) × 2 jatkokysymystä + sokea rubriikkipisteytys."
+    )
+    st.info(
+        "**Miten jatkokysymykset toimivat?** Jokaisessa 20 pääkysymyksessä käytetään tasapuolista hybridimallia:\n"
+        "- **Jatkokysymys 1 (vakioitu – sama kaikille):** Täsmälleen sama, ennalta lukittu jatkokysymys esitetään kaikille ehdokkaille ja äänestäjille tasapuolisuuden ja suoran vertailukelpoisuuden takaamiseksi.\n"
+        "- **Jatkokysymys 2 (adaptiivinen – perustuu vastaukseesi):** Kielimalli räätälöi neutraalin jatkokysymyksen oman numerovalintasi, perustelusi ja 1. jatkovastauksesi pohjalta kipurajan ja nyanssien selvittämiseksi.\n"
+        "- **Sokea pisteytys:** Kielimalli arvioi vastaukset rubriikin mukaan näkemättä vastaajan nimeä tai puoluetta."
     )
 
     with st.sidebar:
         st.header("Asetukset")
         role_mode = st.radio("Rooli:", ["Ehdokas", "Äänestäjä"], horizontal=True)
-        use_llm = st.checkbox("Käytä live Gemini API:a (muuten varamoottori)", value=True)
+        use_llm = st.checkbox("Käytä live Gemini API:a 2. jatkokysymyksessä & pisteytyksessä", value=True)
         alpha = st.slider("Numeerisen vastauksen paino (α):", 0.0, 1.0, 0.5, 0.05)
 
         answered_ids = list(st.session_state["v2_records"].keys())
@@ -158,124 +164,170 @@ def main() -> None:
             st.session_state["v2_records"] = {}
             st.session_state["v2_q_idx"] = 0
             st.session_state["v2_assessment"] = None
+            for k in [k for k in st.session_state.keys() if k.startswith(("f2_q_", "f2_src_"))]:
+                del st.session_state[k]
             st.rerun()
 
-    # Kysymyksen valinta / eteneminen
-    q_labels = [
-        f"{'✅ ' if q.id in st.session_state['v2_records'] else ''}{q.id} ({q.axis}) – {q.subdimension}"
-        for q in CORE_QUESTIONS_MALLI_A
-    ]
-    q_idx = st.selectbox(
-        f"Valitse käsiteltävä kysymys ({role_mode.lower()}-tila):",
-        options=list(range(len(CORE_QUESTIONS_MALLI_A))),
-        index=st.session_state["v2_q_idx"],
-        format_func=lambda i: q_labels[i],
-    )
-    st.session_state["v2_q_idx"] = q_idx
-    q = CORE_QUESTIONS_MALLI_A[q_idx]
-    existing: QuestionResponseRecord | None = st.session_state["v2_records"].get(q.id)
+    tab_interview, tab_all_questions = st.tabs([
+        "💬 Haastattelu (20 kysymystä)",
+        "📋 Kaikki 20 pääkysymystä",
+    ])
 
-    st.markdown(f"### {q.id}: {q.statement}")
-    st.caption(f"Akseli: **{'Talous (X)' if q.axis == 'X' else 'Arvot / GAL-TAN (Y)'}** · Jännite: *{q.tradeoff_hint}*")
+    with tab_all_questions:
+        st.subheader("Kaikki 20 pääkysymystä (luettavissa ilman vastaamista)")
+        st.caption(
+            "Alta näet kaikki 10 talousakselin (X) ja 10 arvoakselin (Y) pääväitettä. "
+            "Jatkokysymyksiä ei listata tässä näkymässä — ne esitetään vasta haastattelun yhteydessä."
+        )
+        col_x, col_y = st.columns(2)
+        x_qs = [item for item in CORE_QUESTIONS_MALLI_A if item.axis == "X"]
+        y_qs = [item for item in CORE_QUESTIONS_MALLI_A if item.axis == "Y"]
 
-    likert_val = st.radio(
-        "Kantasi (pakotettu 1–6-asteikko, ei neutraalia keskikohtaa):",
-        options=[1, 2, 3, 4, 5, 6],
-        index=(existing.likert_answer - 1) if existing else 3,
-        format_func=lambda v: LIKERT_6_LABELS[v],
-        horizontal=True,
-        key=f"likert_{q.id}",
-    )
-    init_expl = st.text_area(
-        "Lyhyt perustelu (suositus 1–3 lausetta):",
-        value=existing.initial_explanation if existing else "",
-        height=90,
-        key=f"init_{q.id}",
-    )
+        with col_x:
+            st.markdown("#### Talousakseli (X) – 10 kysymystä")
+            for item in x_qs:
+                done_mark = "✅ " if item.id in st.session_state["v2_records"] else ""
+                st.markdown(
+                    f"**{done_mark}{item.id} · {item.subdimension}**  \n"
+                    f"{item.statement}  \n"
+                    f"<span style='color:#64748B; font-size:0.86rem;'>Jännite: {item.tradeoff_hint}</span>",
+                    unsafe_allow_html=True,
+                )
+                st.divider()
 
-    f1_q_key = f"f1_q_{q.id}"
-    f2_q_key = f"f2_q_{q.id}"
-    if existing and existing.followup_1_question and f1_q_key not in st.session_state:
-        st.session_state[f1_q_key] = existing.followup_1_question
-    if existing and existing.followup_2_question and f2_q_key not in st.session_state:
-        st.session_state[f2_q_key] = existing.followup_2_question
+        with col_y:
+            st.markdown("#### Arvoakseli / GAL-TAN (Y) – 10 kysymystä")
+            for item in y_qs:
+                done_mark = "✅ " if item.id in st.session_state["v2_records"] else ""
+                st.markdown(
+                    f"**{done_mark}{item.id} · {item.subdimension}**  \n"
+                    f"{item.statement}  \n"
+                    f"<span style='color:#64748B; font-size:0.86rem;'>Jännite: {item.tradeoff_hint}</span>",
+                    unsafe_allow_html=True,
+                )
+                st.divider()
 
-    if st.button("1. Generoi jatkokysymys 1 (Konkretia & hintalappu)", key=f"btn_f1_{q.id}"):
-        with st.spinner("Kielimalli muotoilee neutraalin jatkokysymyksen 1..."):
-            fq1 = generate_followup(q.id, 1, likert_val, init_expl, use_llm=use_llm)
-            st.session_state[f1_q_key] = fq1.question_text
+    with tab_interview:
+        # Kysymyksen valinta / eteneminen
+        q_labels = [
+            f"{'✅ ' if q.id in st.session_state['v2_records'] else ''}{q.id} ({q.axis}) – {q.subdimension}"
+            for q in CORE_QUESTIONS_MALLI_A
+        ]
+        q_idx = st.selectbox(
+            f"Valitse käsiteltävä kysymys ({role_mode.lower()}-tila):",
+            options=list(range(len(CORE_QUESTIONS_MALLI_A))),
+            index=st.session_state["v2_q_idx"],
+            format_func=lambda i: q_labels[i],
+        )
+        st.session_state["v2_q_idx"] = q_idx
+        q = CORE_QUESTIONS_MALLI_A[q_idx]
+        existing: QuestionResponseRecord | None = st.session_state["v2_records"].get(q.id)
 
-    f1_ans = ""
-    if f1_q_key in st.session_state:
-        st.info(f"**Jatkokysymys 1 (Konkretia):** {st.session_state[f1_q_key]}")
+        st.markdown(f"### {q.id}: {q.statement}")
+        st.caption(f"Akseli: **{'Talous (X)' if q.axis == 'X' else 'Arvot / GAL-TAN (Y)'}** · Jännite: *{q.tradeoff_hint}*")
+
+        likert_val = st.radio(
+            "Kantasi (pakotettu 1–6-asteikko, ei neutraalia keskikohtaa):",
+            options=[1, 2, 3, 4, 5, 6],
+            index=(existing.likert_answer - 1) if existing else 3,
+            format_func=lambda v: LIKERT_6_LABELS[v],
+            horizontal=True,
+            key=f"likert_{q.id}",
+        )
+        init_expl = st.text_area(
+            "Lyhyt perustelu (suositus 1–3 lausetta):",
+            value=existing.initial_explanation if existing else "",
+            height=90,
+            key=f"init_{q.id}",
+        )
+
+        # Jatkokysymys 1: Aina täsmälleen sama vakioitu kysymys kaikille vastaajille
+        fq1_std = generate_followup(q.id, 1, likert_val, init_expl, use_llm=False)
+        st.success(f"**Jatkokysymys 1 (Vakioitu – sama kaikille):** {fq1_std.question_text}")
         f1_ans = st.text_area(
-            "Vastauksesi jatkokysymykseen 1:",
+            "Vastauksesi 1. jatkokysymykseen (konkretia & priorisointi):",
             value=existing.followup_1_answer if existing else "",
             height=90,
             key=f"f1_ans_{q.id}",
         )
-        if st.button("2. Generoi jatkokysymys 2 (Vastanäkökulman stressitesti)", key=f"btn_f2_{q.id}"):
-            with st.spinner("Kielimalli muotoilee neutraalin stressitestin..."):
+
+        # Jatkokysymys 2: Adaptiivinen (perustuu vastaajan valintaan, perusteluun ja 1. jatkovastaukseen)
+        f2_q_key = f"f2_q_{q.id}"
+        f2_src_key = f"f2_src_{q.id}"
+        if existing and existing.followup_2_question and f2_q_key not in st.session_state:
+            st.session_state[f2_q_key] = existing.followup_2_question
+            st.session_state[f2_src_key] = "saved"
+
+        if st.button("Generoi adaptiivinen jatkokysymys 2 (perustuu vastaukseesi)", key=f"btn_f2_{q.id}"):
+            with st.spinner("Kielimalli muotoilee neutraalin adaptiivisen jatkokysymyksen vastauksesi pohjalta..."):
                 fq2 = generate_followup(
                     q.id, 2, likert_val, init_expl,
-                    followup_1_question=st.session_state[f1_q_key],
+                    followup_1_question=fq1_std.question_text,
                     followup_1_answer=f1_ans,
                     use_llm=use_llm,
                 )
                 st.session_state[f2_q_key] = fq2.question_text
+                st.session_state[f2_src_key] = fq2.source
 
-    f2_ans = ""
-    if f2_q_key in st.session_state:
-        st.info(f"**Jatkokysymys 2 (Vastanäkökulma):** {st.session_state[f2_q_key]}")
-        f2_ans = st.text_area(
-            "Vastauksesi jatkokysymykseen 2:",
-            value=existing.followup_2_answer if existing else "",
-            height=90,
-            key=f"f2_ans_{q.id}",
-        )
-
-    col_save, col_next = st.columns([1, 1])
-    with col_save:
-        if st.button("Tallenna vastaus", type="primary", key=f"save_{q.id}"):
-            st.session_state["v2_records"][q.id] = QuestionResponseRecord(
-                question_id=q.id,
-                likert_answer=likert_val,
-                initial_explanation=init_expl,
-                followup_1_question=st.session_state.get(f1_q_key, ""),
-                followup_1_answer=f1_ans,
-                followup_2_question=st.session_state.get(f2_q_key, ""),
-                followup_2_answer=f2_ans,
+        f2_ans = ""
+        if f2_q_key in st.session_state:
+            src_label = (
+                "live-kielimalli"
+                if st.session_state.get(f2_src_key) == "llm"
+                else "varakysymys (API-kiintiö / offline)"
+                if st.session_state.get(f2_src_key) == "fallback"
+                else "tallennettu"
             )
-            st.success(f"Vastaus tallennettu kysymykseen {q.id}!")
-    with col_next:
-        if q_idx < len(CORE_QUESTIONS_MALLI_A) - 1 and st.button("Seuraava kysymys →", key=f"next_{q.id}"):
-            st.session_state["v2_q_idx"] = q_idx + 1
-            st.rerun()
+            st.info(f"**Jatkokysymys 2 (Adaptiivinen · {src_label}):** {st.session_state[f2_q_key]}")
+            f2_ans = st.text_area(
+                "Vastauksesi 2. jatkokysymykseen (vastanäkökulma & kipuraja):",
+                value=existing.followup_2_answer if existing else "",
+                height=90,
+                key=f"f2_ans_{q.id}",
+            )
 
-    # Tulosnäkymä
-    assessment: BlindCandidateAssessment | None = st.session_state.get("v2_assessment")
-    if assessment is not None:
-        st.divider()
-        st.subheader("Sokean rubriikkipisteytyksen tulos")
-        m1, m2, m3, m4 = st.columns(4)
-        m1.metric("Talous (X)", f"{assessment.x_total:+.2f}", f"Num {assessment.x_num:+.2f} / Teksti {assessment.x_qual:+.2f}")
-        m2.metric("Arvot (Y)", f"{assessment.y_total:+.2f}", f"Num {assessment.y_num:+.2f} / Teksti {assessment.y_qual:+.2f}")
-        m3.metric("Konkretiataso", f"{assessment.concreteness_score:.0f} / 100", f"Epävarmuus ±{assessment.uncertainty_radius:.2f}")
-        m4.metric("Johdonmukaisuus", f"{assessment.consistency_score:.0f} / 100", f"Lähde: {assessment.scoring_source}")
-
-        st.info(assessment.qualitative_summary)
-        ref_df = load_2023_reference()
-        fig = build_result_compass(assessment, ref_df)
-        st.plotly_chart(fig, width="stretch")
-
-        with st.expander("Kysymyskohtainen sokea rubriikkierittely ja sitaatit", expanded=True):
-            for qs in assessment.question_scores:
-                st.markdown(
-                    f"**{qs.question_id} ({qs.axis})** · Piste: `{qs.qualitative_score:+.2f}` · "
-                    f"Konkretia: `{qs.concreteness:.0f}/100` · Johdonmukaisuus: `{qs.consistency_with_number:.0f}/100`  \n"
-                    f"> *\"{qs.supporting_quote}\"*  \n"
-                    f"{qs.rationale}"
+        col_save, col_next = st.columns([1, 1])
+        with col_save:
+            if st.button("Tallenna vastaus", type="primary", key=f"save_{q.id}"):
+                st.session_state["v2_records"][q.id] = QuestionResponseRecord(
+                    question_id=q.id,
+                    likert_answer=likert_val,
+                    initial_explanation=init_expl,
+                    followup_1_question=fq1_std.question_text,
+                    followup_1_answer=f1_ans,
+                    followup_2_question=st.session_state.get(f2_q_key, ""),
+                    followup_2_answer=f2_ans,
                 )
+                st.success(f"Vastaus tallennettu kysymykseen {q.id}!")
+        with col_next:
+            if q_idx < len(CORE_QUESTIONS_MALLI_A) - 1 and st.button("Seuraava kysymys →", key=f"next_{q.id}"):
+                st.session_state["v2_q_idx"] = q_idx + 1
+                st.rerun()
+
+        # Tulosnäkymä
+        assessment: BlindCandidateAssessment | None = st.session_state.get("v2_assessment")
+        if assessment is not None:
+            st.divider()
+            st.subheader("Sokean rubriikkipisteytyksen tulos")
+            m1, m2, m3, m4 = st.columns(4)
+            m1.metric("Talous (X)", f"{assessment.x_total:+.2f}", f"Num {assessment.x_num:+.2f} / Teksti {assessment.x_qual:+.2f}")
+            m2.metric("Arvot (Y)", f"{assessment.y_total:+.2f}", f"Num {assessment.y_num:+.2f} / Teksti {assessment.y_qual:+.2f}")
+            m3.metric("Konkretiataso", f"{assessment.concreteness_score:.0f} / 100", f"Epävarmuus ±{assessment.uncertainty_radius:.2f}")
+            m4.metric("Johdonmukaisuus", f"{assessment.consistency_score:.0f} / 100", f"Lähde: {assessment.scoring_source}")
+
+            st.info(assessment.qualitative_summary)
+            ref_df = load_2023_reference()
+            fig = build_result_compass(assessment, ref_df)
+            st.plotly_chart(fig, width="stretch")
+
+            with st.expander("Kysymyskohtainen sokea rubriikkierittely ja sitaatit", expanded=True):
+                for qs in assessment.question_scores:
+                    st.markdown(
+                        f"**{qs.question_id} ({qs.axis})** · Piste: `{qs.qualitative_score:+.2f}` · "
+                        f"Konkretia: `{qs.concreteness:.0f}/100` · Johdonmukaisuus: `{qs.consistency_with_number:.0f}/100`  \n"
+                        f"> *\"{qs.supporting_quote}\"*  \n"
+                        f"{qs.rationale}"
+                    )
 
 
 if __name__ == "__main__":
