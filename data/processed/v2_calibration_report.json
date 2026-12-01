@@ -1,0 +1,214 @@
+{
+  "model": "Vaalikone 2.0 – Malli A (12 kysymystä × 2 jatkokysymystä)",
+  "question_counts": {
+    "total": 12,
+    "X": 6,
+    "Y": 6
+  },
+  "polarity_balance": {
+    "X_sum": 0,
+    "Y_sum": 0,
+    "balanced": true
+  },
+  "psychometrics": {
+    "cronbach_alpha_X": 0.9917,
+    "cronbach_alpha_Y": 0.9942,
+    "axis_cross_correlation": 0.0967,
+    "pca_top2_variance_explained": 0.9733
+  },
+  "blind_scoring_verified": true,
+  "archetypes": [
+    {
+      "archetype": "Markkinaliberaali (oikeisto-liberaali)",
+      "style": "concrete",
+      "target_x": 0.9,
+      "target_y": -0.9,
+      "x_num": 0.8794,
+      "y_num": -1.0,
+      "x_total": 0.8071,
+      "y_total": -0.9633,
+      "concreteness": 68.4,
+      "uncertainty": 0.2468
+    },
+    {
+      "archetype": "Kokoomus liberaalisiipi",
+      "style": "concrete",
+      "target_x": 0.65,
+      "target_y": -0.45,
+      "x_num": 0.6,
+      "y_num": -0.4646,
+      "x_total": 0.5585,
+      "y_total": -0.4869,
+      "concreteness": 68.4,
+      "uncertainty": 0.2387
+    },
+    {
+      "archetype": "Kokoomus konservatiivisiipi",
+      "style": "concrete",
+      "target_x": 0.65,
+      "target_y": 0.55,
+      "x_num": 0.6,
+      "y_num": 0.6,
+      "x_total": 0.5585,
+      "y_total": 0.6035,
+      "concreteness": 69.0,
+      "uncertainty": 0.2325
+    },
+    {
+      "archetype": "Kansalliskonservatiivi (oikeisto-konservatiivi)",
+      "style": "concrete",
+      "target_x": 0.45,
+      "target_y": 0.9,
+      "x_num": 0.4603,
+      "y_num": 1.0,
+      "x_total": 0.4341,
+      "y_total": 0.9595,
+      "concreteness": 69.0,
+      "uncertainty": 0.2367
+    },
+    {
+      "archetype": "Kristilliskonservatiivi",
+      "style": "concrete",
+      "target_x": 0.15,
+      "target_y": 0.8,
+      "x_num": 0.2,
+      "y_num": 0.7292,
+      "x_total": 0.2025,
+      "y_total": 0.7185,
+      "concreteness": 69.0,
+      "uncertainty": 0.2277
+    },
+    {
+      "archetype": "Keskustalainen maaseutuprofiili",
+      "style": "hedged",
+      "target_x": 0.2,
+      "target_y": 0.35,
+      "x_num": 0.2,
+      "y_num": 0.2677,
+      "x_total": 0.2025,
+      "y_total": 0.3077,
+      "concreteness": 72.8,
+      "uncertainty": 0.2122
+    },
+    {
+      "archetype": "RKP-tyyppinen porvariliberaali",
+      "style": "concrete",
+      "target_x": 0.25,
+      "target_y": -0.6,
+      "x_num": 0.2,
+      "y_num": -0.6,
+      "x_total": 0.2025,
+      "y_total": -0.6074,
+      "concreteness": 68.4,
+      "uncertainty": 0.229
+    },
+    {
+      "archetype": "Markkinamyönteinen vihreä",
+      "style": "concrete",
+      "target_x": 0.1,
+      "target_y": -0.85,
+      "x_num": 0.2,
+      "y_num": -0.9262,
+      "x_total": 0.2025,
+      "y_total": -0.8977,
+      "concreteness": 68.4,
+      "uncertainty": 0.2336
+    },
+    {
+      "archetype": "Ympäristövasemmistolainen",
+      "style": "concrete",
+      "target_x": -0.75,
+      "target_y": -0.9,
+      "x_num": -0.8095,
+      "y_num": -1.0,
+      "x_total": -0.7791,
+      "y_total": -0.9633,
+      "concreteness": 63.4,
+      "uncertainty": 0.239
+    },
+    {
+      "archetype": "Klassinen sosiaalidemokraatti",
+      "style": "concrete",
+      "target_x": -0.6,
+      "target_y": -0.2,
+      "x_num": -0.6,
+      "y_num": -0.2,
+      "x_total": -0.5927,
+      "y_total": -0.2514,
+      "concreteness": 63.4,
+      "uncertainty": 0.2375
+    },
+    {
+      "archetype": "Arvokonservatiivinen vasemmisto",
+      "style": "concrete",
+      "target_x": -0.75,
+      "target_y": 0.65,
+      "x_num": -0.6762,
+      "y_num": 0.6,
+      "x_total": -0.6604,
+      "y_total": 0.6035,
+      "concreteness": 64.0,
+      "uncertainty": 0.2273
+    },
+    {
+      "archetype": "Kansallismielinen hyvinvointivaltioprofiili",
+      "style": "concrete",
+      "target_x": -0.35,
+      "target_y": 0.85,
+      "x_num": -0.3333,
+      "y_num": 0.8646,
+      "x_total": -0.3553,
+      "y_total": 0.839,
+      "concreteness": 64.0,
+      "uncertainty": 0.234
+    },
+    {
+      "archetype": "Keskustavasemmistolainen sovittelija",
+      "style": "hedged",
+      "target_x": -0.3,
+      "target_y": -0.35,
+      "x_num": -0.2,
+      "y_num": -0.3354,
+      "x_total": -0.2366,
+      "y_total": -0.3719,
+      "concreteness": 67.2,
+      "uncertainty": 0.2203
+    },
+    {
+      "archetype": "Keskustaoikeistolainen sovittelija",
+      "style": "hedged",
+      "target_x": 0.35,
+      "target_y": 0.1,
+      "x_num": 0.2698,
+      "y_num": 0.2,
+      "x_total": 0.2646,
+      "y_total": 0.2475,
+      "concreteness": 72.8,
+      "uncertainty": 0.2147
+    },
+    {
+      "archetype": "Tiukka valtiokeskeinen talousvasemmisto",
+      "style": "concrete",
+      "target_x": -0.95,
+      "target_y": -0.55,
+      "x_num": -1.0,
+      "y_num": -0.6,
+      "x_total": -0.9486,
+      "y_total": -0.6074,
+      "concreteness": 63.4,
+      "uncertainty": 0.2375
+    },
+    {
+      "archetype": "Välttelevä keskustelija (matala konkretia)",
+      "style": "evasive",
+      "target_x": 0.05,
+      "target_y": 0.05,
+      "x_num": 0.2,
+      "y_num": 0.0646,
+      "x_total": 0.178,
+      "y_total": 0.0575,
+      "concreteness": 46.9,
+      "uncertainty": 0.251
+    }
+  ]
+}
