@@ -111,10 +111,19 @@
       <header class="page-header">
         <h1>Helsingin vaalipiirin eduskuntavaalit 2023 – vaalikoneanalyysi ja poliittinen nelikenttä</h1>
         <p class="page-subtitle">
-          Ylen vuoden 2023 eduskuntavaalikoneen (Helsingin vaalipiiri) kvantitatiivisten Likert-vastausten ja avoimien perusteluiden laadullisen analyysin yhdistävä arvokartta.
+          Ylen vaalikoneiden kvantitatiivisten vastausten ja avoimien perusteluiden analyysi — Helsingin 2023 nelikenttä sekä puolueiden arvo- ja talouslinjan muutos 2015–2023.
         </p>
+        <div class="view-tabs" role="tablist" aria-label="Sovelluksen näkymät">
+          <button type="button" role="tab" id="tab-compass" class="view-tab" aria-selected="true" tabindex="0">
+            Nelikenttä 2023 (Helsinki)
+          </button>
+          <button type="button" role="tab" id="tab-history" class="view-tab" aria-selected="false" tabindex="-1">
+            Puolueiden muutos (2015–2023)
+          </button>
+        </div>
       </header>
 
+      <div id="panel-compass" role="tabpanel" aria-labelledby="tab-compass">
       <section class="metrics-grid" aria-label="Yhteenvetomittarit">
         <div class="metric-card">
           <div class="metric-label">Suodatettuja ehdokkaita</div>
@@ -203,9 +212,138 @@
           </div>
         </section>
       </section>
+      </div>
+
+      <div id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden>
+        <div class="history-wrap">
+          <section class="history-toolbar" aria-label="Aikasarjan asetukset">
+            <div class="toolbar-block">
+              <div class="control-label">Alueellinen vertailu:</div>
+              <div class="inline-radios" role="radiogroup" aria-label="Alueellinen vertailu">
+                <label class="radio-pill">
+                  <input type="radio" name="hist-scope" value="finland" checked />
+                  <span>Koko Suomi (6 405 ehdokasta)</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="hist-scope" value="helsinki" />
+                  <span>Helsingin vaalipiiri (706 ehdokasta)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="toolbar-block">
+              <label for="hist-focus-party" class="control-label">Korostettu puolue (fokustarkastelu):</label>
+              <select id="hist-focus-party" class="select-input compact-select"></select>
+            </div>
+
+            <div class="toolbar-block toolbar-timeline">
+              <div class="slider-header">
+                <label for="hist-year-slider" class="control-label">Näytä vaalit vuoteen:</label>
+                <output id="hist-year-output" for="hist-year-slider" class="slider-value">2023</output>
+              </div>
+              <div class="timeline-controls">
+                <input id="hist-year-slider" type="range" min="0" max="2" step="1" value="2" />
+                <button type="button" id="hist-play-btn" class="play-btn">▶ Toista 2015 → 2023</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="history-parties-bar" aria-label="Puolueet liikeratakartalla">
+            <span class="control-label">Näytettävät puolueet:</span>
+            <div id="hist-party-pills" class="party-pills"></div>
+          </section>
+
+          <section class="metrics-grid" aria-label="Fokuspuolueen muutoksen avainluvut">
+            <div class="metric-card">
+              <div class="metric-label">Arvolinjan muutos (Y)</div>
+              <div id="hist-kpi-y-shift" class="metric-value">–</div>
+              <div id="hist-kpi-y-desc" class="metric-subtext"></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Talouslinjan muutos (X)</div>
+              <div id="hist-kpi-x-shift" class="metric-value">–</div>
+              <div id="hist-kpi-x-desc" class="metric-subtext"></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Konservatiivipuolella (Y &gt; 0)</div>
+              <div id="hist-kpi-cons-share" class="metric-value">–</div>
+              <div id="hist-kpi-cons-desc" class="metric-subtext"></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Helsinki vs. Koko Suomi (2023)</div>
+              <div id="hist-kpi-regional" class="metric-value">–</div>
+              <div id="hist-kpi-regional-desc" class="metric-subtext"></div>
+            </div>
+          </section>
+
+          <div class="chart-card">
+            <div class="card-header-bar">
+              <h2 class="card-title">Puolueiden liikeradat nelikentässä (eduskuntavaalit 2015 → 2019 → 2023)</h2>
+              <span class="card-hint">Klikkaa puoluetta kartalla vaihtaaksesi korostusta · Avoin ympyrä = 2015, täytetty = 2019, timantti = 2023</span>
+            </div>
+            <div id="hist-trajectory-plot" class="history-trajectory-plot" aria-label="Puolueiden liikeratakartta 2015–2023">
+              <div class="loading-placeholder">Ladataan vuosien 2015–2023 eduskuntavaaliaineistoa…</div>
+            </div>
+          </div>
+
+          <div class="two-col-charts">
+            <div class="chart-card">
+              <div id="hist-econ-plot" class="sub-plot" aria-label="Talousakselin aikasarja 2015–2023"></div>
+            </div>
+            <div class="chart-card">
+              <div id="hist-val-plot" class="sub-plot" aria-label="Arvoakselin aikasarja 2015–2023"></div>
+            </div>
+          </div>
+
+          <div class="two-col-charts">
+            <div class="chart-card">
+              <div class="card-header-bar">
+                <h2 id="hist-dist-heading" class="card-title">Fokuspuolueen ehdokkaiden arvojakauma</h2>
+                <span class="card-hint">Jokainen piste = 1 ehdokas · Katkoviiva = 8 puolueen keskiarvo (0)</span>
+              </div>
+              <div id="hist-dist-plot" class="sub-plot" aria-label="Fokuspuolueen sisäinen arvojakauma"></div>
+            </div>
+            <div class="chart-card">
+              <div class="card-header-bar">
+                <h2 id="hist-anchor-heading" class="card-title">Ankkuriväittämät 2019 → 2023</h2>
+                <span class="card-hint">Avoin ympyrä = 2019 · Timantti = 2023 · × = kaikki ehdokkaat 2023</span>
+              </div>
+              <div id="hist-anchor-plot" class="sub-plot" aria-label="Ankkuriväittämien vertailu 2019–2023"></div>
+            </div>
+          </div>
+
+          <details class="disclosure-card" open>
+            <summary>Puolueiden keskiarvot ja muutokset 2015 → 2019 → 2023 (Z-standardoidut arvot)</summary>
+            <div class="disclosure-body">
+              <p id="hist-methodology-text" class="guide-box"></p>
+              <div tabindex="0" role="region" aria-label="Puolueiden historiallinen muutostaulukko" class="table-wrapper">
+                <table class="summary-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Lyhenne</th>
+                      <th scope="col">Puolue</th>
+                      <th scope="col" class="num">Ehdokkaita (2023)</th>
+                      <th scope="col" class="num">Talous 2015</th>
+                      <th scope="col" class="num">Talous 2019</th>
+                      <th scope="col" class="num">Talous 2023</th>
+                      <th scope="col" class="num">Δ Talous</th>
+                      <th scope="col" class="num">Arvot 2015</th>
+                      <th scope="col" class="num">Arvot 2019</th>
+                      <th scope="col" class="num">Arvot 2023</th>
+                      <th scope="col" class="num">Δ Arvot</th>
+                      <th scope="col" class="num">Konservatiivipuoli (Y&gt;0)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="hist-summary-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
 
       <footer class="page-footer">
-        Aineisto: Yle Vaalikone – Eduskuntavaalit 2023 (Helsingin vaalipiiri, julkinen rajapinta).
+        Aineisto: Yle Vaalikone – Eduskuntavaalit 2015, 2019 ja 2023 (avoimet aineistot, CC BY 4.0).
       </footer>
     </main>
   </div>

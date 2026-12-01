@@ -1,3 +1,5 @@
+import { ensureHistoryLoaded, resizeHistoryPlots } from "/history.js";
+
 const LIKERT_LABELS = {
   1: "1 – Täysin eri mieltä",
   2: "2 – Jokseenkin eri mieltä",
@@ -975,6 +977,50 @@ function bindControls() {
     state.selectedCandidateId = e.target.value ? Number(e.target.value) : null;
     renderAll();
   });
+
+  // Välilehdet (Nelikenttä 2023 | Puolueiden muutos 2015–2023)
+  const appShell = document.querySelector(".app-shell");
+  const tabs = [document.getElementById("tab-compass"), document.getElementById("tab-history")];
+  const panels = [document.getElementById("panel-compass"), document.getElementById("panel-history")];
+
+  const activateTab = async (idx) => {
+    tabs.forEach((tab, i) => {
+      const active = i === idx;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panels[i].hidden = !active;
+    });
+    const isHistory = idx === 1;
+    appShell.classList.toggle("history-mode", isHistory);
+    if (isHistory) {
+      await ensureHistoryLoaded();
+      requestAnimationFrame(() => resizeHistoryPlots());
+    } else if (els.compassPlot?.data) {
+      requestAnimationFrame(() => window.Plotly.Plots.resize(els.compassPlot));
+    }
+  };
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener("click", () => {
+      activateTab(idx);
+      history.replaceState(null, "", idx === 1 ? "#muutos" : "#nelikentta");
+    });
+    tab.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        const nextIdx = (idx + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+        tabs[nextIdx].focus();
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        activateTab(idx);
+        history.replaceState(null, "", idx === 1 ? "#muutos" : "#nelikentta");
+      }
+    });
+  });
+
+  if (window.location.hash === "#muutos") {
+    activateTab(1);
+  }
 }
 
 async function init() {

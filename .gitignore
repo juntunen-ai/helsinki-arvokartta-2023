@@ -17,8 +17,9 @@ __pycache__/
 firebase-debug.log*
 ui-debug.log*
 
-# Generated intermediate caches (reproducible via src/01..05)
+# Generated intermediate caches (reproducible via src/01..06)
 data/raw/
+data/history/
 data/llm_cache/
 data/processed/candidates_enriched.json
 public/vendor/
