@@ -1,4 +1,5 @@
 import { ensureHistoryLoaded, resizeHistoryPlots } from "/history.js";
+import { ensureVaalikone2Loaded, resizeVaalikone2Plots } from "/vaalikone2.js";
 
 const LIKERT_LABELS = {
   1: "1 – Täysin eri mieltä",
@@ -978,10 +979,19 @@ function bindControls() {
     renderAll();
   });
 
-  // Välilehdet (Nelikenttä 2023 | Puolueiden muutos 2015–2023)
+  // Välilehdet (Nelikenttä 2023 | Puolueiden muutos 2015–2023 | Vaalikone 2.0)
   const appShell = document.querySelector(".app-shell");
-  const tabs = [document.getElementById("tab-compass"), document.getElementById("tab-history")];
-  const panels = [document.getElementById("panel-compass"), document.getElementById("panel-history")];
+  const tabs = [
+    document.getElementById("tab-compass"),
+    document.getElementById("tab-history"),
+    document.getElementById("tab-vaalikone2"),
+  ];
+  const panels = [
+    document.getElementById("panel-compass"),
+    document.getElementById("panel-history"),
+    document.getElementById("panel-vaalikone2"),
+  ];
+  const tabHashes = ["#nelikentta", "#muutos", "#vaalikone2"];
 
   const activateTab = async (idx) => {
     tabs.forEach((tab, i) => {
@@ -990,11 +1000,14 @@ function bindControls() {
       tab.tabIndex = active ? 0 : -1;
       panels[i].hidden = !active;
     });
-    const isHistory = idx === 1;
-    appShell.classList.toggle("history-mode", isHistory);
-    if (isHistory) {
+    const isFullWidth = idx !== 0;
+    appShell.classList.toggle("history-mode", isFullWidth);
+    if (idx === 1) {
       await ensureHistoryLoaded();
       requestAnimationFrame(() => resizeHistoryPlots());
+    } else if (idx === 2) {
+      await ensureVaalikone2Loaded(state.data?.candidates || null);
+      requestAnimationFrame(() => resizeVaalikone2Plots());
     } else if (els.compassPlot?.data) {
       requestAnimationFrame(() => window.Plotly.Plots.resize(els.compassPlot));
     }
@@ -1003,7 +1016,7 @@ function bindControls() {
   tabs.forEach((tab, idx) => {
     tab.addEventListener("click", () => {
       activateTab(idx);
-      history.replaceState(null, "", idx === 1 ? "#muutos" : "#nelikentta");
+      history.replaceState(null, "", tabHashes[idx]);
     });
     tab.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
@@ -1013,13 +1026,15 @@ function bindControls() {
       } else if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         activateTab(idx);
-        history.replaceState(null, "", idx === 1 ? "#muutos" : "#nelikentta");
+        history.replaceState(null, "", tabHashes[idx]);
       }
     });
   });
 
   if (window.location.hash === "#muutos") {
     activateTab(1);
+  } else if (window.location.hash === "#vaalikone2") {
+    activateTab(2);
   }
 }
 

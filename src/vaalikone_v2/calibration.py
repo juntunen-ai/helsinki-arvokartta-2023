@@ -197,6 +197,9 @@ def run_calibration(seed: int = 42) -> Dict[str, Any]:
 
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
     export_questions_json(PROCESSED_DIR / "v2_questions.json")
+    public_dir = PROJECT_ROOT / "public"
+    if public_dir.exists():
+        export_questions_json(public_dir / "v2_questions.json")
     out_path = PROCESSED_DIR / "v2_calibration_report.json"
     out_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     logger.info("Kalibrointiraportti tallennettu: %s", out_path)
