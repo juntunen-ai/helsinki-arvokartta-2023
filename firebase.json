@@ -1,4 +1,9 @@
 {
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json",
+    "location": "europe-north1"
+  },
   "hosting": {
     "public": "public",
     "ignore": [

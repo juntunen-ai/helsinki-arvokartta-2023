@@ -1,5 +1,5 @@
 /**
- * Vaalikone 2.0 (Malli A) – Web-moduuli Firebase Hostingiin.
+ * Liberaali vaalikone (Malli A) – Web-moduuli Firebase Hostingiin & Cloud Firestoreen.
  *
  * Hybridimalli (20 pääkysymystä × 2 jatkokysymystä):
  * - Jatkokysymys 1 (vakioitu): täsmälleen sama kaikille vastaajille (vertailukelpoisuus & tasapuolisuus).
@@ -7,7 +7,47 @@
  *   (toimii suoraan selaimessa + tukee halutessa käyttäjän omaa Gemini API -avainta ilman palvelintallennusta).
  * - Sokea rubriikkipisteytys: arvioi vastaukset ilman nimeä tai puoluetta ja sijoittaa tuloksen
  *   Helsingin 2023 nelikentälle epävarmuussäteen ja lähimpien ehdokkaiden kanssa.
+ * - Nimetön Firestore-tallennus (`anonymous_submissions`): tallentaa vastaukset ja pisteet täysin
+ *   nimettömänä tilastollista analyysia varten (tiukka write-once-sääntö, ei PII-kenttiä).
  */
+
+const FIREBASE_WEB_CONFIG = {
+  projectId: "helsinki-arvokartta-2023",
+  appId: "1:640443091094:web:6e7ec2defe1f71a67c1ab7",
+  storageBucket: "helsinki-arvokartta-2023.firebasestorage.app",
+  apiKey: "AIzaSyCErPyeYHZ7Z5kzmzdaEFzyywTXFqwDRBc",
+  authDomain: "helsinki-arvokartta-2023.firebaseapp.com",
+  messagingSenderId: "640443091094",
+};
+
+const VALID_QUESTION_IDS = new Set([
+  "E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "E9", "E10",
+  "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "V9", "V10",
+]);
+
+let firestoreClientPromise = null;
+
+async function getFirestoreClient() {
+  if (!firestoreClientPromise) {
+    firestoreClientPromise = (async () => {
+      const [appMod, fsMod] = await Promise.all([
+        import("https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js"),
+        import("https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js"),
+      ]);
+      const app = appMod.getApps().length > 0
+        ? appMod.getApps()[0]
+        : appMod.initializeApp(FIREBASE_WEB_CONFIG);
+      const db = fsMod.getFirestore(app);
+      return {
+        db,
+        collection: fsMod.collection,
+        addDoc: fsMod.addDoc,
+        serverTimestamp: fsMod.serverTimestamp,
+      };
+    })();
+  }
+  return firestoreClientPromise;
+}
 
 const STORAGE_KEY = "vaalikone_v2_records_v1";
 const GEMINI_KEY_STORAGE = "vaalikone_v2_gemini_key_session";
@@ -85,6 +125,7 @@ const v2State = {
   activeSubtab: "interview",
   isGeneratingF2: false,
   isScoring: false,
+  lastSavedFingerprint: "",
 };
 
 function clamp(val, min = -1, max = 1) {
@@ -626,6 +667,86 @@ function renderAllQuestionsOverview() {
   });
 }
 
+function setDbStatus(message, variant = "info") {
+  const el = document.getElementById("v2-db-status");
+  if (!el) return;
+  if (!message) {
+    el.hidden = true;
+    el.textContent = "";
+    return;
+  }
+  el.hidden = false;
+  el.className = `v2-db-status ${variant}`;
+  el.textContent = message;
+}
+
+function buildAnonymousSubmissionPayload(records, assessment, serverTimestampFn) {
+  const answersMap = {};
+  for (const rec of records) {
+    if (!VALID_QUESTION_IDS.has(rec.question_id)) continue;
+    const likertInt = Math.max(1, Math.min(6, Math.round(Number(rec.likert_answer) || 4)));
+    answersMap[rec.question_id] = {
+      likert: likertInt,
+      expl: String(rec.initial_explanation || "").slice(0, 1200),
+      f1: String(rec.followup_1_answer || "").slice(0, 1200),
+      f2q: String(rec.followup_2_question || "").slice(0, 500),
+      f2: String(rec.followup_2_answer || "").slice(0, 1200),
+    };
+  }
+  const answeredCount = Object.keys(answersMap).length;
+  if (answeredCount < 1 || answeredCount > 20) return null;
+
+  return {
+    schemaVersion: "2.0-liberaali-vaalikone",
+    role: v2State.role === "Äänestäjä" ? "Äänestäjä" : "Ehdokas",
+    answeredCount,
+    alpha: clamp(Number(v2State.alpha), 0, 1),
+    xNum: clamp(Number(assessment.x_num), -1, 1),
+    yNum: clamp(Number(assessment.y_num), -1, 1),
+    xQual: clamp(Number(assessment.x_qual), -1, 1),
+    yQual: clamp(Number(assessment.y_qual), -1, 1),
+    xTotal: clamp(Number(assessment.x_total), -1, 1),
+    yTotal: clamp(Number(assessment.y_total), -1, 1),
+    concretenessScore: clamp(Number(assessment.concreteness_score), 0, 100),
+    consistencyScore: clamp(Number(assessment.consistency_score), 0, 100),
+    uncertaintyRadius: clamp(Number(assessment.uncertainty_radius), 0, 1),
+    scoringSource: assessment.scoring_source === "gemini_blind_llm" ? "gemini_blind_llm" : "blind_local_rubric",
+    answers: answersMap,
+    createdAt: serverTimestampFn(),
+  };
+}
+
+async function saveAnonymousSubmissionToFirestore(records, assessment) {
+  const consentBox = document.getElementById("v2-save-db-checkbox");
+  if (consentBox && !consentBox.checked) {
+    setDbStatus("Nimetön tietokantatallennus ei ole valittuna — tuloksesi näkyy vain omassa selaimessasi.", "muted");
+    return;
+  }
+
+  const fingerprint = JSON.stringify({
+    role: v2State.role,
+    alpha: v2State.alpha,
+    records: records.map((r) => [r.question_id, r.likert_answer, r.initial_explanation, r.followup_1_answer, r.followup_2_question, r.followup_2_answer]),
+  });
+  if (fingerprint === v2State.lastSavedFingerprint) {
+    setDbStatus("✓ Tämä nimetön vastauskokonaisuus on jo tallennettu tietokantaan analyysia varten.", "success");
+    return;
+  }
+
+  setDbStatus("Tallennetaan nimetöntä vastausta tietokantaan analyysia varten…", "info");
+  try {
+    const { db, collection, addDoc, serverTimestamp } = await getFirestoreClient();
+    const payload = buildAnonymousSubmissionPayload(records, assessment, serverTimestamp);
+    if (!payload) return;
+    await addDoc(collection(db, "anonymous_submissions"), payload);
+    v2State.lastSavedFingerprint = fingerprint;
+    setDbStatus("✓ Vastaukset tallennettu täysin nimettömänä tietokantaan tilastollista analyysia varten (ei nimi-, sähköposti- tai IP-tietoja).", "success");
+  } catch (err) {
+    console.warn("Anonyymi Firestore-tallennus epäonnistui:", err);
+    setDbStatus("Tuloksesi laskettiin, mutta anonyymi tietokantatallennus ei juuri nyt onnistunut.", "warn");
+  }
+}
+
 function renderAssessmentResult() {
   const wrap = document.getElementById("v2-results-section");
   const a = v2State.assessment;
@@ -730,7 +851,7 @@ function renderResultCompass(assessment) {
     textposition: "top center",
     textfont: { size: 12, color: "#0F172A" },
     marker: { size: 18, color: "#EF4444", symbol: "star", line: { width: 2, color: "#111827" } },
-    name: "Sinun profiilisi (Vaalikone 2.0)",
+    name: "Sinun profiilisi (Liberaali vaalikone)",
     hovertemplate: `<b>Sinun profiilisi</b><br>Talous (X)=%{x:+.2f}<br>Arvot (Y)=%{y:+.2f}<extra></extra>`,
   });
 
@@ -1019,6 +1140,7 @@ function bindV2Events() {
       v2State.assessment = await scoreInterviewBlind(recs, v2State.alpha);
       renderAssessmentResult();
       document.getElementById("v2-results-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      await saveAnonymousSubmissionToFirestore(recs, v2State.assessment);
     } finally {
       v2State.isScoring = false;
       btn.textContent = orig;
@@ -1030,7 +1152,9 @@ function bindV2Events() {
     v2State.records = {};
     v2State.assessment = null;
     v2State.currentIndex = 0;
+    v2State.lastSavedFingerprint = "";
     persistRecords();
+    setDbStatus("");
     renderInterviewCard();
     renderAllQuestionsOverview();
     renderAssessmentResult();

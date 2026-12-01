@@ -991,7 +991,7 @@ function bindControls() {
     document.getElementById("panel-history"),
     document.getElementById("panel-vaalikone2"),
   ];
-  const tabHashes = ["#nelikentta", "#muutos", "#vaalikone2"];
+  const tabHashes = ["#nelikentta", "#muutos", "#liberaali-vaalikone"];
 
   const activateTab = async (idx) => {
     tabs.forEach((tab, i) => {
@@ -1033,7 +1033,7 @@ function bindControls() {
 
   if (window.location.hash === "#muutos") {
     activateTab(1);
-  } else if (window.location.hash === "#vaalikone2") {
+  } else if (window.location.hash === "#liberaali-vaalikone" || window.location.hash === "#vaalikone2") {
     activateTab(2);
   }
 }

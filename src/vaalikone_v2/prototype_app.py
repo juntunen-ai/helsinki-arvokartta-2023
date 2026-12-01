@@ -26,7 +26,7 @@ from src.vaalikone_v2.scorer import BlindCandidateAssessment, score_interview_bl
 PARQUET_2023 = PROJECT_ROOT / "data" / "processed" / "helsinki_analyzed.parquet"
 
 st.set_page_config(
-    page_title="Vaalikone 2.0 – Adaptiivinen LLM-haastattelu (Malli A)",
+    page_title="Liberaali vaalikone – Hybridi LLM-haastattelu (20 kysymystä)",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -133,7 +133,7 @@ def main() -> None:
     init_session_state()
 
     st.markdown(
-        "<h1 style='margin:0 0 0.2rem; font-size:1.55rem;'>Vaalikone 2.0 – Hybridi kielimallihaastattelu (Malli A · Vaihe 1 prototyyppi)</h1>",
+        "<h1 style='margin:0 0 0.2rem; font-size:1.55rem;'>Liberaali vaalikone – Hybridi kielimallihaastattelu (20 kysymystä)</h1>",
         unsafe_allow_html=True,
     )
     st.caption(

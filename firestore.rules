@@ -1,0 +1,212 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Project: helsinki-arvokartta-2023 (Liberaali vaalikone)
+// Database: (default) Cloud Firestore Standard edition
+//
+// Access Model:
+//   Strictly anonymous, public write-once (create-only) statistical dropbox.
+//   Firebase Auth is intentionally not used so submissions contain zero user
+//   identity or PII. All client read, update, and delete operations are
+//   completely denied; statistical exports are performed exclusively via
+//   Admin SDK or the Firebase Console.
+//
+// Collection: anonymous_submissions
+// Document ID: Auto-generated or client-generated opaque ID (1..128 chars)
+// Client Operations: create ONLY (read, update, delete denied)
+// Fields (all 16 required; no extraneous fields permitted):
+//   - schemaVersion: string (required, immutable, == "2.0-liberaali-vaalikone")
+//       Schema identifier for statistical export compatibility.
+//   - role: string (required, immutable, in ["Ehdokas", "Äänestäjä"])
+//       Self-selected respondent role.
+//   - answeredCount: int (required, immutable, 1..20, == answers.size())
+//       Number of answered questions included in the answers map.
+//   - alpha: number (int or float, required, immutable, 0..1)
+//       Blending weight between numerical and qualitative scores.
+//   - xNum: number (int or float, required, immutable, -1..1)
+//       Numerical economic axis score.
+//   - yNum: number (int or float, required, immutable, -1..1)
+//       Numerical value/liberal-conservative axis score.
+//   - xQual: number (int or float, required, immutable, -1..1)
+//       Qualitative economic axis score.
+//   - yQual: number (int or float, required, immutable, -1..1)
+//       Qualitative value axis score.
+//   - xTotal: number (int or float, required, immutable, -1..1)
+//       Combined economic axis score.
+//   - yTotal: number (int or float, required, immutable, -1..1)
+//       Combined value axis score.
+//   - concretenessScore: number (int or float, required, immutable, 0..100)
+//       Aggregate concreteness score across open-text answers.
+//   - consistencyScore: number (int or float, required, immutable, 0..100)
+//       Aggregate consistency score between numerical and textual answers.
+//   - uncertaintyRadius: number (int or float, required, immutable, 0..1)
+//       Estimated uncertainty radius for the compass position.
+//   - scoringSource: string (required, immutable, in ["blind_local_rubric", "gemini_blind_llm"])
+//       Blind scoring engine that produced the qualitative assessment.
+//   - answers: map (required, immutable, 1..20 entries, size == answeredCount)
+//       Allowed keys only: E1..E10, V1..V10.
+//       Each present entry is a map with strictly these 5 required fields:
+//         - likert: int (1..6)
+//         - expl: string (0..1200 chars)
+//         - f1: string (0..1200 chars)
+//         - f2q: string (0..500 chars)
+//         - f2: string (0..1200 chars)
+//   - createdAt: timestamp (required, immutable, == request.time)
+//       Server-assigned creation timestamp (enforces serverTimestamp()).
+//
+// All other collections and subcollections: DENIED (read & write).
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Validate that the document contains only the allowed fields (blocks PII & schema pollution)
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // Validate that all required fields are present
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Validate that a value is a finite number (int or float) within [minVal, maxVal]
+    // Note: NaN and +/-Infinity fail range comparisons in CEL.
+    function isNumberInRange(val, minVal, maxVal) {
+      return val is number && val >= minVal && val <= maxVal;
+    }
+
+    // Validate a single question answer entry inside the answers map.
+    // Note: entry.size() == 5 paired with entry.keys().hasOnly(allowedEntryKeys)
+    // is mathematically equivalent to hasOnly + hasAll for the 5 distinct keys,
+    // while keeping 20-question submissions safely within Firestore's expression budget.
+    function isValidAnswerEntry(entry, allowedEntryKeys, validLikertValues) {
+      return entry is map &&
+        entry.size() == 5 &&
+        entry.keys().hasOnly(allowedEntryKeys) &&
+        entry.likert is int &&
+        entry.likert in validLikertValues &&
+        entry.expl is string &&
+        entry.expl.size() <= 1200 &&
+        entry.f1 is string &&
+        entry.f1.size() <= 1200 &&
+        entry.f2q is string &&
+        entry.f2q.size() <= 500 &&
+        entry.f2 is string &&
+        entry.f2.size() <= 1200;
+    }
+
+    // Validate the answers map and every present question entry (E1..E10, V1..V10)
+    function isValidAnswersMap(answers, expectedCount) {
+      let validQuestionIds = [
+        'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9', 'E10',
+        'V1', 'V2', 'V3', 'V4', 'V5', 'V6', 'V7', 'V8', 'V9', 'V10'
+      ];
+      let entryKeys = ['likert', 'expl', 'f1', 'f2q', 'f2'];
+      let likertVals = [1, 2, 3, 4, 5, 6];
+      return answers is map &&
+        answers.size() >= 1 &&
+        answers.size() <= 20 &&
+        answers.size() == expectedCount &&
+        answers.keys().hasOnly(validQuestionIds) &&
+        (!('E1' in answers) || isValidAnswerEntry(answers.E1, entryKeys, likertVals)) &&
+        (!('E2' in answers) || isValidAnswerEntry(answers.E2, entryKeys, likertVals)) &&
+        (!('E3' in answers) || isValidAnswerEntry(answers.E3, entryKeys, likertVals)) &&
+        (!('E4' in answers) || isValidAnswerEntry(answers.E4, entryKeys, likertVals)) &&
+        (!('E5' in answers) || isValidAnswerEntry(answers.E5, entryKeys, likertVals)) &&
+        (!('E6' in answers) || isValidAnswerEntry(answers.E6, entryKeys, likertVals)) &&
+        (!('E7' in answers) || isValidAnswerEntry(answers.E7, entryKeys, likertVals)) &&
+        (!('E8' in answers) || isValidAnswerEntry(answers.E8, entryKeys, likertVals)) &&
+        (!('E9' in answers) || isValidAnswerEntry(answers.E9, entryKeys, likertVals)) &&
+        (!('E10' in answers) || isValidAnswerEntry(answers.E10, entryKeys, likertVals)) &&
+        (!('V1' in answers) || isValidAnswerEntry(answers.V1, entryKeys, likertVals)) &&
+        (!('V2' in answers) || isValidAnswerEntry(answers.V2, entryKeys, likertVals)) &&
+        (!('V3' in answers) || isValidAnswerEntry(answers.V3, entryKeys, likertVals)) &&
+        (!('V4' in answers) || isValidAnswerEntry(answers.V4, entryKeys, likertVals)) &&
+        (!('V5' in answers) || isValidAnswerEntry(answers.V5, entryKeys, likertVals)) &&
+        (!('V6' in answers) || isValidAnswerEntry(answers.V6, entryKeys, likertVals)) &&
+        (!('V7' in answers) || isValidAnswerEntry(answers.V7, entryKeys, likertVals)) &&
+        (!('V8' in answers) || isValidAnswerEntry(answers.V8, entryKeys, likertVals)) &&
+        (!('V9' in answers) || isValidAnswerEntry(answers.V9, entryKeys, likertVals)) &&
+        (!('V10' in answers) || isValidAnswerEntry(answers.V10, entryKeys, likertVals));
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidAnonymousSubmission(submissionId, data) {
+      let allowedFields = [
+        'schemaVersion',
+        'role',
+        'answeredCount',
+        'alpha',
+        'xNum',
+        'yNum',
+        'xQual',
+        'yQual',
+        'xTotal',
+        'yTotal',
+        'concretenessScore',
+        'consistencyScore',
+        'uncertaintyRadius',
+        'scoringSource',
+        'answers',
+        'createdAt'
+      ];
+      return submissionId is string &&
+        submissionId.size() >= 1 &&
+        submissionId.size() <= 128 &&
+        hasOnlyAllowedFields(data, allowedFields) &&
+        hasRequiredFields(data, allowedFields) &&
+        data.schemaVersion is string &&
+        data.schemaVersion == '2.0-liberaali-vaalikone' &&
+        data.role is string &&
+        data.role in ['Ehdokas', 'Äänestäjä'] &&
+        data.answeredCount is int &&
+        data.answeredCount >= 1 &&
+        data.answeredCount <= 20 &&
+        isNumberInRange(data.alpha, 0, 1) &&
+        isNumberInRange(data.xNum, -1, 1) &&
+        isNumberInRange(data.yNum, -1, 1) &&
+        isNumberInRange(data.xQual, -1, 1) &&
+        isNumberInRange(data.yQual, -1, 1) &&
+        isNumberInRange(data.xTotal, -1, 1) &&
+        isNumberInRange(data.yTotal, -1, 1) &&
+        isNumberInRange(data.concretenessScore, 0, 100) &&
+        isNumberInRange(data.consistencyScore, 0, 100) &&
+        isNumberInRange(data.uncertaintyRadius, 0, 1) &&
+        data.scoringSource is string &&
+        data.scoringSource in ['blind_local_rubric', 'gemini_blind_llm'] &&
+        isValidAnswersMap(data.answers, data.answeredCount) &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /anonymous_submissions/{submissionId} {
+      // Strictly write-once anonymous statistical dropbox:
+      // Visitors cannot read, list, update, or delete any submission.
+      allow read: if false;
+      allow create: if isValidAnonymousSubmission(submissionId, request.resource.data);
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // Default deny for all other collections and nested subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
