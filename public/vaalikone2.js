@@ -850,8 +850,8 @@ function renderResultCompass(assessment) {
     fill: "toself",
     x: cx,
     y: cy,
-    fillcolor: "rgba(239, 68, 68, 0.14)",
-    line: { color: "rgba(239, 68, 68, 0.65)", width: 1.5, dash: "dot" },
+    fillcolor: "rgba(249, 176, 0, 0.20)",
+    line: { color: "#000000", width: 1.6, dash: "dot" },
     name: `Epävarmuussäde (±${r.toFixed(2)})`,
     hoverinfo: "skip",
   });
@@ -864,8 +864,8 @@ function renderResultCompass(assessment) {
     y: [assessment.y_total],
     text: ["Sinun sijaintisi"],
     textposition: "top center",
-    textfont: { size: 12, color: "#0F172A" },
-    marker: { size: 18, color: "#EF4444", symbol: "star", line: { width: 2, color: "#111827" } },
+    textfont: { size: 12, color: "#000000", family: "Raleway, Arial, sans-serif" },
+    marker: { size: 20, color: "#F9B000", symbol: "star", line: { width: 2.2, color: "#000000" } },
     name: "Sinun profiilisi (Liberaali vaalikone)",
     hovertemplate: `<b>Sinun profiilisi</b><br>Talous (X)=%{x:+.2f}<br>Arvot (Y)=%{y:+.2f}<extra></extra>`,
   });
@@ -878,8 +878,8 @@ function renderResultCompass(assessment) {
   ].map((item) => ({
     ...item,
     showarrow: false,
-    font: { size: 11, color: "#475569" },
-    bgcolor: "rgba(248, 250, 252, 0.88)",
+    font: { size: 11, color: "#4D4D4D", family: "Raleway, Arial, sans-serif" },
+    bgcolor: "#F5F5F5",
     borderpad: 3,
   }));
 
@@ -896,37 +896,40 @@ function renderResultCompass(assessment) {
       showarrow: true,
       arrowhead: 2,
       arrowwidth: 2.4,
-      arrowcolor: "#111827",
+      arrowcolor: "#000000",
     });
   }
 
   const layout = {
     height: 580,
     margin: { l: 64, r: 24, t: 24, b: 84 },
-    plot_bgcolor: "#F8FAFC",
+    font: { family: "Raleway, Arial, sans-serif", color: "#4D4D4D" },
+    plot_bgcolor: "#F5F5F5",
     paper_bgcolor: "#FFFFFF",
     shapes: [
-      { type: "line", x0: -1.08, x1: 1.08, y0: 0, y1: 0, line: { color: "rgba(100,116,139,0.45)", width: 1.4 } },
-      { type: "line", x0: 0, x1: 0, y0: -1.08, y1: 1.08, line: { color: "rgba(100,116,139,0.45)", width: 1.4 } },
+      { type: "line", x0: -1.08, x1: 1.08, y0: 0, y1: 0, line: { color: "#A6A6A6", width: 1.4 } },
+      { type: "line", x0: 0, x1: 0, y0: -1.08, y1: 1.08, line: { color: "#A6A6A6", width: 1.4 } },
     ],
     annotations,
     xaxis: {
-      title: "◄ Vasemmisto (-1) · TALOUS (X) · Oikeisto (+1) ►",
+      title: { text: "◄ Vasemmisto (-1) · TALOUS (X) · Oikeisto (+1) ►", font: { size: 12, color: "#000000" } },
       range: [-1.08, 1.08],
       dtick: 0.5,
+      gridcolor: "#D2D2D2",
       constrain: "domain",
       zeroline: false,
     },
     yaxis: {
-      title: "◄ Liberaali (-1) · ARVOT (Y) · Konservatiivi (+1) ►",
+      title: { text: "◄ Liberaali (-1) · ARVOT (Y) · Konservatiivi (+1) ►", font: { size: 12, color: "#000000" } },
       range: [-1.08, 1.08],
       dtick: 0.5,
+      gridcolor: "#D2D2D2",
       scaleanchor: "x",
       scaleratio: 1.0,
       constrain: "domain",
       zeroline: false,
     },
-    legend: { orientation: "h", y: -0.16, x: 0.5, xanchor: "center" },
+    legend: { orientation: "h", y: -0.16, x: 0.5, xanchor: "center", font: { color: "#4D4D4D" } },
   };
 
   window.Plotly.react(plotEl, traces, layout, { responsive: true, displaylogo: false });
