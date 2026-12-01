@@ -24,16 +24,18 @@ def test_malli_a_question_bank_is_balanced_and_orthogonal():
         assert len(q.fallback_followup_2) >= 20
 
 
-def test_waterways_questions_present_with_followups():
-    """Ympäristökysymyksissä on vesistö- ja vaelluskalavesistökysymykset sekä molemmissa 2 jatkokysymystä."""
+def test_waterways_and_core_duties_questions_present_with_followups():
+    """Kysymyspankissa on vesistö- ja vaelluskalavesistökysymykset sekä valtion roolin ja ydintehtävien resurssikysymys."""
     by_id = {q.id: q for q in CORE_QUESTIONS_MALLI_A}
-    assert "V2" in by_id and "V3" in by_id
+    assert "V2" in by_id and "V3" in by_id and "E7" in by_id
     assert "vesistö" in by_id["V2"].statement.lower()
     assert "vaelluskala" in by_id["V3"].statement.lower()
-    for qid in ("V2", "V3"):
-        f1 = generate_followup(qid, 1, 5, "Vesistöjen tila on parannettava.", use_llm=False)
-        f2 = generate_followup(qid, 2, 5, "Vesistöjen tila on parannettava.", f1.question_text, "Saastuttaja maksaa.", use_llm=False)
-        assert f1.step == 1 and len(f1.question_text) >= 20
+    assert "ydintehtäv" in by_id["E7"].statement.lower()
+    assert "työntekijä" in by_id["E7"].statement.lower()
+    for qid in ("E7", "V2", "V3"):
+        f1 = generate_followup(qid, 1, 5, "Resurssit on kohdennettava oikein.", use_llm=False)
+        f2 = generate_followup(qid, 2, 5, "Resurssit on kohdennettava oikein.", f1.question_text, "Konkreettinen rajaus.", use_llm=False)
+        assert f1.step == 1 and f1.source == "standardized" and len(f1.question_text) >= 20
         assert f2.step == 2 and len(f2.question_text) >= 20
 
 

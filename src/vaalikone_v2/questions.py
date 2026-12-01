@@ -50,18 +50,18 @@ CORE_QUESTIONS_MALLI_A: List[CoreQuestion] = [
     CoreQuestion(
         id="E1",
         axis="X",
-        subdimension="Julkisen talouden sopeutus ja ydintehtävät",
+        subdimension="Julkisen talouden sopeutus (menot vs. verot)",
         polarity=+1,
         weight=1.2,
         statement=(
-            "Valtiontalouden alijäämä tulee kattaa ensisijaisesti julkisia menoja karsimalla ja ydintehtäviin keskittymällä, "
-            "vaikka se heikentäisi osaa julkisista palveluista."
+            "Valtiontalouden alijäämä tulee kattaa ensisijaisesti julkisia menoja leikkaamalla veronkorotusten sijaan, "
+            "vaikka se heikentäisi osaa julkisista palveluista ja tulonsiirroista."
         ),
-        tradeoff_hint="Menoleikkaukset ja ydintehtävien rajaus vs. veronkorotukset tai lisävelka.",
+        tradeoff_hint="Menoleikkaukset vs. veronkorotukset tai lisävelka.",
         rubric_negative_pole="Puolustaa veronkorotuksia tai julkista rahoitusta palvelutason säilyttämiseksi; torjuu laajat menoleikkaukset.",
-        rubric_positive_pole="Priorisoi selkeät menoleikkaukset ja julkisen sektorin rajaamisen ydintehtäviin veronkorotusten sijaan; nimeää konkreettisia säästökohteita.",
+        rubric_positive_pole="Priorisoi selkeät menoleikkaukset veronkorotusten ja velkaantumisen sijaan; nimeää konkreettisia säästökohteita.",
         fallback_followup_1=(
-            "Mitkä kaksi konkreettista julkisen sektorin menoerää tai tehtävää rajaisit tai rahoittaisit eri tavalla ensimmäisenä, "
+            "Mitkä kaksi konkreettista julkisen talouden menoerää tai verolajia muuttaisit ensimmäisenä alijäämän kattamiseksi, "
             "ja minkä suuruisesta sopeutuksesta puhutaan?"
         ),
         fallback_followup_2=(
@@ -157,43 +157,45 @@ CORE_QUESTIONS_MALLI_A: List[CoreQuestion] = [
     CoreQuestion(
         id="E6",
         axis="X",
-        subdimension="Valtion yritysomistukset ja teollisuustuet",
+        subdimension="Valtion omistajuus, monopolit ja teollisuustuet",
         polarity=-1,
         weight=1.0,
         statement=(
-            "Valtion tulee rahoittaa ja omistaa aktiivisesti yrityksiä sekä tukea strategista teollisuutta julkisin varoin, "
-            "vaikka se kasvattaisi valtion roolia markkinoilla."
+            "Valtion tulee säilyttää keskeiset kaupalliset monopolit (kuten Alko ja Veikkaus) sekä omistaa ja tukea strategista teollisuutta julkisin varoin, "
+            "vaikka se rajoittaisi kilpailua ja kasvattaisi valtion roolia markkinoilla."
         ),
-        tradeoff_hint="Aktiivinen valtion teollisuus- ja omistajapolitiikka vs. yritystukien purku ja neutraali markkina.",
-        rubric_negative_pole="Kannattaa aktiivista valtion omistajuutta, julkisia sijoitusyhtiöitä ja yritystukia teollisuus- ja työllisyystavoitteisiin.",
-        rubric_positive_pole="Vastustaa yritystukia ja valtion markkinaomistuksia (esim. Solidium, suorat yritystuet); luottaa yksityiseen pääomaan.",
+        tradeoff_hint="Valtion aktiivinen omistaja-, monopoli- ja tukipolitiikka vs. monopolien ja yritystukien purku sekä vapaa kilpailu.",
+        rubric_negative_pole="Kannattaa aktiivista valtion omistajuutta, Alkon/Veikkauksen kaltaisten monopolien säilyttämistä ja yritystukia teollisuus- ja ohjaustavoitteisiin.",
+        rubric_positive_pole="Vastustaa yritystukia, valtion markkinaomistuksia ja monopoleja; haluaa avata rahapelit lisenssimallille, alkoholin vähittäismyynnin ja raideliikenteen kilpailulle.",
         fallback_followup_1=(
-            "Mitkä nykyiset yritystuet tai valtion omistusyhtiöt säilyttäisit ja mistä luopuisit ensimmäisenä?"
+            "Mitkä nykyiset yritystuet, valtion omistusyhtiöt tai monopolit (Alko, Veikkaus, raideliikenne) säilyttäisit ja mistä luopuisit ensimmäisenä?"
         ),
         fallback_followup_2=(
-            "Kun kilpailijamaat jakavat miljarditukia teollisuudelleen, toiset varoittavat verovarojen haaskauksesta ja toiset investointien karkaamisesta. "
-            "Miten Suomen tulisi toimia?"
+            "Kun kilpailijamaat jakavat miljarditukia teollisuudelleen tai monopolin purku herättää huolta haittojen torjunnasta, "
+            "miten punnitset vapaan kilpailun hyödyt ja julkisen ohjauksen tarpeen?"
         ),
     ),
     CoreQuestion(
         id="E7",
         axis="X",
-        subdimension="Valtion monopolit ja markkinoiden avaaminen",
+        subdimension="Valtion roolin pienentäminen ja ydintehtävien resurssit",
         polarity=+1,
-        weight=1.0,
+        weight=1.2,
         statement=(
-            "Valtion kaupalliset monopolit (kuten Alko ja Veikkaus) tulee purkaa ja raideliikenne avata täydelle kilpailulle, "
-            "vaikka se vähentäisi valtion suoraa ohjausta näillä aloilla."
+            "Valtion roolia ja julkisen sektorin tehtäväkenttää tulee pienentää selvästi, jotta rahoitus, työntekijät ja muut resurssit "
+            "riittävät valtion ydintehtäviin (kuten turvallisuuteen, oikeusvaltioon ja perusopetukseen), "
+            "vaikka monista nykyisistä julkisista tuista ja lisäpalveluista jouduttaisiin luopumaan."
         ),
-        tradeoff_hint="Elinkeinovapaus, lisenssimalli ja kilpailu vs. monopolin ohjaus- ja haittojentorjuntaperustelut.",
-        rubric_negative_pole="Puolustaa Alkon, Veikkauksen tai VR:n monopoliasemaa kansanterveys-, edunsaaja- tai palveluperusteilla.",
-        rubric_positive_pole="Kannattaa monopolien purkamista, lisenssijärjestelmää rahapeleihin, alkoholin vähittäismyynnin avaamista ja raideliikenteen kilpailua.",
+        tradeoff_hint="Kapea, resursseiltaan vahva ydintehtävävaltio vs. laaja hyvinvointivaltio ja julkisen sektorin kattava tehtäväkenttä.",
+        rubric_negative_pole="Puolustaa laajaa hyvinvointivaltiota ja julkisen sektorin kattavaa palveluroolia; ratkaisee rahoitus- ja työvoimahaasteet mieluummin veropohjaa vahvistamalla tai tuottavuudella kuin tehtäviä karsimalla.",
+        rubric_positive_pole="Kannattaa valtion roolin ja julkisen sektorin koon selkeää pienentämistä, jotta verorahat, työntekijät ja muut resurssit riittävät valtion ydintehtäviin.",
         fallback_followup_1=(
-            "Miten järjestäisit rahapelien haittojen torjunnan tai syrjäseutujen junayhteydet, jos monopolit puretaan tai säilytetään?"
+            "Mitkä tehtävät kuuluvat mielestäsi ehdottomasti valtion ydintehtäviin, ja mistä nykyisistä julkisista tehtävistä, virastoista tai tuista "
+            "siirtäisit rahoitusta ja työvoimaa niihin (tai miten muuten turvaisit resurssit)?"
         ),
         fallback_followup_2=(
-            "Jos kilpailun avaaminen laskisi hintoja tai lisäisi tarjontaa mutta muuttaisi valtion osinkotuloja tai kulutustottumuksia, "
-            "kumpi vaikutus painaa sinulle enemmän?"
+            "Jos työikäisen väestön supistuessa julkiselle sektorille ei riitä sekä työntekijöitä että verorahoja kaikkien nykyisten tehtävien hoitamiseen, "
+            "kumpi joustaa mielestäsi ensin: valtion tehtävien määrä vai palveluiden laatu ja veroaste?"
         ),
     ),
     CoreQuestion(
