@@ -162,8 +162,8 @@ function renderTrajectoryPlot() {
   const traces = [];
   const annotations = [
     {
-      x: -1.72,
-      y: 1.72,
+      x: -1.82,
+      y: 1.82,
       text: "↖ Vasemmisto · Konservatiivi",
       showarrow: false,
       font: { size: 11, color: "#475569" },
@@ -173,8 +173,8 @@ function renderTrajectoryPlot() {
       yanchor: "top",
     },
     {
-      x: 1.72,
-      y: 1.72,
+      x: 1.82,
+      y: 1.82,
       text: "Oikeisto · Konservatiivi ↗",
       showarrow: false,
       font: { size: 11, color: "#475569" },
@@ -184,8 +184,8 @@ function renderTrajectoryPlot() {
       yanchor: "top",
     },
     {
-      x: -1.72,
-      y: -1.72,
+      x: -1.82,
+      y: -1.82,
       text: "↙ Vasemmisto · Liberaali",
       showarrow: false,
       font: { size: 11, color: "#475569" },
@@ -195,8 +195,8 @@ function renderTrajectoryPlot() {
       yanchor: "bottom",
     },
     {
-      x: 1.72,
-      y: -1.72,
+      x: 1.82,
+      y: -1.82,
       text: "Oikeisto · Liberaali ↘",
       showarrow: false,
       font: { size: 11, color: "#475569" },
@@ -287,7 +287,7 @@ function renderTrajectoryPlot() {
       y: last.y_z,
       text: `<b>${code} ${last.year}</b>`,
       showarrow: false,
-      yshift: 17,
+      yshift: last.y_z > 1.35 ? -18 : 17,
       font: { size: isFocus ? 11 : 9, color: isFocus ? "#0F172A" : "#64748B" },
       bgcolor: isFocus ? "rgba(255,255,255,0.92)" : "rgba(255,255,255,0.65)",
       bordercolor: isFocus ? pObj.color : "rgba(203,213,225,0.5)",
@@ -317,13 +317,13 @@ function renderTrajectoryPlot() {
     plot_bgcolor: "#F8FAFC",
     paper_bgcolor: "#FFFFFF",
     shapes: [
-      { type: "line", x0: -1.8, x1: 1.8, y0: 0, y1: 0, line: { width: 1.5, color: "rgba(100,116,139,0.45)" } },
-      { type: "line", x0: 0, x1: 0, y0: -1.8, y1: 1.8, line: { width: 1.5, color: "rgba(100,116,139,0.45)" } },
+      { type: "line", x0: -1.88, x1: 1.88, y0: 0, y1: 0, line: { width: 1.5, color: "rgba(100,116,139,0.45)" } },
+      { type: "line", x0: 0, x1: 0, y0: -1.88, y1: 1.88, line: { width: 1.5, color: "rgba(100,116,139,0.45)" } },
     ],
     annotations,
     xaxis: {
       title: { text: "◄ Vasemmisto   ·   TALOUS (X, Z-piste)   ·   Oikeisto ►", font: { size: 12, color: "#0F172A" }, standoff: 10 },
-      range: [-1.8, 1.8],
+      range: [-1.88, 1.88],
       dtick: 0.5,
       gridcolor: "rgba(203,213,225,0.55)",
       zeroline: false,
@@ -331,7 +331,7 @@ function renderTrajectoryPlot() {
     },
     yaxis: {
       title: { text: "◄ Liberaali   ·   ARVOT (Y, Z-piste)   ·   Konservatiivi ►", font: { size: 12, color: "#0F172A" }, standoff: 10 },
-      range: [-1.8, 1.8],
+      range: [-1.88, 1.88],
       dtick: 0.5,
       gridcolor: "rgba(203,213,225,0.55)",
       zeroline: false,
@@ -580,7 +580,7 @@ function renderAnchorQuestions() {
     paper_bgcolor: "#FFFFFF",
     shapes,
     xaxis: {
-      title: { text: "Keskiarvo Likert-asteikolla (1 = täysin eri mieltä · 5 = täysin samaa mieltä)", font: { size: 11, color: "#475569" } },
+      title: { text: "Keskiarvo (1 = täysin eri mieltä · 5 = täysin samaa mieltä)", font: { size: 11, color: "#475569" } },
       range: [1, 5],
       dtick: 1,
       gridcolor: "rgba(203,213,225,0.55)",

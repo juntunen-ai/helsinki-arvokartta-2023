@@ -222,7 +222,7 @@ body {
 
 .sub-plot {
   width: 100%;
-  min-height: 340px;
+  min-height: 360px;
 }
 
 .summary-table tbody tr.highlight-row td,
@@ -630,13 +630,13 @@ input[type="range"]:disabled {
   color: var(--text-secondary);
   font-weight: 600;
   text-align: left;
-  padding: 0.6rem 0.7rem;
+  padding: 0.52rem 0.52rem;
   border-bottom: 1px solid var(--border-strong);
   white-space: nowrap;
 }
 
 .summary-table td {
-  padding: 0.55rem 0.7rem;
+  padding: 0.5rem 0.52rem;
   border-bottom: 1px solid var(--border-color);
   white-space: nowrap;
 }
