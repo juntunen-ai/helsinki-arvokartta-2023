@@ -1,4 +1,4 @@
-"""Vaihe 1 – Interaktiivinen MVP-prototyyppi: Vaalikone 2.0 (Malli A: 12 kysymystä × 2 jatkokysymystä).
+"""Vaihe 1 – Interaktiivinen MVP-prototyyppi: Vaalikone 2.0 (Malli A: 20 kysymystä × 2 jatkokysymystä).
 
 Käynnistys:
     .venv/bin/streamlit run src/vaalikone_v2/prototype_app.py --server.port 8503
@@ -137,7 +137,7 @@ def main() -> None:
         unsafe_allow_html=True,
     )
     st.caption(
-        "12 ortogonaalista trade-off-kysymystä (6 Talous + 6 Arvot, 1–6-asteikko) × 2 kohdennettua jatkokysymystä per väite + sokea rubriikkipisteytys."
+        "20 ortogonaalista trade-off-kysymystä (10 Talous + 10 Arvot, ml. vesistönsuojelu ja vaelluskalavesistöt, 1–6-asteikko) × 2 kohdennettua jatkokysymystä per väite + sokea rubriikkipisteytys."
     )
 
     with st.sidebar:
@@ -150,11 +150,11 @@ def main() -> None:
         st.divider()
         st.metric("Vastattuja pääkysymyksiä", f"{len(answered_ids)} / {len(CORE_QUESTIONS_MALLI_A)}")
         if answered_ids:
-            if st.button("Laske sokea nelikenttäsijoitus", type="primary", use_container_width=True):
+            if st.button("Laske sokea nelikenttäsijoitus", type="primary", width="stretch"):
                 recs = list(st.session_state["v2_records"].values())
                 with st.spinner("Suoritetaan sokea rubriikkipisteytys (ilman nimeä tai puoluetta)..."):
                     st.session_state["v2_assessment"] = score_interview_blind(recs, alpha=alpha, use_llm=use_llm)
-        if st.button("Aloita alusta", use_container_width=True):
+        if st.button("Aloita alusta", width="stretch"):
             st.session_state["v2_records"] = {}
             st.session_state["v2_q_idx"] = 0
             st.session_state["v2_assessment"] = None

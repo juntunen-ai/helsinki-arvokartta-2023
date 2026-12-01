@@ -1,1 +1,1 @@
-"""Vaalikone 2.0 (Malli A): adaptiivinen 12 kysymyksen × 2 jatkokysymyksen vaalikonemoottori."""
+"""Vaalikone 2.0 (Malli A): adaptiivinen 20 kysymyksen × 2 jatkokysymyksen vaalikonemoottori."""

@@ -11,14 +11,30 @@ from src.vaalikone_v2.scorer import build_blind_transcript, score_interview_blin
 
 
 def test_malli_a_question_bank_is_balanced_and_orthogonal():
-    """Malli A:ssa on 6 X- ja 6 Y-kysymystä täsmälleen 50/50 polariteettitasapainolla."""
+    """Malli A:ssa on 10 X- ja 10 Y-kysymystä (yht. 20) täsmälleen 50/50 polariteettitasapainolla."""
     x_qs = [q for q in CORE_QUESTIONS_MALLI_A if q.axis == "X"]
     y_qs = [q for q in CORE_QUESTIONS_MALLI_A if q.axis == "Y"]
-    assert len(x_qs) == 6
-    assert len(y_qs) == 6
+    assert len(x_qs) == 10
+    assert len(y_qs) == 10
     assert sum(q.polarity for q in x_qs) == 0
     assert sum(q.polarity for q in y_qs) == 0
-    assert len({q.id for q in CORE_QUESTIONS_MALLI_A}) == 12
+    assert len({q.id for q in CORE_QUESTIONS_MALLI_A}) == 20
+    for q in CORE_QUESTIONS_MALLI_A:
+        assert len(q.fallback_followup_1) >= 20
+        assert len(q.fallback_followup_2) >= 20
+
+
+def test_waterways_questions_present_with_followups():
+    """Ympäristökysymyksissä on vesistö- ja vaelluskalavesistökysymykset sekä molemmissa 2 jatkokysymystä."""
+    by_id = {q.id: q for q in CORE_QUESTIONS_MALLI_A}
+    assert "V2" in by_id and "V3" in by_id
+    assert "vesistö" in by_id["V2"].statement.lower()
+    assert "vaelluskala" in by_id["V3"].statement.lower()
+    for qid in ("V2", "V3"):
+        f1 = generate_followup(qid, 1, 5, "Vesistöjen tila on parannettava.", use_llm=False)
+        f2 = generate_followup(qid, 2, 5, "Vesistöjen tila on parannettava.", f1.question_text, "Saastuttaja maksaa.", use_llm=False)
+        assert f1.step == 1 and len(f1.question_text) >= 20
+        assert f2.step == 2 and len(f2.question_text) >= 20
 
 
 def test_scale_likert_6_bounds_and_symmetry():

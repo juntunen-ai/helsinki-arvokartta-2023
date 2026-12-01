@@ -1,9 +1,14 @@
-"""Malli A: 12 ortogonaalista trade-off-pääkysymystä (6 Talous X + 6 Arvot Y).
+"""Malli A (20 kysymystä): 20 ortogonaalista trade-off-pääkysymystä (10 Talous X + 10 Arvot Y).
+
+Teemoituksessa on huomioitu mm. vesistönsuojelu, vaelluskalavesistöt, haittaverot ja
+saastuttaja maksaa -periaate, valtion monopolit, elinkeinovapaus, maataloustuet,
+yksityisyyden suoja ja yksilön itsemääräämisoikeus (inspiroitunut mm. Liberaalipuolueen
+puolueohjelman keskeisistä politiikkakysymyksistä, muotoiltuna täysin neutraalisti).
 
 Suunnitteluperiaatteet:
 - Pakotettu 6-portainen asteikko (1–6) ilman helppoa keskipistettä:
   s_i = polarity_i * ((answer - 3.5) / 2.5)  ∈ [-1.0, +1.0]
-- Täsmälleen 50/50 polariteettitasapaino molemmilla akseleilla (3 × +1, 3 × -1).
+- Täsmälleen 50/50 polariteettitasapaino molemmilla akseleilla (5 × +1, 5 × -1).
 - Jokaisessa väitteessä sisäänrakennettu vaihtoehtoiskustannus ("vaikka ...") ja
   ankkuroidut rubriikkikuvaukset sokeaa LLM-pisteytystä varten.
 """
@@ -41,22 +46,22 @@ class CoreQuestion:
 
 
 CORE_QUESTIONS_MALLI_A: List[CoreQuestion] = [
-    # ==================== TALOUSAKSELI (X): 3 × (+1) ja 3 × (-1) ====================
+    # ==================== TALOUSAKSELI (X): 5 × (+1) ja 5 × (-1) ====================
     CoreQuestion(
         id="E1",
         axis="X",
-        subdimension="Julkisen talouden sopeutus ja verotus",
+        subdimension="Julkisen talouden sopeutus ja ydintehtävät",
         polarity=+1,
         weight=1.2,
         statement=(
-            "Valtiontalouden alijäämä tulee kattaa ensisijaisesti julkisia menoja leikkaamalla, "
+            "Valtiontalouden alijäämä tulee kattaa ensisijaisesti julkisia menoja karsimalla ja ydintehtäviin keskittymällä, "
             "vaikka se heikentäisi osaa julkisista palveluista."
         ),
-        tradeoff_hint="Menoleikkaukset ja palvelutason rajaus vs. veronkorotukset tai velka.",
+        tradeoff_hint="Menoleikkaukset ja ydintehtävien rajaus vs. veronkorotukset tai lisävelka.",
         rubric_negative_pole="Puolustaa veronkorotuksia tai julkista rahoitusta palvelutason säilyttämiseksi; torjuu laajat menoleikkaukset.",
-        rubric_positive_pole="Priorisoi selkeät menoleikkaukset ja julkisen sektorin karsimisen veronkorotusten sijaan; nimeää konkreettisia leikkauskohteita.",
+        rubric_positive_pole="Priorisoi selkeät menoleikkaukset ja julkisen sektorin rajaamisen ydintehtäviin veronkorotusten sijaan; nimeää konkreettisia säästökohteita.",
         fallback_followup_1=(
-            "Mitkä kaksi konkreettista menoerää tai julkisen sektorin tehtävää rajaisit tai rahoittaisit eri tavalla ensimmäisenä, "
+            "Mitkä kaksi konkreettista julkisen sektorin menoerää tai tehtävää rajaisit tai rahoittaisit eri tavalla ensimmäisenä, "
             "ja minkä suuruisesta sopeutuksesta puhutaan?"
         ),
         fallback_followup_2=(
@@ -72,13 +77,13 @@ CORE_QUESTIONS_MALLI_A: List[CoreQuestion] = [
         weight=1.1,
         statement=(
             "Hyvinvointivaltion rahoittamiseksi pääomatulojen ja suurimpien tulojen verotusta tulee kiristää, "
-            "vaikka se voisi hidastaa yksityisiä investointeja."
+            "vaikka se voisi hidastaa yksityisiä investointeja ja yrittäjyyttä."
         ),
-        tradeoff_hint="Tuloerojen kaventaminen ja verotuotot vs. investointien ja yrittämisen kannustimet.",
+        tradeoff_hint="Tuloerojen kaventaminen ja verotuotot vs. investointien, omistajuuden ja yrittämisen kannustimet.",
         rubric_negative_pole="Kannattaa pääoma- ja suurituloisten verotuksen kiristämistä (esim. osinkoverotus, progressio) hyvinvointivaltion rahoittamiseksi.",
-        rubric_positive_pole="Torjuu pääoma- ja tuloverojen kiristämisen tai haluaa keventää verotusta investointien, omistajuuden ja kasvun vahvistamiseksi.",
+        rubric_positive_pole="Torjuu pääoma- ja tuloverojen kiristämisen tai haluaa keventää ja yksinkertaistaa verotusta investointien ja kasvun vahvistamiseksi.",
         fallback_followup_1=(
-            "Mihin konkreettiseen veromuotoon (esim. listaamattomien yritysten osingot, pääomatuloprosentti tai ansiotulovero) "
+            "Mihin konkreettiseen veromuotoon (esim. työn verotus, yhteisövero, osinkoverotus tai sijoitussäästötili) "
             "koskisit ensimmäisenä ja miksi?"
         ),
         fallback_followup_2=(
@@ -93,14 +98,14 @@ CORE_QUESTIONS_MALLI_A: List[CoreQuestion] = [
         polarity=+1,
         weight=1.1,
         statement=(
-            "Työttömyysturvaa ja asumistukea tulee porrastaa ja kiristää työn vastaanottamisen nopeuttamiseksi, "
+            "Työttömyysturvaa ja asumistukea tulee porrastaa ja yksinkertaistaa työn vastaanottamisen nopeuttamiseksi, "
             "vaikka se laskisi työttömien toimeentulon tasoa."
         ),
-        tradeoff_hint="Työllisyyskannustimet ja julkiset säästöt vs. perusturvan taso ja köyhyysriski.",
+        tradeoff_hint="Työllisyyskannustimet ja tukibyrokratian purku vs. perusturvan taso ja köyhyysriski.",
         rubric_negative_pole="Vastustaa sosiaaliturvan leikkauksia ja korostaa riittävää perusturvaa sekä köyhyyden ehkäisyä ennen kiristyksiä.",
-        rubric_positive_pole="Kannattaa ansiosidonnaisen ja tukien porrastusta/kiristystä kannustinloukkujen purkamiseksi ja työllisyyden nostamiseksi.",
+        rubric_positive_pole="Kannattaa tukien porrastusta, vastikkeellisuutta tai yksinkertaista perustilimallia kannustinloukkujen purkamiseksi.",
         fallback_followup_1=(
-            "Miten konkreettisesti uudistaisit työttömyys- ja asumistuen yhdistelmää, jotta sekä työllistyminen että perusturva toimisivat?"
+            "Miten konkreettisesti uudistaisit työttömyys- ja asumistuen yhdistelmää, jotta työn vastaanottaminen olisi aina kannattavaa?"
         ),
         fallback_followup_2=(
             "Tutkimusten mukaan tukien kiristäminen lisää työllisyyttä osalla mutta syventää toimeentulovaikeuksia heikoimmassa asemassa olevilla. "
@@ -110,16 +115,16 @@ CORE_QUESTIONS_MALLI_A: List[CoreQuestion] = [
     CoreQuestion(
         id="E4",
         axis="X",
-        subdimension="Julkinen vs. yksityinen palvelutuotanto",
+        subdimension="Julkinen vs. yksityinen sote-tuotanto",
         polarity=-1,
         weight=1.0,
         statement=(
             "Sosiaali-, terveys- ja hoivapalvelut tulee tuottaa ensisijaisesti julkisena omatuotantona, "
-            "vaikka yksityiset yritykset pystyisivät tuottamaan osan palveluista halvemmalla."
+            "vaikka yksityiset toimijat ja palvelusetelit voisivat tuottaa osan palveluista kustannustehokkaammin."
         ),
         tradeoff_hint="Julkinen kontrolli ja voittojen rajaaminen vs. kilpailu, valinnanvapaus ja kustannustehokkuus.",
         rubric_negative_pole="Haluaa pitää sote- ja hoivapalvelut vahvasti julkisena omatuotantona ja rajoittaa yksityisten terveysyritysten roolia.",
-        rubric_positive_pole="Kannattaa vahvaa yksityistä palvelutuotantoa, palveluseteleitä, kilpailutusta ja asiakkaan valinnanvapautta julkisen omatuotannon rinnalla tai sijasta.",
+        rubric_positive_pole="Kannattaa laajaa yksityistä palvelutuotantoa, palveluseteleitä, valinnanvapautta ja kilpailua julkisen rahoituksen puitteissa.",
         fallback_followup_1=(
             "Missä sote-palveluissa (esim. perusterveydenhuolto, hammashoito, hoiva, erikoissairaanhoito) näet julkisen ja yksityisen rajan menevän?"
         ),
@@ -140,7 +145,7 @@ CORE_QUESTIONS_MALLI_A: List[CoreQuestion] = [
         ),
         tradeoff_hint="Yrityskohtainen joustavuus ja kilpailukyky vs. työntekijöiden kollektiivinen neuvotteluvoima.",
         rubric_negative_pole="Puolustaa yleissitovia työehtosopimuksia, ammattiliittojen neuvotteluasemaa ja työntekijän suojaa työpaikkakohtaisia poikkeamia vastaan.",
-        rubric_positive_pole="Kannattaa laajaa paikallista sopimista, yleissitovuuden purkamista tai keventämistä ja työmarkkinoiden joustavoittamista.",
+        rubric_positive_pole="Kannattaa laajaa paikallista sopimista, yleissitovuuden purkamista ja työmarkkinoiden vapauttamista.",
         fallback_followup_1=(
             "Mistä työehdoista (esim. palkka, työajat, irtisanomissuoja) pitäisi voida sopia paikallisesti, ja minkä vähimmäissuojan tulee pysyä laissa?"
         ),
@@ -152,49 +157,172 @@ CORE_QUESTIONS_MALLI_A: List[CoreQuestion] = [
     CoreQuestion(
         id="E6",
         axis="X",
-        subdimension="Valtion rooli markkinoilla ja tuet",
+        subdimension="Valtion yritysomistukset ja teollisuustuet",
         polarity=-1,
-        weight=0.9,
+        weight=1.0,
         statement=(
-            "Valtion tulee ohjata ja rahoittaa aktiivisesti vihreän siirtymän teollisuutta ja kohtuuhintaista asuntotuotantoa julkisin tuin, "
+            "Valtion tulee rahoittaa ja omistaa aktiivisesti yrityksiä sekä tukea strategista teollisuutta julkisin varoin, "
             "vaikka se kasvattaisi valtion roolia markkinoilla."
         ),
-        tradeoff_hint="Aktiivinen teollisuus- ja asuntopolitiikka vs. markkinaehtoisuus ja yritystukien purku.",
-        rubric_negative_pole="Kannattaa aktiivista valtion investointi-, elinkeino- ja tukipolitiikkaa strategisten ja sosiaalisten tavoitteiden saavuttamiseksi.",
-        rubric_positive_pole="Vastustaa valtion markkinainterventioita ja yritystukia; luottaa yksityiseen pääomaan, sääntelyn purkuun ja neutraaliin toimintaympäristöön.",
+        tradeoff_hint="Aktiivinen valtion teollisuus- ja omistajapolitiikka vs. yritystukien purku ja neutraali markkina.",
+        rubric_negative_pole="Kannattaa aktiivista valtion omistajuutta, julkisia sijoitusyhtiöitä ja yritystukia teollisuus- ja työllisyystavoitteisiin.",
+        rubric_positive_pole="Vastustaa yritystukia ja valtion markkinaomistuksia (esim. Solidium, suorat yritystuet); luottaa yksityiseen pääomaan.",
         fallback_followup_1=(
-            "Millainen rooli julkisella rahoituksella (esim. ARA-asunnot, teollisuustuet, pääomasijoitukset) tulisi olla verrattuna kaavoituksen ja sääntelyn purkamiseen?"
+            "Mitkä nykyiset yritystuet tai valtion omistusyhtiöt säilyttäisit ja mistä luopuisit ensimmäisenä?"
         ),
         fallback_followup_2=(
             "Kun kilpailijamaat jakavat miljarditukia teollisuudelleen, toiset varoittavat verovarojen haaskauksesta ja toiset investointien karkaamisesta. "
             "Miten Suomen tulisi toimia?"
         ),
     ),
-    # ==================== ARVOAKSELI (Y / GAL-TAN): 3 × (-1) ja 3 × (+1) ====================
+    CoreQuestion(
+        id="E7",
+        axis="X",
+        subdimension="Valtion monopolit ja markkinoiden avaaminen",
+        polarity=+1,
+        weight=1.0,
+        statement=(
+            "Valtion kaupalliset monopolit (kuten Alko ja Veikkaus) tulee purkaa ja raideliikenne avata täydelle kilpailulle, "
+            "vaikka se vähentäisi valtion suoraa ohjausta näillä aloilla."
+        ),
+        tradeoff_hint="Elinkeinovapaus, lisenssimalli ja kilpailu vs. monopolin ohjaus- ja haittojentorjuntaperustelut.",
+        rubric_negative_pole="Puolustaa Alkon, Veikkauksen tai VR:n monopoliasemaa kansanterveys-, edunsaaja- tai palveluperusteilla.",
+        rubric_positive_pole="Kannattaa monopolien purkamista, lisenssijärjestelmää rahapeleihin, alkoholin vähittäismyynnin avaamista ja raideliikenteen kilpailua.",
+        fallback_followup_1=(
+            "Miten järjestäisit rahapelien haittojen torjunnan tai syrjäseutujen junayhteydet, jos monopolit puretaan tai säilytetään?"
+        ),
+        fallback_followup_2=(
+            "Jos kilpailun avaaminen laskisi hintoja tai lisäisi tarjontaa mutta muuttaisi valtion osinkotuloja tai kulutustottumuksia, "
+            "kumpi vaikutus painaa sinulle enemmän?"
+        ),
+    ),
+    CoreQuestion(
+        id="E8",
+        axis="X",
+        subdimension="Maataloustuet ja ruoantuotannon markkinaehtoisuus",
+        polarity=-1,
+        weight=0.9,
+        statement=(
+            "Maatalouden laajat julkiset tuet tulee säilyttää kotimaisen ruoantuotannon ja maaseudun elinvoiman turvaamiseksi, "
+            "vaikka ne vääristäisivät markkinoita ja rasittaisivat julkista taloutta."
+        ),
+        tradeoff_hint="Huoltovarmuus ja kotimainen maatalous vs. tukien karsiminen ja markkinaehtoinen ruoantuotanto.",
+        rubric_negative_pole="Puolustaa nykyisiä tai laajempia maatalous- ja aluetukia kotimaisen tuotannon ja maaseudun turvaamiseksi.",
+        rubric_positive_pole="Haluaa karsia markkinoita vääristäviä maataloustukia sekä Suomessa että EU:ssa ja siirtyä markkinaehtoiseen tuotantoon.",
+        fallback_followup_1=(
+            "Miten erottaisit välttämättömän huoltovarmuuden ylläpidon ja markkinoita vääristävän tuotantotuen käytännössä?"
+        ),
+        fallback_followup_2=(
+            "Jos tukien leikkaaminen vähentäisi kotimaisten tilojen määrää mutta vapauttaisi satoja miljoonia veronkevennyksiin tai ympäristötoimiin, "
+            "missä menee hyväksyttävä raja?"
+        ),
+    ),
+    CoreQuestion(
+        id="E9",
+        axis="X",
+        subdimension="Elinkeinovapaus, luvanvaraisuudet ja kaavoitus",
+        polarity=+1,
+        weight=1.0,
+        statement=(
+            "Elinkeinotoiminnan luvanvaraisuuksia ja rakentamisen sääntelyä tulee purkaa merkittävästi kilpailun ja tarjonnan lisäämiseksi, "
+            "vaikka viranomaisten ennakkovalvonta kevenisi."
+        ),
+        tradeoff_hint="Kevyempi sääntely, nopea kaavoitus ja yrittäjyys vs. tiukka viranomaisvalvonta ja ennakkosääntely.",
+        rubric_negative_pole="Pitää vahvaa ennakkosääntelyä, lupajärjestelmiä ja tiukkaa julkista kaavoituskontrollia välttämättömänä.",
+        rubric_positive_pole="Kannattaa normien ja luvanvaraisuuksien purkamista, joustavampaa kaavoitusta ja jälkivalvontaan siirtymistä.",
+        fallback_followup_1=(
+            "Nimeä yksi tai kaksi konkreettista lupaa, normia tai kaavoitusmääräystä, jota keventäisit tai puolustaisit erityisesti."
+        ),
+        fallback_followup_2=(
+            "Kevyempi ennakkovalvonta voi lisätä väärinkäytösten riskiä osalla toimijoista, kun taas raskas lupabyrokratia estää uusia yrittäjiä. "
+            "Miten rakentaisit toimivan valvonnan?"
+        ),
+    ),
+    CoreQuestion(
+        id="E10",
+        axis="X",
+        subdimension="Korkeakoulutuksen rahoitus ja lukukausimaksut",
+        polarity=-1,
+        weight=0.9,
+        statement=(
+            "Korkeakoulutuksen tulee pysyä täysin verorahoitteisena ja maksuttomana ilman lukukausimaksuja, "
+            "vaikka koulutuksen rahoituspohja jäisi riippuvaiseksi valtion budjetista."
+        ),
+        tradeoff_hint="Täysi maksuttomuus ja verorahoitus vs. yksityinen rahoitus, lukukausimaksut ja tuloperusteiset lainat.",
+        rubric_negative_pole="Puolustaa täysin maksutonta, verovaroin rahoitettua korkeakoulutusta ja torjuu lukukausimaksut.",
+        rubric_positive_pole="Suhtautuu avoimesti lukukausimaksuihin, tuloperusteisiin opintolainoihin tai yksityiseen koulutusrahoitukseen laadun vahvistamiseksi.",
+        fallback_followup_1=(
+            "Miten turvaisit suomalaisten yliopistojen ja tutkimuksen kansainvälisen kilpailukyvyn seuraavan 10 vuoden aikana?"
+        ),
+        fallback_followup_2=(
+            "Miten arvioit tasapainoa koulutuksen yhdenvertaisen saavutettavuuden ja sen välillä, että korkeakoulutetut hyötyvät tutkinnostaan taloudellisesti?"
+        ),
+    ),
+    # ==================== ARVOAKSELI (Y / GAL-TAN): 5 × (-1) ja 5 × (+1) ====================
     CoreQuestion(
         id="V1",
         axis="Y",
-        subdimension="Ilmastopolitiikka ja luonnonsuojelu",
+        subdimension="Ilmastopolitiikka, päästöhinnoittelu ja energia",
         polarity=-1,
         weight=1.2,
         statement=(
-            "Suomen tulee kiristää ilmastotoimia ja rajoittaa metsähakkuita hiilinielujen turvaamiseksi, "
-            "vaikka se nostaisi energian, liikkumisen ja teollisuuden kustannuksia lyhyellä aikavälillä."
+            "Suomen tulee kiristää päästöhinnoittelua ja luopua polttoturpeen sekä muiden ympäristöhaitallisten energiamuotojen verotuista, "
+            "vaikka se nostaisi energian ja liikkumisen kustannuksia lyhyellä aikavälillä."
         ),
-        tradeoff_hint="Kunnianhimoinen ilmasto- ja luonnonsuojelu vs. metsätalouden, autoilun ja teollisuuden kustannukset.",
-        rubric_negative_pole="Priorisoi tiukat ilmastotavoitteet, hiilinielujen ja luonnon monimuotoisuuden suojelun sekä päästöjen vähentämisen kustannuksista huolimatta.",
-        rubric_positive_pole="Priorisoi metsätalouden, autoilun hinnan ja kansallisen kilpailukyvyn; suhtautuu kriittisesti hakkuurajoituksiin ja kansalliseen ilmastoedelläkävijyyteen.",
+        tradeoff_hint="Kunnianhimoinen päästöhinnoittelu ja puhtaan energian ohjaus vs. autoilun ja energian hinta.",
+        rubric_negative_pole="Kannattaa päästökaupan laajentamista, haittaveroja ja fossiilisten/turpeen tukien purkua ilmastotavoitteiden saavuttamiseksi.",
+        rubric_positive_pole="Priorisoi polttoaineiden ja energian alhaista hintaa sekä kotimaisen turpeen/autoilun asemaa ilmastokiristysten sijaan.",
         fallback_followup_1=(
-            "Millä konkreettisella keinolla (esim. päästöhinnoittelu, hakkuurajoitukset, suojelukorvaukset tai teknologia) "
-            "toteuttaisit linjasi, ja kuka maksaa kustannukset?"
+            "Mitkä päästökaupan ulkopuoliset alat (esim. liikenne, maankäyttö, lämmitys) ottaisit ensimmäisenä päästöhinnoittelun piiriin tai jättäisit sen ulkopuolelle?"
         ),
         fallback_followup_2=(
-            "Jos hiilinielutavoitteet uhkaavat jäädä saavuttamatta ilman lisätoimia, hyväksyisitkö mieluummin korkeammat polttoaine- ja hakkuurajoitukset "
-            "vai ilmastotavoitteiden lykkäämisen?"
+            "Jos päästöjen hinnoittelu nostaa liikkumisen kustannuksia erityisesti harvaan asutuilla alueilla, kompensoisitko sitä muuta verotusta keventämällä vai lieventämällä ilmastotoimia?"
         ),
     ),
     CoreQuestion(
         id="V2",
+        axis="Y",
+        subdimension="Vesistönsuojelu ja ulkoishaittojen korvausvastuu",
+        polarity=-1,
+        weight=1.2,
+        statement=(
+            "Vesilainsäädäntöä tulee kiristää niin, että vesistöjen kuormittajille (kuten maatalous, kaivokset ja teollisuus) "
+            "asetetaan täysi taloudellinen korvaus- ja haittaverovastuu ulkoishaitoista, vaikka se nostaisi tuotantokustannuksia."
+        ),
+        tradeoff_hint="Vesistöjen ja Itämeren ekologinen tila (saastuttaja maksaa) vs. maatalouden, kaivosten ja teollisuuden kustannukset.",
+        rubric_negative_pole="Kannattaa tiukkaa vesilainsäädäntöä, saastuttaja maksaa -periaatetta, ravinnevalumien vähentämistä ja todellista vahingonkorvausvastuuta vesistöhaitoista.",
+        rubric_positive_pole="Priorisoi kaivos-, metsä- ja maatalouselinkeinojen toimintaedellytyksiä ja suhtautuu varauksellisesti uusiin vesistömaksuihin tai tiukempiin päästörajoihin.",
+        fallback_followup_1=(
+            "Millä konkreettisilla keinoilla (esim. ravinnevalumien haittavero, kaivosten täysi vakuus- ja korvausvastuu, suojavyöhykkeet) "
+            "parantaisit sisävesien ja Itämeren tilaa?"
+        ),
+        fallback_followup_2=(
+            "Jos vesistökuormituksen tiukka hinnoittelu heikentäisi osan maatiloista tai kaivoshankkeista kannattavuutta, "
+            "missä määrin elinkeinon tulisi sopeutua vesistöjen kantokykyyn?"
+        ),
+    ),
+    CoreQuestion(
+        id="V3",
+        axis="Y",
+        subdimension="Vaelluskalavesistöt ja jokiluonnon ennallistaminen",
+        polarity=-1,
+        weight=1.0,
+        statement=(
+            "Vaelluskalavesistöissä sijaitsevat vesivoimalaitokset tulee velvoittaa turvaamaan kalojen luontainen elinkierto "
+            "ja jokiluonnon ennallistaminen, vaikka se vähentäisi säätövoiman tuotantoa ja nostaisi energiayhtiöiden kustannuksia."
+        ),
+        tradeoff_hint="Vaelluskalojen ja jokiekosysteemien elpyminen vs. vesivoiman säätökapasiteetti ja voimaloiden omistajien kustannukset.",
+        rubric_negative_pole="Kannattaa voimalaitosten velvoittamista luontaisen vaelluskierron turvaamiseen, kalateiden ja patojen purun kokonaisvaltaista edistämistä jokiluonnon puolesta.",
+        rubric_positive_pole="Priorisoi vesivoiman sähköntuotantoa ja säätövoimaa sekä nykyisiä lupaehtoja jokien ennallistamisvelvoitteiden sijaan.",
+        fallback_followup_1=(
+            "Pitäisikö vanhojen vesivoimaloiden lupaehtoja päivittää lailla luonnonkierron turvaamiseksi, ja kenen kuuluisi maksaa ohitusuomat tai pienten patojen purku?"
+        ),
+        fallback_followup_2=(
+            "Kun tuulivoiman kasvu lisää säätövoiman tarvetta sähköverkossa, miten sovittaisit yhteen huoltovarmuuden ja uhanalaisten vaelluskalakantojen elvyttämisen?"
+        ),
+    ),
+    CoreQuestion(
+        id="V4",
         axis="Y",
         subdimension="Perinteiset arvot, järjestys ja rangaistukset",
         polarity=+1,
@@ -207,28 +335,28 @@ CORE_QUESTIONS_MALLI_A: List[CoreQuestion] = [
         rubric_negative_pole="Korostaa yksilönvapauksia, ennaltaehkäisyä, oikeusturvaa ja moniarvoisuutta kovien rangaistusten ja perinnepuheen sijaan.",
         rubric_positive_pole="Kannattaa kovempia rangaistuksia, vahvempaa järjestysvaltaa ja perinteisten arvojen sekä auktoriteetin palauttamista.",
         fallback_followup_1=(
-            "Mitä konkreettisia muutoksia tekisit rikoslakiin, poliisin toimivaltuuksiin tai koulujen arkeen kantasi mukaisesti?"
+            "Mitä konkreettisia muutoksia tekisit rikoslakiin, poliisin toimintaan tai koulujen arkeen kantasi mukaisesti?"
         ),
         fallback_followup_2=(
-            "Kriminologisen tutkimuksen mukaan rangaistusten koventaminen vähentää uusintarikollisuutta rajallisesti verrattuna varhaiseen puuttumiseen, "
+            "Tutkimusten mukaan rangaistusten koventaminen vähentää uusintarikollisuutta rajallisesti verrattuna varhaiseen puuttumiseen, "
             "mutta uhrien oikeustaju vaatii selkeitä seurauksia. Miten punnitset näitä keskenään?"
         ),
     ),
     CoreQuestion(
-        id="V3",
+        id="V5",
         axis="Y",
-        subdimension="Yksilönvapaus, päihdepolitiikka ja vähemmistöoikeudet",
+        subdimension="Yksilönvapaus, päihdepolitiikka ja itsemääräämisoikeus",
         polarity=-1,
         weight=1.1,
         statement=(
-            "Valtion tulee purkaa yksilön elämäntapoja rajoittavaa sääntelyä (kuten tiukkaa päihdepolitiikkaa) "
-            "ja vahvistaa vähemmistöjen itsemääräämisoikeutta, vaikka se herättäisi vastustusta perinteisissä yhteisöissä."
+            "Aikuisten elämäntapoja rajoittavaa holhousta (kuten tiukkaa päihdepolitiikkaa) tulee purkaa tutkitun tiedon pohjalta "
+            "ja vahvistaa yksilön itsemääräämisoikeutta (ml. vähemmistöjen oikeudet ja eutanasia), vaikka se herättäisi vastustusta perinteisissä yhteisöissä."
         ),
         tradeoff_hint="Yksilön itsemääräämisoikeus ja arvoliberalismi vs. perinteiset normit ja rajoittava sääntely.",
-        rubric_negative_pole="Puolustaa vahvasti yksilön itsemääräämisoikeutta, vähemmistöjen oikeuksia (esim. sukupuolivähemmistöt) ja haittoja vähentävää / vapaampaa päihdepolitiikkaa.",
+        rubric_negative_pole="Puolustaa vahvasti yksilön itsemääräämisoikeutta, eutanasiaa, vähemmistöoikeuksia sekä tutkittuun tietoon ja haittojen vähentämiseen perustuvaa päihdepolitiikkaa.",
         rubric_positive_pole="Kannattaa perinteisiä moraali- ja yhteisönormeja sekä tiukkaa päihdepolitiikkaa; suhtautuu varauksellisesti arvoliberaaleihin lakiuudistuksiin.",
         fallback_followup_1=(
-            "Missä yksittäisessä kysymyksessä (esim. kannabiksen sääntely, käyttöhuoneet, sukupuolen itsemääräämisoikeus, alkoholipolitiikka) "
+            "Missä yksittäisessä kysymyksessä (esim. kannabiksen sääntely, käyttöhuoneet, eutanasia, sukupuolen itsemääräämisoikeus) "
             "näkisit suurimman muutostarpeen tai rajan?"
         ),
         fallback_followup_2=(
@@ -236,18 +364,18 @@ CORE_QUESTIONS_MALLI_A: List[CoreQuestion] = [
         ),
     ),
     CoreQuestion(
-        id="V4",
+        id="V6",
         axis="Y",
-        subdimension="Humanitaarinen maahanmuutto ja kansalaisuus",
+        subdimension="Humanitaarinen maahanmuutto ja kansalaisuusehdot",
         polarity=+1,
         weight=1.2,
         statement=(
-            "Suomen tulee rajoittaa humanitaarista maahanmuuttoa ja kiristää kansalaisuuden ehtoja merkittävästi, "
+            "Suomen tulee rajoittaa humanitaarista maahanmuuttoa ja kiristää oleskelulupa- sekä kansalaisuusehtoja merkittävästi, "
             "vaikka se heikentäisi Suomen kansainvälistä mainetta ihmisoikeuskysymyksissä."
         ),
-        tradeoff_hint="Tiukka rajapolitiikka ja kotoutumiskriteerit vs. humanitaarinen vastuu ja ihmisoikeuslinja.",
+        tradeoff_hint="Tiukka rajapolitiikka ja lähialueapu vs. humanitaarinen vastaanotto ja ihmisoikeuslinja.",
         rubric_negative_pole="Puolustaa humanitaarista maahanmuuttoa, pakolaiskiintiöitä ja oikeusvaltiollisia kansainvälisiä ihmisoikeussopimuksia.",
-        rubric_positive_pole="Haluaa leikata kiintiöpakolaisia ja humanitaarista maahanmuuttoa sekä kiristää oleskelulupa- ja kansalaisuusehtoja selvästi.",
+        rubric_positive_pole="Haluaa leikata kiintiöpakolaisia ja humanitaarista maahanmuuttoa, painottaa lähialueapua ja kiristää kansalaisuusehtoja selvästi.",
         fallback_followup_1=(
             "Minkä tasoista pakolaiskiintiötä ja millaisia konkreettisia kriteerejä (esim. asumisaika, kieli, toimeentulo) "
             "asettaisit kansalaisuudelle?"
@@ -258,45 +386,86 @@ CORE_QUESTIONS_MALLI_A: List[CoreQuestion] = [
         ),
     ),
     CoreQuestion(
-        id="V5",
+        id="V7",
         axis="Y",
-        subdimension="Työperäinen maahanmuutto ja monikulttuurisuus",
+        subdimension="Työperäinen maahanmuutto ja avoimuus",
         polarity=-1,
         weight=1.0,
         statement=(
-            "Suomen tulee helpottaa kansainvälistä muuttoliikettä ja joustaa kielivaatimuksista osaajapulan ratkaisemiseksi, "
-            "vaikka se muuttaisi työelämää ja arkikieltä englanninkielisemmäksi."
+            "Työperäisen maahanmuuton esteet ja tarveharkinta tulee poistaa sekä kielivaatimuksista joustaa osaajapulan ratkaisemiseksi, "
+            "vaikka työelämä ja arkikieli muuttuisivat englanninkielisemmiksi."
         ),
-        tradeoff_hint="Avoin työvoiman liikkuvuus ja kansainvälisyys vs. kansalliskielten asema ja kulttuurinen yhtenäisyys.",
-        rubric_negative_pole="Kannattaa avointa työperäistä maahanmuuttoa, saatavuusharkinnan poistoa ja joustavia kielivaatimuksia monimuotoisessa yhteiskunnassa.",
-        rubric_positive_pole="Suhtautuu varauksellisesti työperäisen maahanmuuton laajentamiseen ja pitää tiukasti kiinni suomen/ruotsin kielen vaatimuksista sekä kulttuurisesta yhtenäisyydestä.",
+        tradeoff_hint="Avoin työvoiman liikkuvuus ja kansainvälisyys vs. kansalliskielten asema ja työmarkkinoiden suojelu.",
+        rubric_negative_pole="Kannattaa vapaata työperäistä maahanmuuttoa, saatavuusharkinnan poistoa ja joustavia kielivaatimuksia itsensä elättäville maahanmuuttajille.",
+        rubric_positive_pole="Suhtautuu varauksellisesti työperäisen maahanmuuton laajentamiseen ja pitää tiukasti kiinni saatavuusharkinnasta sekä suomen/ruotsin kielen vaatimuksista.",
         fallback_followup_1=(
-            "Millä aloilla (esim. sote, teknologia, palvelut) kielivaatimuksista voisi mielestäsi joustaa ja missä suomen tai ruotsin osaamisen on oltava ehdotonta?"
+            "Millä aloilla (esim. sote, teknologia, palvelut) kielivaatimuksista voisi mielestäsi joustaa ja missä kotimaisten kielten osaamisen on oltava ehdotonta?"
         ),
         fallback_followup_2=(
-            "Miten estäisit sen, että joustavammat kielivaatimukset johtavat joko työmarkkinoiden kahtiajakoon tai kotimaisten kielten aseman heikkenemiseen?"
+            "Miten estäisit sen, että joustavammat työluvat ja kielivaatimukset johtavat työehtojen polkemiseen tai kotimaisten kielten aseman heikkenemiseen?"
         ),
     ),
     CoreQuestion(
-        id="V6",
+        id="V8",
         axis="Y",
         subdimension="Kansallinen suvereniteetti vs. EU-integraatio",
         polarity=+1,
         weight=0.9,
         statement=(
             "Päätösvaltaa tulee palauttaa EU:lta takaisin kansallisvaltioille, "
-            "vaikka se heikentäisi EU:n yhteistä toimintakykyä taloudessa ja ilmastopolitiikassa."
+            "vaikka se heikentäisi EU:n yhteistä toimintakykyä sisämarkkinoilla, kauppapolitiikassa ja ilmastotoimissa."
         ),
-        tradeoff_hint="Kansallinen itsemääräämisoikeus vs. syvempi EU-yhteistyö ja ylikansallinen sääntely.",
-        rubric_negative_pole="Kannattaa vahvaa ja toimintakykyistä EU:ta, yhteisiä sisämarkkinoita ja ylikansallista päätöksentekoa ilmasto-, talous- ja turvallisuuskysymyksissä.",
-        rubric_positive_pole="Haluaa kaventaa EU:n toimivaltaa, korostaa kansallista itsemääräämisoikeutta ja suhtautuu kriittisesti yhteisvelkaan ja EU-sääntelyyn.",
+        tradeoff_hint="Kansallinen itsemääräämisoikeus vs. syvempi EU-yhteistyö ja yhteiset sisämarkkinat.",
+        rubric_negative_pole="Kannattaa vahvaa ja toimintakykyistä EU:ta, vapaita sisämarkkinoita ja ylikansallista päätöksentekoa ilmasto-, kauppa- ja turvallisuuskysymyksissä.",
+        rubric_positive_pole="Haluaa kaventaa EU:n toimivaltaa, korostaa kansallista itsemääräämisoikeutta ja suhtautuu kriittisesti EU-sääntelyyn ja yhteisvastuuseen.",
         fallback_followup_1=(
-            "Millä konkreettisella politiikka-alueella (esim. metsä- ja ilmastopolitiikka, yhteisvelka, sisämarkkinat, ulkopolitiikka) "
+            "Millä konkreettisella politiikka-alueella (esim. sisämarkkinat, metsä- ja ilmastopolitiikka, yhteisvelka, ulkopolitiikka) "
             "EU:lla on nyt liikaa tai liian vähän valtaa?"
         ),
         fallback_followup_2=(
             "Pienenä reunavaltiona Suomi hyötyy vahvasta yhteisestä rintamasta suurvaltoja vastaan, mutta menettää samalla osan kansallisesta liikkumavarasta. "
             "Miten vedät rajan?"
+        ),
+    ),
+    CoreQuestion(
+        id="V9",
+        axis="Y",
+        subdimension="Viranomaisten valvontavaltuudet vs. yksityisyyden suoja",
+        polarity=+1,
+        weight=1.0,
+        statement=(
+            "Poliisin ja viranomaisten digitaalisia tiedonhankinta- ja valvontavaltuuksia tulee laajentaa rikollisuuden torjumiseksi, "
+            "vaikka se kaventaisi kansalaisten yksityisyyden suojaa."
+        ),
+        tradeoff_hint="Sisäinen turvallisuus ja viranomaisten toimivaltuudet vs. yksityisyyden suoja ja kansalaisvapaudet.",
+        rubric_negative_pole="Puolustaa tiukasti yksityisyyden suojaa, viestintäsalaisuutta ja oikeusvaltiollisia rajoja viranomaisten valvonnalle.",
+        rubric_positive_pole="Kannattaa poliisin ja tiedustelun laajempia valvonta-, rekisteri- ja tiedonhankintavaltuuksia turvallisuuden vahvistamiseksi.",
+        fallback_followup_1=(
+            "Missä menee ehdoton raja sille, millaisia tietoja viranomainen saa kerätä tai yhdistellä ilman konkreettista rikosepäilyä?"
+        ),
+        fallback_followup_2=(
+            "Jos laajemmat digitaaliset valtuudet auttaisivat estämään vakavaa järjestäytynyttä rikollisuutta mutta heikentäisivät yleistä viestintäsalaisuutta, "
+            "kumpi periaate voittaa?"
+        ),
+    ),
+    CoreQuestion(
+        id="V10",
+        axis="Y",
+        subdimension="Luonnonvarojen hyödyntäminen vs. luonnon monimuotoisuus",
+        polarity=+1,
+        weight=1.0,
+        statement=(
+            "Metsien, kaivannaisvarojen ja maankäytön taloudellinen hyödyntäminen tulee asettaa etusijalle, "
+            "vaikka se hidastaisi uhanalaisten elinympäristöjen ennallistamista ja luonnon monimuotoisuuden elpymistä."
+        ),
+        tradeoff_hint="Luonnonvarojen talouskäyttö vs. luonnon monimuotoisuus, vapaaehtoinen ennallistaminen ja suojelu.",
+        rubric_negative_pole="Priorisoi luonnon monimuotoisuuden, uhanalaisten lajien suojelun ja elinympäristöjen ennallistamisen (esim. luonnonarvomarkkinat ja suojelualueet).",
+        rubric_positive_pole="Priorisoi metsätalouden, kaivostoiminnan ja maankäytön vapaan hyödyntämisen uusien suojelu- ja ennallistamisvelvoitteiden edelle.",
+        fallback_followup_1=(
+            "Miten yhdistäisit maanomistajien omaisuudensuojan ja uhanalaisten elinympäristöjen suojelun (esim. luonnonarvomarkkinat, vapaaehtoiset korvaukset tai lainsäädäntö)?"
+        ),
+        fallback_followup_2=(
+            "Jos vapaaehtoiset keinot eivät riitä pysäyttämään luontokatoa sovitussa aikataulussa, olisitko valmis sitoviin rajoituksiin vai joustaisitko suojelutavoitteesta?"
         ),
     ),
 ]
@@ -348,10 +517,10 @@ def compute_numerical_v2(answers: Dict[str, int]) -> Dict[str, float]:
 
 
 def export_questions_json(path: Path) -> Path:
-    """Tallentaa Malli A:n kysymyspankin JSON-muodossa jatkokäyttöä (esim. Firestore / web) varten."""
+    """Tallentaa Malli A:n 20 kysymyksen pankin JSON-muodossa jatkokäyttöä (esim. Firestore / web) varten."""
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
-        "version": "2.0-malli-a",
+        "version": "2.0-malli-a-20q",
         "scale": {"min": 1, "max": 6, "labels": LIKERT_6_LABELS},
         "questions": [asdict(q) for q in CORE_QUESTIONS_MALLI_A],
     }

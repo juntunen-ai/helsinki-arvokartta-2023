@@ -18,10 +18,25 @@ load_dotenv()
 logger = logging.getLogger(__name__)
 
 
+class _GeminiFollowupPayload(BaseModel):
+    """Gemini structured output -skeema ilman kokonaisluku-enumia."""
+
+    question_text: str = Field(
+        ...,
+        min_length=15,
+        max_length=320,
+        description="Ytimekäs, täysin neutraali suomenkielinen jatkokysymys (1–2 lausetta, ei moralisointia).",
+    )
+    internal_probe_goal: str = Field(
+        ...,
+        description="Lyhyt sisäinen kuvaus siitä, mitä nyanssia tai kipurajaa kysymys selvittää (auditointia varten).",
+    )
+
+
 class FollowupQuestion(BaseModel):
     """Kielimallin generoima jäsennelty jatkokysymys."""
 
-    step: Literal[1, 2] = Field(..., description="1 = konkretia & hintalappu, 2 = vastanäkökulman stressitesti.")
+    step: int = Field(..., ge=1, le=2, description="1 = konkretia & hintalappu, 2 = vastanäkökulman stressitesti.")
     followup_type: Literal["mechanism_tradeoff", "steelman_stress_test"]
     question_text: str = Field(
         ...,
@@ -32,6 +47,10 @@ class FollowupQuestion(BaseModel):
     internal_probe_goal: str = Field(
         ...,
         description="Lyhyt sisäinen kuvaus siitä, mitä nyanssia tai kipurajaa kysymys selvittää (auditointia varten).",
+    )
+    source: Literal["llm", "fallback"] = Field(
+        default="llm",
+        description="Käytettiinkö live-kielimallia vai determinististä varakysymystä.",
     )
 
 
@@ -141,14 +160,18 @@ def generate_followup(
                 config=types.GenerateContentConfig(
                     system_instruction=NEUTRAL_INTERVIEWER_SYSTEM_PROMPT,
                     response_mime_type="application/json",
-                    response_schema=FollowupQuestion,
+                    response_schema=_GeminiFollowupPayload,
                     temperature=0.3,
                 ),
             )
             parsed = json.loads(resp.text)
-            parsed["step"] = step
-            parsed["followup_type"] = expected_type
-            return FollowupQuestion.model_validate(parsed)
+            return FollowupQuestion(
+                step=step,
+                followup_type=expected_type,
+                question_text=parsed["question_text"],
+                internal_probe_goal=parsed["internal_probe_goal"],
+                source="llm",
+            )
         except Exception as exc:
             logger.warning("Jatkokysymyksen LLM-generointi epäonnistui (%s), käytetään varakysymystä.", exc)
 
@@ -164,4 +187,5 @@ def generate_followup(
         followup_type=expected_type,
         question_text=fallback_text,
         internal_probe_goal=probe_goal,
+        source="fallback",
     )

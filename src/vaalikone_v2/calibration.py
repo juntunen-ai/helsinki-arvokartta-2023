@@ -56,21 +56,21 @@ def _make_synthetic_text(axis: str, score: float, style: str) -> Tuple[str, str,
 
     if axis == "X":
         if score >= 0:
-            base = "Julkista taloutta on tasapainotettava menoleikkauksilla, karsimalla tukia ja vahvistamalla paikallista sopimista sekä kilpailukykyä."
-            f1 = "Ensimmäisenä leikkaisin yritystukia ja hallintokuluja noin 500 miljoonaa euroa sekä porrastaisin ansiosidonnaista."
+            base = "Julkista taloutta on tasapainotettava menoleikkauksilla, karsimalla tukia ja monopolien purkamisella sekä vahvistamalla paikallista sopimista ja kilpailukykyä."
+            f1 = "Ensimmäisenä leikkaisin yritystukia ja maataloustukia noin 500 miljoonaa euroa, avaisin monopolit kilpailulle ja purkaisin turhaa luvanvaraisuutta."
             f2 = "Kipuraja menee ydinturvallisuudessa, mutta veronkorotukset olisivat viimeinen vaihtoehto."
         else:
             base = "Hyvinvointipalvelut tulee turvata julkisena omatuotantona, yleissitovilla sopimuksilla ja kiristämällä pääomatuloverotuksen progressiota."
-            f1 = "Ensimmäisenä uudistaisin listaamattomien yritysten osinkoverotuksen ja vahvistaisin perusturvaa köyhyyden ehkäisemiseksi."
+            f1 = "Ensimmäisenä uudistaisin listaamattomien yritysten osinkoverotuksen, säilyttäisin julkisen ohjauksen ja vahvistaisin perusturvaa köyhyyden ehkäisemiseksi."
             f2 = "Jos taloustilanne heikkenee, kohdistaisin veropohjan tiivistämisen suurimpiin tuloihin ennemmin kuin palveluiden leikkaamiseen."
     else:
         if score <= 0:
-            base = "Yksilönvapaus, ihmisoikeudet, kunnianhimoiset ilmastotoimet, hiilinielut ja avoin työperäinen maahanmuutto ovat keskeisiä."
-            f1 = "Konkreettisesti suojelisin vanhat metsät, sallisin käyttöhuoneet ja joustaisin kielivaatimuksissa sote- ja teknologia-aloilla."
-            f2 = "Yksilön itsemääräämisoikeus ja kansainvälinen EU-yhteistyö menevät perinteisten normien edelle."
+            base = "Yksilönvapaus, ihmisoikeudet, yksityisyyden suoja, kunnianhimoiset ilmastotoimet, vesistöjen suojelu, vaelluskalojen elinkierto ja avoin työperäinen maahanmuutto ovat keskeisiä."
+            f1 = "Konkreettisesti tiukentaisin vesistöjen ulkoishaittojen korvausvastuuta (saastuttaja maksaa), velvoittaisin rakentamaan kalatiet ja ohitusuomat sekä suojelisin yksityisyyttä."
+            f2 = "Yksilön itsemääräämisoikeus, ekologinen kestävyys ja kansainvälinen EU-yhteistyö menevät perinteisten normien edelle."
         else:
             base = "Perinteiset arvot, kovemmat rangaistukset, kuri, kansallinen itsemääräämisoikeus ja maahanmuuton tiukka rajoittaminen ovat tärkeitä."
-            f1 = "Konkreettisesti tiukentaisin kansalaisuuden ehtoja, suojelisin metsätaloutta hakkuurajoituksilta ja pitäisin autoilun kustannukset kohtuullisina."
+            f1 = "Konkreettisesti tiukentaisin kansalaisuuden ehtoja, varmistaisin vesivoiman säätövoiman ja metsätalouden kilpailukyvyn sekä pitäisin autoilun kustannukset kohtuullisina."
             f2 = "Kansallinen suvereniteetti ja kansalaisten turvallisuus menevät EU-tason lisäsääntelyn edelle."
 
     if style == "hedged":
@@ -182,7 +182,7 @@ def run_calibration(seed: int = 42) -> Dict[str, Any]:
     blind_check_ok = ("puolue" not in blind_text.lower()) and ("nimi" not in blind_text.lower())
 
     report = {
-        "model": "Vaalikone 2.0 – Malli A (12 kysymystä × 2 jatkokysymystä)",
+        "model": "Vaalikone 2.0 – Malli A (20 kysymystä × 2 jatkokysymystä)",
         "question_counts": {"total": len(CORE_QUESTIONS_MALLI_A), "X": len(x_qs), "Y": len(y_qs)},
         "polarity_balance": {"X_sum": x_pol_sum, "Y_sum": y_pol_sum, "balanced": (x_pol_sum == 0 and y_pol_sum == 0)},
         "psychometrics": {

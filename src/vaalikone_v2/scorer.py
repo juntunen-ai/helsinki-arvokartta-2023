@@ -141,12 +141,28 @@ def build_blind_transcript(records: List[QuestionResponseRecord]) -> str:
 
 
 # Deterministinen sokea varapisteytys (toimii ilman API-avainta / kiintiön ylittyessä)
-_LEFT_CUES = ("veronkorot", "progressi", "omatuotanto", "yleissitov", "ammattiliit", "perusturva", "tuloero", "julkinen palvelu", "köyhyy")
-_RIGHT_CUES = ("menoleikkau", "leikkaa", "veronkevenny", "yksityinen", "palveluseteli", "paikallinen sopi", "kannustinlouk", "markkinaehtoi", "karsia", "kilpailukyky")
-_LIB_CUES = ("ilmastotoim", "hiilinielu", "yksilönvapau", "itsemääräämisoikeu", "ihmisoikeu", "moniarvois", "käyttöhuone", "työperäinen maahanmuut", "englanni", "vähemmistö", "eu-yhteistyö")
-_CONS_CUES = ("perinteis", "kovempia rangaistuk", "kuri", "rajoittaa maahanmuut", "kansalaisuuden ehto", "kansallinen itsemääräämisoikeu", "suvereniteet", "autoil", "metsätalou", "tiukka päihde")
+_LEFT_CUES = (
+    "veronkorot", "progressi", "omatuotanto", "yleissitov", "ammattiliit", "perusturva",
+    "tuloero", "julkinen palvelu", "köyhyy", "monopoli", "maataloustu", "maksutonta", "verorahoittei",
+)
+_RIGHT_CUES = (
+    "menoleikkau", "leikkaa", "veronkevenny", "yksityinen", "palveluseteli", "paikallinen sopi",
+    "kannustinlouk", "markkinaehtoi", "karsia", "kilpailukyky", "lisenssijärjestelm", "purkaa",
+    "elinkeinovapau", "lukukausimaksu", "yritystuk",
+)
+_LIB_CUES = (
+    "ilmastotoim", "hiilinielu", "yksilönvapau", "itsemääräämisoikeu", "ihmisoikeu", "moniarvois",
+    "käyttöhuone", "työperäinen maahanmuut", "englanni", "vähemmistö", "eu-yhteistyö",
+    "vesistö", "vaelluskala", "saastuttaja maksaa", "ulkoishaitta", "ennallista", "monimuotoisuu",
+    "yksityisyyden suoja", "eutanasia", "päästökauppa",
+)
+_CONS_CUES = (
+    "perinteis", "kovempia rangaistuk", "kuri", "rajoittaa maahanmuut", "kansalaisuuden ehto",
+    "kansallinen itsemääräämisoikeu", "suvereniteet", "autoil", "metsätalou", "tiukka päihde",
+    "valvontavaltuu", "tiedonhankin", "säätövoima", "kaivostoimin",
+)
 _HEDGE_CUES = ("toisaalta", "riippuu", "ehkä", "tapauskohtaisesti", "tasapaino", "ei yksiselittei", "sekä että", "molempia")
-_CONCRETE_CUES = ("prosentti", "miljoon", "miljard", "euro", "esimerkiksi", "ensimmäisenä", "kipuraja", "konkreettisesti", "laki", "veropohja", "kiintiö", "porrast")
+_CONCRETE_CUES = ("prosentti", "miljoon", "miljard", "euro", "esimerkiksi", "ensimmäisenä", "kipuraja", "konkreettisesti", "laki", "veropohja", "kiintiö", "porrast", "haittavero", "ohitusuoma", "lisenssi")
 
 
 def _score_lexical_blind(records: List[QuestionResponseRecord]) -> BlindLLMOutput:
