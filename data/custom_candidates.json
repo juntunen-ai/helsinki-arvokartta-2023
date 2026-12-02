@@ -46,8 +46,8 @@
         "explanation_fi": "Nykyinen hajanainen tukijärjestelmä luo kannustinloukkuja, joissa työn vastaanottaminen ei aina kasvata käteen jääviä tuloja riittävästi. Sosiaaliturvaa on yksinkertaistettava niin, että työnteko on aina selvästi tukien varassa elämistä kannattavampaa."
       },
       "16": {
-        "answer": 5,
-        "explanation_fi": "Kaikkia julkisia palveluja ei ole taloudellisesti mahdollista ylläpitää samassa laajuudessa harvaan asutuilla alueilla kuin suurissa kaupungeissa. Resurssit on kohdennettava tehokkaasti, ja harva-alueiden palveluja tulee täydentää digitaalisilla ratkaisuilla ja liikkuvilla palveluilla."
+        "answer": 4,
+        "explanation_fi": "Kaikkia julkisia palveluja ei ole taloudellisesti mahdollista ylläpitää samassa laajuudessa harvaan asutuilla alueilla kuin suurissa kaupungeissa, vaan resurssit on kohdennettava tehokkaasti digitaalisin ja liikkuvin ratkaisuin. Samalla maaseudun elinvoimaa tulee vahvistaa purkamalla haitallinen tukijärjestelmä ja siirtymällä viljelijälähtöiseen, markkinavetoiseen maatalous- ja elinkeinopolitiikkaan."
       },
       "28": {
         "answer": 5,
@@ -75,7 +75,7 @@
       },
       "11": {
         "answer": 5,
-        "explanation_fi": "Julkisten varojen ohjaaminen päästöintensiiviseen eläintuotantoon vääristää sekä markkinoita että ilmastotavoitteita. Maataloustukia on karsittava ja uudistettava siten, ettei veronmaksajien rahalla subventoida ympäristöhaittoja."
+        "explanation_fi": "Nykyinen maatalouden tukijärjestelmä on haitallinen ja se on uudistettava perusteellisesti: se sitoo viljelijät raskaan byrokratian ja tukiriippuvuuden varaan, vääristää markkinoita ja subventoi samalla ympäristöhaittoja. Tarvitsemme viljelijälähtöisen ja markkinavetoisen maatalouspolitiikan, jossa viljelijät saavat elantonsa kilpailukykyisestä, laadukkaasta tuotannosta ja toimivilta markkinoilta."
       },
       "12": {
         "answer": 1,
@@ -153,11 +153,12 @@
         "Valtiontalous ja verotus",
         "Yksilönvapaus ja yhdenvertaisuus",
         "Markkinaehtoinen ilmastopolitiikka",
+        "Viljelijälähtöinen, markkinavetoinen maatalouspolitiikka",
         "Työperäinen maahanmuutto"
       ],
       "rhetorical_style": "Klassinen markkinaliberaali (2027 profiili)",
-      "contradictions_or_nuances": "Simuloitu 2027 tavoiteprofiili: kaikkien 30 väittämän numerovastaukset ja sanalliset perustelut ovat johdonmukaisesti linjassa (X=+0.90, Y=-0.90).",
-      "qualitative_summary": "Harri Juntunen 2027 (LIB) sijoittuu vahvasti oikeistoliberaaliin (oikea alanurkka) lohkoon (X=+0.90, Y=-0.90). Kaikissa 30 vaalikoneperustelussa korostuvat tiukka menokuri, kevyempi verotus, työmarkkinoiden vapauttaminen, yksilönvapaus, avoin työperäinen maahanmuutto sekä päästöhinnoitteluun perustuva ilmastopolitiikka.",
+      "contradictions_or_nuances": "Simuloitu 2027 tavoiteprofiili: kaikkien 30 väittämän numerovastaukset ja sanalliset perustelut ovat johdonmukaisesti linjassa (X=+0.90, Y=-0.90, Kaupunki/Maaseutu=+0.85).",
+      "qualitative_summary": "Harri Juntunen 2027 (LIB) sijoittuu vahvasti oikeistoliberaaliin (oikea alanurkka) lohkoon. Kaikissa 30 vaalikoneperustelussa korostuvat tiukka menokuri, kevyempi verotus, työmarkkinoiden vapauttaminen, yksilönvapaus, avoin työperäinen maahanmuutto, päästöhinnoitteluun perustuva ilmastopolitiikka sekä haitallisen tukijärjestelmän uudistaminen viljelijälähtöiseksi ja markkinavetoiseksi maatalouspolitiikaksi.",
       "analysis_source": "custom_profile"
     }
   }
