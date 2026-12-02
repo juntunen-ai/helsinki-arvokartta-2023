@@ -302,7 +302,7 @@ function renderCube3D(filtered) {
           (c) =>
             `<b>${c.name}</b> (${c.party})<br>` +
             `Talous: ${fmtSigned(c.dims.econ)} · Kulttuuri: ${fmtSigned(c.dims.cultural)}<br>` +
-            `Suvereniteetti: ${fmtSigned(c.dims.globalism)} · Kaupunki/Maaseutu: ${fmtSigned(c.dims.urban_rural)}`
+            `Globalismi: ${fmtSigned(c.dims.globalism)} · Kaupunki/Maaseutu: ${fmtSigned(c.dims.urban_rural)}`
         ),
         hovertemplate: "%{text}<extra></extra>",
         marker: {
@@ -665,7 +665,7 @@ function renderPartyCohesionTable() {
       ["Ehdokkaita", String(ps.n), true],
       ["Talous", fmtSigned(ps.econ), true],
       ["Kulttuuri", fmtSigned(ps.cultural), true],
-      ["Suvereniteetti", fmtSigned(ps.globalism), true],
+      ["Globalismi", fmtSigned(ps.globalism), true],
       ["Kaupunki/Maaseutu", fmtSigned(ps.urban_rural), true],
       ["4D-hajonta", ps.spread_4d.toFixed(3), true],
     ];
