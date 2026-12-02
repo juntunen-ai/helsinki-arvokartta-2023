@@ -18,7 +18,7 @@ def test_export_3d_data_integrity_and_bounds():
     assert out_path.exists()
     data = json.loads(out_path.read_text(encoding="utf-8"))
 
-    assert set(data["dimensions"].keys()) == {"econ", "cultural", "globalism", "urban_rural"}
+    assert set(data["dimensions"].keys()) == {"econ", "cultural", "globalism", "urban_rural", "ecology"}
     cands = data["candidates"]
     assert len(cands) >= 260
     assert data["meta"]["raw_question_count"] == 30
@@ -27,7 +27,7 @@ def test_export_3d_data_integrity_and_bounds():
 
     by_id = {c["id"]: c for c in cands}
 
-    for dim in ("econ", "cultural", "globalism", "urban_rural"):
+    for dim in ("econ", "cultural", "globalism", "urban_rural", "ecology"):
         vals = [c["dims"][dim] for c in cands]
         assert all(-1.0 <= v <= 1.0 for v in vals)
         assert (max(vals) - min(vals)) > 1.0, f"Dimension {dim} lacks ideological spread"
@@ -58,9 +58,10 @@ def test_export_3d_data_integrity_and_bounds():
             assert 0.0 <= sim_pct <= 100.0
         assert c["nn_far"][0][1] <= c["nn_all"][0][1]
 
-    # Varmistetaan eksplisiittisten akseleiden +1-suunnat (+1 Oikeisto, +1 Progressiivinen, +1 Globalisti, +1 Urbaani)
+    # Varmistetaan eksplisiittisten akseleiden +1-suunnat (+1 Oikeisto, +1 Progressiivinen, +1 Globalisti, +1 Urbaani, +1 Ekologinen)
     harri = by_id[2027001]
     assert harri["dims"]["econ"] > 0.80
     assert harri["dims"]["cultural"] > 0.70
     assert harri["dims"]["globalism"] > 0.60
     assert harri["dims"]["urban_rural"] > 0.80
+    assert harri["dims"]["ecology"] > 0.70

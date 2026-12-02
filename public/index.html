@@ -130,7 +130,7 @@
             Liberaali vaalikone (20 kysymystä)
           </button>
           <button type="button" role="tab" id="tab-3d" class="view-tab" aria-selected="false" tabindex="-1">
-            3D Arvokuutio (4D)
+            3D Arvokuutio (5D)
           </button>
         </div>
       </header>
@@ -546,14 +546,14 @@
       <div id="panel-3d" role="tabpanel" aria-labelledby="tab-3d" hidden>
         <div class="d3-wrap">
           <section class="v2-method-box" aria-label="3D Arvokuution toimintaperiaate">
-            <h2 class="v2-method-title">3D Arvokuutio &amp; 4D-hajotelma – yli perinteisen nelikentän</h2>
+            <h2 class="v2-method-title">3D Arvokuutio &amp; 5D-hajotelma – yli perinteisen nelikentän</h2>
             <p class="v2-method-lead">
-              Erottaa Helsingin 2023 eduskuntavaaliehdokkaat (261 ehdokasta, 30 kysymystä) neljään selkeään ulottuvuuteen sekä ohjaamattomiin 3D-klustereihin:
+              Erottaa Helsingin 2023 eduskuntavaaliehdokkaat (261 ehdokasta, 30 kysymystä) viiteen valittavaan ulottuvuuteen sekä ohjaamattomiin 3D-klustereihin:
             </p>
             <ul class="v2-method-list">
-              <li><strong>4 eksplisiittistä ulottuvuutta:</strong> Talous (-1 vasemmisto ↔ +1 oikeisto), Kulttuuri (-1 perinteinen ↔ +1 progressiivinen), Globalismi (-1 nationalismi ↔ +1 globaali) ja Kaupunki/Maaseutu (-1 maaseutu ↔ +1 urbaani).</li>
-              <li><strong>3D-puoluekuoret (hulls) &amp; 4D-koheesio:</strong> Läpikuultavat 3D-tilavuudet näyttävät heti, mitkä puolueet ovat sisäisesti tiiviitä ja mitkä hajanaisia.</li>
-              <li><strong>Aidot 30D-lähinaapurit &amp; 4D-tutkakuvio:</strong> Klikkaa mitä tahansa pistettä nähdäksesi ehdokkaan täyden 30 kysymyksen kosinisamankaltaisuudella lasketut lähimmät puoluerajat ylittävät naapurit.</li>
+              <li><strong>5 eksplisiittistä ulottuvuutta:</strong> Talous (-1 vasemmisto ↔ +1 oikeisto), Kulttuuri (-1 perinteinen ↔ +1 progressiivinen), Globalismi (-1 nationalismi ↔ +1 globaali), Kaupunki/Maaseutu (-1 maaseutu ↔ +1 urbaani) ja <strong>Ekologia</strong> (-1 resurssikäyttö/kasvu ↔ +1 ekologinen/luonnonsuojelu).</li>
+              <li><strong>3D-puoluekuoret (hulls) &amp; 5D-koheesio:</strong> Läpikuultavat 3D-tilavuudet näyttävät heti, mitkä puolueet ovat sisäisesti tiiviitä ja mitkä hajanaisia.</li>
+              <li><strong>Aidot 30D-lähinaapurit, kauimmaiset vastakohdat &amp; 5D-tutkakuvio:</strong> Klikkaa mitä tahansa pistettä nähdäksesi täyden 30 kysymyksen kosinisamankaltaisuuden lähimmät ja kauimmaiset ehdokkaat.</li>
             </ul>
           </section>
 
@@ -564,7 +564,7 @@
                 <div class="inline-radios" role="radiogroup" aria-label="3D-projektio">
                   <label class="radio-pill">
                     <input type="radio" name="d3-projection" value="explicit" checked />
-                    <span>4D Eksplisiittinen 3D-kuutio</span>
+                    <span>5D Eksplisiittinen 3D-kuutio</span>
                   </label>
                   <label class="radio-pill">
                     <input type="radio" name="d3-projection" value="pca" />
@@ -593,42 +593,43 @@
               <div class="d3-axis-picker">
                 <label for="d3-axis-x" class="control-label">X-akseli:</label>
                 <select id="d3-axis-x" class="select-input">
-                  <option value="econ" selected>Talous (Economic)</option>
-                  <option value="cultural">Arvot &amp; Kulttuuri (Social/Cultural)</option>
+                  <option value="econ" selected>Talous (-1 Vas · +1 Oik)</option>
+                  <option value="cultural">Kulttuuri (-1 Per · +1 Prog)</option>
                   <option value="globalism">Globalismi (-1 Nat · +1 Glob)</option>
-                  <option value="urban_rural">Kaupunki vs. Maaseutu (Urban/Rural)</option>
+                  <option value="urban_rural">Kaupunki/Maaseutu (-1 Maa · +1 Urb)</option>
+                  <option value="ecology">Ekologia (-1 Kasvu · +1 Eko)</option>
                 </select>
               </div>
               <div class="d3-axis-picker">
                 <label for="d3-axis-y" class="control-label">Y-akseli:</label>
                 <select id="d3-axis-y" class="select-input">
-                  <option value="econ">Talous (Economic)</option>
-                  <option value="cultural" selected>Arvot &amp; Kulttuuri (Social/Cultural)</option>
+                  <option value="econ">Talous (-1 Vas · +1 Oik)</option>
+                  <option value="cultural" selected>Kulttuuri (-1 Per · +1 Prog)</option>
                   <option value="globalism">Globalismi (-1 Nat · +1 Glob)</option>
-                  <option value="urban_rural">Kaupunki vs. Maaseutu (Urban/Rural)</option>
+                  <option value="urban_rural">Kaupunki/Maaseutu (-1 Maa · +1 Urb)</option>
+                  <option value="ecology">Ekologia (-1 Kasvu · +1 Eko)</option>
                 </select>
               </div>
               <div class="d3-axis-picker">
                 <label for="d3-axis-z" class="control-label">Z-akseli:</label>
                 <select id="d3-axis-z" class="select-input">
-                  <option value="econ">Talous (Economic)</option>
-                  <option value="cultural">Arvot &amp; Kulttuuri (Social/Cultural)</option>
+                  <option value="econ">Talous (-1 Vas · +1 Oik)</option>
+                  <option value="cultural">Kulttuuri (-1 Per · +1 Prog)</option>
                   <option value="globalism" selected>Globalismi (-1 Nat · +1 Glob)</option>
-                  <option value="urban_rural">Kaupunki vs. Maaseutu (Urban/Rural)</option>
+                  <option value="urban_rural">Kaupunki/Maaseutu (-1 Maa · +1 Urb)</option>
+                  <option value="ecology">Ekologia (-1 Kasvu · +1 Eko)</option>
                 </select>
               </div>
               <div class="d3-axis-picker">
-                <div class="control-label">Pisteiden värikoodaus:</div>
-                <div class="inline-radios" role="radiogroup" aria-label="Pisteiden värikoodaus">
-                  <label class="radio-pill">
-                    <input type="radio" name="d3-color-mode" value="party" checked />
-                    <span>Puolueväri</span>
-                  </label>
-                  <label class="radio-pill">
-                    <input type="radio" name="d3-color-mode" value="dim4" />
-                    <span id="d3-dim4-label">4. ulottuvuus (väri): Kaupunki/Maaseutu</span>
-                  </label>
-                </div>
+                <label for="d3-color-select" class="control-label">Pisteiden väri (4. ulottuvuus):</label>
+                <select id="d3-color-select" class="select-input">
+                  <option value="party" selected>Puolueväri</option>
+                  <option value="ecology">Väri: Ekologia (-1 ↔ +1)</option>
+                  <option value="urban_rural">Väri: Kaupunki/Maaseutu (-1 ↔ +1)</option>
+                  <option value="globalism">Väri: Globalismi (-1 ↔ +1)</option>
+                  <option value="cultural">Väri: Kulttuuri (-1 ↔ +1)</option>
+                  <option value="econ">Väri: Talous (-1 ↔ +1)</option>
+                </select>
               </div>
             </div>
 
@@ -656,12 +657,12 @@
               <div id="d3-kpi-count-sub" class="metric-subtext"></div>
             </div>
             <div class="metric-card">
-              <div class="metric-label">Yhtenäisin puolue (4D-hajonta)</div>
+              <div class="metric-label">Yhtenäisin puolue (5D-hajonta)</div>
               <div id="d3-kpi-tight" class="metric-value">–</div>
               <div id="d3-kpi-tight-sub" class="metric-subtext"></div>
             </div>
             <div class="metric-card">
-              <div class="metric-label">Hajanaisin puolue (4D-hajonta)</div>
+              <div class="metric-label">Hajanaisin puolue (5D-hajonta)</div>
               <div id="d3-kpi-wide" class="metric-value">–</div>
               <div id="d3-kpi-wide-sub" class="metric-subtext"></div>
             </div>
@@ -693,7 +694,7 @@
           <section class="d3-inspector-card" aria-labelledby="d3-insp-heading">
             <div class="d3-inspector-top">
               <div>
-                <h2 id="d3-insp-heading" class="section-heading">4D-ehdokaskortti &amp; aidot 30D-lähinaapurit</h2>
+                <h2 id="d3-insp-heading" class="section-heading">5D-ehdokaskortti &amp; aidot 30D-lähinaapurit</h2>
                 <div id="d3-insp-name" class="d3-insp-name">–</div>
                 <div id="d3-insp-meta" class="d3-insp-meta"></div>
               </div>
@@ -713,8 +714,8 @@
 
             <div class="d3-inspector-grid">
               <div class="d3-radar-col">
-                <h3 class="sub-heading">4-ulotteinen profiili vs. oman puolueen keskiarvo</h3>
-                <div id="d3-radar-plot" class="d3-radar-plot" aria-label="4-ulotteinen tutkakuvio"></div>
+                <h3 class="sub-heading">5-ulotteinen profiili vs. oman puolueen keskiarvo</h3>
+                <div id="d3-radar-plot" class="d3-radar-plot" aria-label="5-ulotteinen tutkakuvio"></div>
               </div>
               <div class="d3-neighbors-col">
                 <h3 class="sub-heading">Puoluerajat ylittävät lähinaapurit (täysi 30 kysymyksen avaruus)</h3>
@@ -731,10 +732,10 @@
           </section>
 
           <details class="disclosure-card">
-            <summary>Puolueiden 4D-keskipisteet ja sisäinen yhtenäisyys (4D-hajonta)</summary>
+            <summary>Puolueiden 5D-keskipisteet ja sisäinen yhtenäisyys (5D-hajonta)</summary>
             <div class="disclosure-body">
-              <p class="scale-caption">Pienempi 4D-hajonta = yhtenäisempi puoluekuri · Suurempi 4D-hajonta = sisäisesti hajanaisempi ehdokasjoukko.</p>
-              <div tabindex="0" role="region" aria-label="Puolueiden 4D-koheesiotaulukko" class="table-wrapper">
+              <p class="scale-caption">Pienempi 5D-hajonta = yhtenäisempi puoluekuri · Suurempi 5D-hajonta = sisäisesti hajanaisempi ehdokasjoukko.</p>
+              <div tabindex="0" role="region" aria-label="Puolueiden 5D-koheesiotaulukko" class="table-wrapper">
                 <table class="summary-table">
                   <thead>
                     <tr>
@@ -745,7 +746,8 @@
                       <th scope="col" class="num">Kulttuuri (+1 Prog)</th>
                       <th scope="col" class="num">Globalismi (+1 Glob)</th>
                       <th scope="col" class="num">Kaupunki (+1 Urb)</th>
-                      <th scope="col" class="num">4D-hajonta</th>
+                      <th scope="col" class="num">Ekologia (+1 Eko)</th>
+                      <th scope="col" class="num">5D-hajonta</th>
                     </tr>
                   </thead>
                   <tbody id="d3-cohesion-tbody"></tbody>

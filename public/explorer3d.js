@@ -12,7 +12,7 @@
  * - 4-ulotteinen tutkakuvio (scatterpolar) ehdokkaan ja puolueen keskiarvon vertailuun
  */
 
-const DIM_ORDER = ["econ", "cultural", "globalism", "urban_rural"];
+const DIM_ORDER = ["econ", "cultural", "globalism", "urban_rural", "ecology"];
 
 const CAMERA_PRESETS = {
   iso: { eye: { x: 1.55, y: 1.55, z: 1.25 }, up: { x: 0, y: 0, z: 1 } },
@@ -30,7 +30,7 @@ const state3d = {
   axisX: "econ",
   axisY: "cultural",
   axisZ: "globalism",
-  colorMode: "party", // "party" | "dim4"
+  colorMode: "party", // "party" | "econ" | "cultural" | "globalism" | "urban_rural" | "ecology"
   showHulls: true,
   showCentroids: true,
   selectedParties: new Set(),
@@ -85,6 +85,7 @@ const COMPACT_AXIS_TITLES = {
   cultural: "Kulttuuri (-1 Per · +1 Prog)",
   globalism: "Globalismi (-1 Nat · +1 Glob)",
   urban_rural: "Kaupunki/Maaseutu (-1 Maa · +1 Urb)",
+  ecology: "Ekologia (-1 Kasvu · +1 Eko)",
 };
 
 function getAxisTitles() {
@@ -157,7 +158,7 @@ function renderKpis3D(filtered) {
   if (countSub) {
     const modeLabel =
       state3d.projection === "explicit"
-        ? "4D eksplisiittinen arvokuutio"
+        ? "5D eksplisiittinen arvokuutio"
         : state3d.projection === "pca"
           ? `PCA 3D (${(state3d.data.meta.pca_variance_explained.reduce((a, b) => a + b, 0) * 100).toFixed(1)} % selitysaste)`
           : `Tekstiupotus (${state3d.data.meta.text_embedded_candidates} perustelutekstiä)`;
@@ -168,12 +169,12 @@ function renderKpis3D(filtered) {
     (ps) => state3d.selectedParties.has(ps.party) && ps.n >= 5
   );
   if (eligibleStats.length > 0) {
-    const sorted = [...eligibleStats].sort((a, b) => a.spread_4d - b.spread_4d);
+    const sorted = [...eligibleStats].sort((a, b) => (a.spread_5d ?? a.spread_4d) - (b.spread_5d ?? b.spread_4d));
     const tight = sorted[0];
     const wide = sorted[sorted.length - 1];
-    if (tightEl) tightEl.textContent = `${tight.party} (${tight.spread_4d.toFixed(2)})`;
+    if (tightEl) tightEl.textContent = `${tight.party} (${(tight.spread_5d ?? tight.spread_4d).toFixed(2)})`;
     if (tightSub) tightSub.textContent = `Tiivein sisäinen linja (n=${tight.n})`;
-    if (wideEl) wideEl.textContent = `${wide.party} (${wide.spread_4d.toFixed(2)})`;
+    if (wideEl) wideEl.textContent = `${wide.party} (${(wide.spread_5d ?? wide.spread_4d).toFixed(2)})`;
     if (wideSub) wideSub.textContent = `Suurin sisäinen hajonta (n=${wide.n})`;
   } else {
     if (tightEl) tightEl.textContent = "–";
@@ -209,12 +210,12 @@ function renderCube3D(filtered) {
 
   const traces = [];
   const titles = getAxisTitles();
-  const dim4Key = getUnused4thDim();
-  const dim4Meta = state3d.data.dimensions[dim4Key];
-  const useDim4Color = state3d.projection === "explicit" && state3d.colorMode === "dim4";
+  const useDimColor = state3d.projection === "explicit" && state3d.colorMode !== "party" && Boolean(state3d.data.dimensions[state3d.colorMode]);
+  const colorDimKey = useDimColor ? state3d.colorMode : getUnused4thDim();
+  const colorDimMeta = state3d.data.dimensions[colorDimKey];
 
   // 1. Läpikuultavat 3D-puoluekuoret (mesh3d convex hulls)
-  if (state3d.showHulls && !useDim4Color) {
+  if (state3d.showHulls && !useDimColor) {
     const byParty = new Map();
     for (const c of filtered) {
       if (!byParty.has(c.party)) byParty.set(c.party, []);
@@ -241,13 +242,13 @@ function renderCube3D(filtered) {
     }
   }
 
-  // 2. Ehdokaspisteet (joko puolueväreillä tai 4. ulottuvuuden jatkuvalla väriasteikolla)
-  if (useDim4Color) {
+  // 2. Ehdokaspisteet (joko puolueväreillä tai valitun ulottuvuuden jatkuvalla väriasteikolla)
+  if (useDimColor) {
     const pts = filtered.map(getPointCoords);
     traces.push({
       type: "scatter3d",
       mode: "markers",
-      name: `4. ulottuvuus: ${dim4Meta.short}`,
+      name: `Väri: ${colorDimMeta.short}`,
       x: pts.map((p) => p.x),
       y: pts.map((p) => p.y),
       z: pts.map((p) => p.z),
@@ -256,12 +257,12 @@ function renderCube3D(filtered) {
         (c) =>
           `<b>${c.name}</b> (${c.party})<br>` +
           `Talous: ${fmtSigned(c.dims.econ)} · Kulttuuri: ${fmtSigned(c.dims.cultural)}<br>` +
-          `Globalismi: ${fmtSigned(c.dims.globalism)} · Kaupunki/Maaseutu: ${fmtSigned(c.dims.urban_rural)}`
+          `Globalismi: ${fmtSigned(c.dims.globalism)} · Kaupunki: ${fmtSigned(c.dims.urban_rural)} · Ekologia: ${fmtSigned(c.dims.ecology)}`
       ),
       hovertemplate: "%{text}<extra></extra>",
       marker: {
         size: 6,
-        color: filtered.map((c) => c.dims[dim4Key]),
+        color: filtered.map((c) => c.dims[colorDimKey]),
         cmin: -1,
         cmax: 1,
         colorscale: [
@@ -270,7 +271,7 @@ function renderCube3D(filtered) {
           [1.0, "#F9B000"],
         ],
         colorbar: {
-          title: { text: `${dim4Meta.short}<br>(-1 ↔ +1)`, font: { size: 11, color: "#000000" } },
+          title: { text: `${colorDimMeta.short}<br>(-1 ↔ +1)`, font: { size: 11, color: "#000000" } },
           thickness: 14,
           len: 0.65,
           tickfont: { size: 10, color: "#4D4D4D" },
@@ -302,7 +303,7 @@ function renderCube3D(filtered) {
           (c) =>
             `<b>${c.name}</b> (${c.party})<br>` +
             `Talous: ${fmtSigned(c.dims.econ)} · Kulttuuri: ${fmtSigned(c.dims.cultural)}<br>` +
-            `Globalismi: ${fmtSigned(c.dims.globalism)} · Kaupunki/Maaseutu: ${fmtSigned(c.dims.urban_rural)}`
+            `Globalismi: ${fmtSigned(c.dims.globalism)} · Kaupunki: ${fmtSigned(c.dims.urban_rural)} · Ekologia: ${fmtSigned(c.dims.ecology)}`
         ),
         hovertemplate: "%{text}<extra></extra>",
         marker: {
@@ -546,16 +547,23 @@ function renderInspector3D() {
     }
   }
 
-  // 4-Axis Radar Chart (scatterpolar) vs Party Mean
+  // 5-Axis Radar Chart (scatterpolar) vs Party Mean
   if (radarEl && window.Plotly) {
-    const thetaLabels = ["Talous (+1 Oik)", "Kulttuuri (+1 Prog)", "Globalismi (+1 Glob)", "Kaupunki (+1 Urb)", "Talous (+1 Oik)"];
-    const candR = [c.dims.econ, c.dims.cultural, c.dims.globalism, c.dims.urban_rural, c.dims.econ];
+    const thetaLabels = [
+      "Talous (+1 Oik)",
+      "Kulttuuri (+1 Prog)",
+      "Globalismi (+1 Glob)",
+      "Kaupunki (+1 Urb)",
+      "Ekologia (+1 Eko)",
+      "Talous (+1 Oik)",
+    ];
+    const candR = [c.dims.econ, c.dims.cultural, c.dims.globalism, c.dims.urban_rural, c.dims.ecology, c.dims.econ];
 
     const radarTraces = [];
     if (partyStat) {
       radarTraces.push({
         type: "scatterpolar",
-        r: [partyStat.econ, partyStat.cultural, partyStat.globalism, partyStat.urban_rural, partyStat.econ],
+        r: [partyStat.econ, partyStat.cultural, partyStat.globalism, partyStat.urban_rural, partyStat.ecology, partyStat.econ],
         theta: thetaLabels,
         name: `${c.party} keskiarvo`,
         fill: "toself",
@@ -667,7 +675,8 @@ function renderPartyCohesionTable() {
       ["Kulttuuri", fmtSigned(ps.cultural), true],
       ["Globalismi", fmtSigned(ps.globalism), true],
       ["Kaupunki/Maaseutu", fmtSigned(ps.urban_rural), true],
-      ["4D-hajonta", ps.spread_4d.toFixed(3), true],
+      ["Ekologia", fmtSigned(ps.ecology), true],
+      ["5D-hajonta", (ps.spread_5d ?? ps.spread_4d).toFixed(3), true],
     ];
     for (const [label, val, isNum] of cells) {
       const td = document.createElement("td");
@@ -684,11 +693,6 @@ function updateExplicitControlsVisibility() {
   const explicitControls = document.getElementById("d3-explicit-axis-controls");
   if (explicitControls) {
     explicitControls.hidden = state3d.projection !== "explicit";
-  }
-  const dim4Badge = document.getElementById("d3-dim4-label");
-  if (dim4Badge && state3d.data) {
-    const dim4 = state3d.data.dimensions[getUnused4thDim()];
-    dim4Badge.textContent = `4. ulottuvuus (väri): ${dim4.short}`;
   }
 }
 
@@ -722,11 +726,9 @@ function bindEvents3D() {
   bindAxisSelect("d3-axis-y", "axisY");
   bindAxisSelect("d3-axis-z", "axisZ");
 
-  document.querySelectorAll('input[name="d3-color-mode"]').forEach((el) => {
-    el.addEventListener("change", (e) => {
-      state3d.colorMode = e.target.value;
-      renderAll3D();
-    });
+  document.getElementById("d3-color-select")?.addEventListener("change", (e) => {
+    state3d.colorMode = e.target.value;
+    renderAll3D();
   });
 
   document.getElementById("d3-show-hulls")?.addEventListener("change", (e) => {

@@ -1,11 +1,12 @@
-"""Vaihe 7 (3D-haara): 4-ulotteinen eksplisiittinen hajotelma, 3D PCA- ja tekstiupotukset
+"""Vaihe 7 (3D-haara): 5-ulotteinen eksplisiittinen hajotelma, 3D PCA- ja tekstiupotukset
 sekä aito 30-ulotteinen lähinaapurihaku Helsingin 2023 eduskuntavaaliehdokkaille.
 
-Eksplisiittiset 4 ulottuvuutta välillä [-1.0, +1.0]:
+Eksplisiittiset 5 ulottuvuutta välillä [-1.0, +1.0]:
 1. econ         : Talous                   (-1.0 Uudelleenjako / Vasemmisto ... +1.0 Markkinat / Oikeisto)
 2. cultural     : Arvot & Kulttuuri        (-1.0 Perinteinen / Konservatiivi ... +1.0 Progressiivinen / Liberaali)
 3. globalism    : Globalismi               (-1.0 Nationalismi / Suvereniteetti ... +1.0 Globalismi / Kansainvälinen)
-4. urban_rural  : Maaseutu vs. Kaupunki    (-1.0 Maaseutu / Resurssikäyttö  ... +1.0 Urbaani / Metropoli)
+4. urban_rural  : Maaseutu vs. Kaupunki    (-1.0 Maaseutu / Alueellinen      ... +1.0 Urbaani / Metropoli)
+5. ecology      : Ekologia & Luonto        (-1.0 Resurssikäyttö / Kasvu      ... +1.0 Ekologinen / Luonnonsuojelu)
 
 Vie kompaktin tiedoston `public/data_3d.json` 3D-selainta varten.
 """
@@ -63,9 +64,17 @@ DIMENSION_META: Dict[str, Dict[str, str]] = {
         "key": "urban_rural",
         "label": "Maaseutu vs. Kaupunki (Rural/Urban)",
         "short": "Kaupunki/Maaseutu",
-        "neg_label": "Maaseutu / Resurssikäyttö (-1)",
+        "neg_label": "Maaseutu / Alueellinen (-1)",
         "pos_label": "Urbaani / Metropoli (+1)",
         "axis_title": "◄ Maaseutu (-1) · KAUPUNKI / MAASEUTU · Urbaani (+1) ►",
+    },
+    "ecology": {
+        "key": "ecology",
+        "label": "Ekologia & Luonto (Ecology)",
+        "short": "Ekologia",
+        "neg_label": "Resurssikäyttö / Kasvu (-1)",
+        "pos_label": "Ekologinen / Luonnonsuojelu (+1)",
+        "axis_title": "◄ Resurssikäyttö (-1) · EKOLOGIA · Luonnonsuojelu (+1) ►",
     },
 }
 
@@ -78,9 +87,9 @@ class DimQuestionRule:
     weight: float
 
 
-# Eksplisiittinen 4D-luokittelu Ylen 2023 Helsingin eduskuntavaalikoneen 30 kysymykselle:
-# Jokainen ulottuvuus on erotettu puhtaasti omaksi akselikseen (ei päällekkäistä keskiarvoistusta).
-FOUR_DIM_RULES: List[DimQuestionRule] = [
+# Eksplisiittinen 5D-luokittelu Ylen 2023 Helsingin eduskuntavaalikoneen 30 kysymykselle:
+# Jokainen ulottuvuus on erotettu puhtaasti omaksi akselikseen ilman päällekkäistä keskiarvoistusta.
+FIVE_DIM_RULES: List[DimQuestionRule] = [
     # 1. Economic (-1 Redistribution/State ... +1 Market/Spending cuts)
     DimQuestionRule(1, "econ", +1, 1.6),   # Menoleikkaukset ennen veronkorotuksia
     DimQuestionRule(2, "econ", -1, 1.5),   # Lisävelka mieluummin kuin palveluiden leikkaus
@@ -91,12 +100,10 @@ FOUR_DIM_RULES: List[DimQuestionRule] = [
     DimQuestionRule(46, "econ", +1, 1.3),  # Lukukausimaksut korkeakouluihin
     DimQuestionRule(48, "econ", -1, 1.1),  # Takuueläkkeen korottaminen
     # 2. Social/Cultural (-1 Traditional/Conservative ... +1 Progressive/Liberal)
-    DimQuestionRule(8, "cultural", +1, 1.5),   # Kannabiksen laillistaminen
-    DimQuestionRule(9, "cultural", +1, 1.6),   # Kolmas virallinen sukupuoli
-    DimQuestionRule(12, "cultural", -1, 1.5),  # Ei huumeiden käyttöhuoneita
+    DimQuestionRule(8, "cultural", +1, 1.6),   # Kannabiksen laillistaminen
+    DimQuestionRule(9, "cultural", +1, 1.7),   # Kolmas virallinen sukupuoli
+    DimQuestionRule(12, "cultural", -1, 1.6),  # Ei huumeiden käyttöhuoneita
     DimQuestionRule(18, "cultural", -1, 1.3),  # Turkistarhauksen salliminen
-    DimQuestionRule(22, "cultural", +1, 1.1),  # Valtion ympäristöohjaus kulutukseen
-    DimQuestionRule(24, "cultural", +1, 1.3),  # Ilmastonmuutoksen edelläkävijyys
     # 3. Nationalism/Globalism (-1 Sovereign/Nationalist ... +1 Internationalist/Globalist)
     DimQuestionRule(26, "globalism", -1, 1.7),  # Vähemmän kiintiöpakolaisia
     DimQuestionRule(27, "globalism", +1, 1.5),  # Työperäinen maahanmuutto tarpeen
@@ -105,15 +112,20 @@ FOUR_DIM_RULES: List[DimQuestionRule] = [
     DimQuestionRule(36, "globalism", -1, 0.9),  # Ahvenanmaan demilitarisoinnista luopuminen
     DimQuestionRule(40, "globalism", -1, 1.1),  # Ruotsin kieli vapaaehtoiseksi
     DimQuestionRule(91, "globalism", +1, 1.3),  # Jousto kielivaatimuksista sote-työvoiman saamiseksi
-    # 4. Rural/Urban (-1 Rural/Car/Resource-use ... +1 Urban/Metropolitan/Conservation)
-    DimQuestionRule(16, "urban_rural", +1, 1.7),  # Hyväksyttävää vähemmän julkisia palveluja syrjäseuduilla
-    DimQuestionRule(90, "urban_rural", +1, 1.6),  # Helsingin seudun ruuhkamaksut
-    DimQuestionRule(15, "urban_rural", -1, 1.5),  # Bensan ja dieselin verotuksen alentaminen
-    DimQuestionRule(11, "urban_rural", +1, 1.4),  # Lihantuotannon tukien vähentäminen
-    DimQuestionRule(21, "urban_rural", +1, 1.4),  # Metsähakkuiden rajoittaminen hiilinieluiksi
-    DimQuestionRule(23, "urban_rural", +1, 1.3),  # Kaikkien luonnontilaisten metsien suojelu
-    DimQuestionRule(89, "urban_rural", +1, 0.9),  # Helsingin itsenäinen sote- ja pelastustuotanto
+    # 4. Rural/Urban (-1 Rural/Car/Dispersed ... +1 Urban/Metropolitan)
+    DimQuestionRule(16, "urban_rural", +1, 1.8),  # Hyväksyttävää vähemmän julkisia palveluja syrjäseuduilla
+    DimQuestionRule(90, "urban_rural", +1, 1.7),  # Helsingin seudun ruuhkamaksut
+    DimQuestionRule(15, "urban_rural", -1, 1.4),  # Bensan ja dieselin verotuksen alentaminen
+    DimQuestionRule(89, "urban_rural", +1, 1.1),  # Helsingin itsenäinen sote- ja pelastustuotanto
+    # 5. Ecology & Nature (-1 Resource-use / Growth ... +1 Ecological / Conservation)
+    DimQuestionRule(11, "ecology", +1, 1.4),  # Lihantuotannon tukien vähentäminen ilmastosyistä
+    DimQuestionRule(21, "ecology", +1, 1.6),  # Metsähakkuiden rajoittaminen hiilinielujen kasvattamiseksi
+    DimQuestionRule(22, "ecology", +1, 1.3),  # Valtion ympäristöohjaus kulutuksen vähentämiseksi
+    DimQuestionRule(23, "ecology", +1, 1.6),  # Kaikkien luonnontilaisten metsien suojelu
+    DimQuestionRule(24, "ecology", +1, 1.7),  # Ilmastonmuutoksen edelläkävijyys
 ]
+
+FOUR_DIM_RULES = FIVE_DIM_RULES  # Taaksepäin yhteensopiva alias
 
 FI_STOPWORDS = {
     "että", "jotta", "koska", "kun", "jos", "vaikka", "mutta", "sekä", "tai", "myös",
@@ -429,6 +441,7 @@ def export_3d_data() -> Path:
                     "cultural": d["cultural"],
                     "globalism": d["globalism"],
                     "urban_rural": d["urban_rural"],
+                    "ecology": d["ecology"],
                 },
                 "pca3d": [
                     round(float(pca_coords[i, 0]), 4),
@@ -442,7 +455,7 @@ def export_3d_data() -> Path:
             }
         )
 
-    # Puoluekohtaiset 4D-keskipisteet ja sisäinen hajonta (koheesio)
+    # Puoluekohtaiset 5D-keskipisteet ja sisäinen hajonta (koheesio)
     party_groups: Dict[str, List[Dict[str, Any]]] = {}
     for c in candidates_out:
         party_groups.setdefault(c["party"], []).append(c)
@@ -450,12 +463,21 @@ def export_3d_data() -> Path:
     party_stats: List[Dict[str, Any]] = []
     for party, members in party_groups.items():
         mat = np.array(
-            [[m["dims"]["econ"], m["dims"]["cultural"], m["dims"]["globalism"], m["dims"]["urban_rural"]] for m in members],
+            [
+                [
+                    m["dims"]["econ"],
+                    m["dims"]["cultural"],
+                    m["dims"]["globalism"],
+                    m["dims"]["urban_rural"],
+                    m["dims"]["ecology"],
+                ]
+                for m in members
+            ],
             dtype=float,
         )
         centroid = mat.mean(axis=0)
         dists = np.linalg.norm(mat - centroid, axis=1)
-        spread_4d = float(np.sqrt(np.mean(dists ** 2))) if len(members) > 1 else 0.0
+        spread_5d = float(np.sqrt(np.mean(dists ** 2))) if len(members) > 1 else 0.0
         party_stats.append(
             {
                 "party": party,
@@ -466,7 +488,9 @@ def export_3d_data() -> Path:
                 "cultural": round(float(centroid[1]), 3),
                 "globalism": round(float(centroid[2]), 3),
                 "urban_rural": round(float(centroid[3]), 3),
-                "spread_4d": round(spread_4d, 3),
+                "ecology": round(float(centroid[4]), 3),
+                "spread_4d": round(spread_5d, 3),
+                "spread_5d": round(spread_5d, 3),
             }
         )
 
