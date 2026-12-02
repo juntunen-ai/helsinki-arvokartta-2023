@@ -1,5 +1,6 @@
 import { ensureHistoryLoaded, resizeHistoryPlots } from "/history.js";
 import { ensureVaalikone2Loaded, resizeVaalikone2Plots } from "/vaalikone2.js";
+import { ensure3DLoaded, resize3DPlots } from "/explorer3d.js";
 
 const LIKERT_LABELS = {
   1: "1 – Täysin eri mieltä",
@@ -980,19 +981,21 @@ function bindControls() {
     renderAll();
   });
 
-  // Välilehdet (Nelikenttä 2023 | Puolueiden muutos 2015–2023 | Vaalikone 2.0)
+  // Välilehdet (Nelikenttä 2023 | Puolueiden muutos 2015–2023 | Liberaali vaalikone | 3D Arvokuutio)
   const appShell = document.querySelector(".app-shell");
   const tabs = [
     document.getElementById("tab-compass"),
     document.getElementById("tab-history"),
     document.getElementById("tab-vaalikone2"),
+    document.getElementById("tab-3d"),
   ];
   const panels = [
     document.getElementById("panel-compass"),
     document.getElementById("panel-history"),
     document.getElementById("panel-vaalikone2"),
+    document.getElementById("panel-3d"),
   ];
-  const tabHashes = ["#nelikentta", "#muutos", "#liberaali-vaalikone"];
+  const tabHashes = ["#nelikentta", "#muutos", "#liberaali-vaalikone", "#3d"];
 
   const activateTab = async (idx) => {
     tabs.forEach((tab, i) => {
@@ -1009,6 +1012,9 @@ function bindControls() {
     } else if (idx === 2) {
       await ensureVaalikone2Loaded(state.data?.candidates || null);
       requestAnimationFrame(() => resizeVaalikone2Plots());
+    } else if (idx === 3) {
+      await ensure3DLoaded();
+      requestAnimationFrame(() => resize3DPlots());
     } else if (els.compassPlot?.data) {
       requestAnimationFrame(() => window.Plotly.Plots.resize(els.compassPlot));
     }
@@ -1036,6 +1042,8 @@ function bindControls() {
     activateTab(1);
   } else if (window.location.hash === "#liberaali-vaalikone" || window.location.hash === "#vaalikone2") {
     activateTab(2);
+  } else if (window.location.hash === "#3d") {
+    activateTab(3);
   }
 }
 
