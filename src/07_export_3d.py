@@ -280,8 +280,9 @@ def compute_true_nd_neighbors(
     parties: List[str],
     top_all: int = 5,
     top_cross: int = 3,
-) -> Tuple[Dict[int, List[List[Any]]], Dict[int, List[List[Any]]]]:
-    """Laskee aidot 30-ulotteiset lähinaapurit kosinisamankaltaisuudella täydessä kysymysavaruudessa."""
+    top_far: int = 5,
+) -> Tuple[Dict[int, List[List[Any]]], Dict[int, List[List[Any]]], Dict[int, List[List[Any]]]]:
+    """Laskee aidot 30-ulotteiset lähimmät, puoluerajat ylittävät ja kauimmaiset naapurit täydessä kysymysavaruudessa."""
     norms = np.linalg.norm(answer_matrix, axis=1, keepdims=True)
     norms = np.where(norms < 1e-9, 1.0, norms)
     unit = answer_matrix / norms
@@ -289,6 +290,7 @@ def compute_true_nd_neighbors(
 
     nn_all: Dict[int, List[List[Any]]] = {}
     nn_cross: Dict[int, List[List[Any]]] = {}
+    nn_far: Dict[int, List[List[Any]]] = {}
 
     n = len(candidate_ids)
     for i in range(n):
@@ -311,10 +313,21 @@ def compute_true_nd_neighbors(
             if len(all_list) >= top_all and len(cross_list) >= top_cross:
                 break
 
+        far_list: List[List[Any]] = []
+        for j in order[::-1]:
+            if j == i:
+                continue
+            cos_val = float(sim_mat[i, j])
+            sim_pct = round(((cos_val + 1.0) / 2.0) * 100.0, 1)
+            far_list.append([int(candidate_ids[j]), sim_pct, round(cos_val, 3)])
+            if len(far_list) >= top_far:
+                break
+
         nn_all[cid] = all_list
         nn_cross[cid] = cross_list
+        nn_far[cid] = far_list
 
-    return nn_all, nn_cross
+    return nn_all, nn_cross, nn_far
 
 
 def export_3d_data() -> Path:
@@ -402,7 +415,7 @@ def export_3d_data() -> Path:
         pca_coords[:, 0] *= -1.0
 
     text_coords, text_var = compute_text_embeddings_3d(texts)
-    nn_all, nn_cross = compute_true_nd_neighbors(ans_matrix, candidate_ids, parties, top_all=5, top_cross=3)
+    nn_all, nn_cross, nn_far = compute_true_nd_neighbors(ans_matrix, candidate_ids, parties, top_all=5, top_cross=3, top_far=5)
 
     candidates_out: List[Dict[str, Any]] = []
     for i, meta in enumerate(row_meta):
@@ -425,6 +438,7 @@ def export_3d_data() -> Path:
                 "text3d": text_coords[i],
                 "nn_all": nn_all[cid],
                 "nn_cross": nn_cross[cid],
+                "nn_far": nn_far[cid],
             }
         )
 

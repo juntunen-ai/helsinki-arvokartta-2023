@@ -1874,6 +1874,12 @@ input[type="range"]:disabled {
   border: 2px solid var(--black);
 }
 
+.d3-neighbor-btn.is-far {
+  background: var(--white);
+  border: 1px solid var(--gray-border);
+  border-left: 5px solid var(--black);
+}
+
 .d3-neighbor-btn:hover,
 .d3-neighbor-btn:active {
   background: var(--yellow-hover);

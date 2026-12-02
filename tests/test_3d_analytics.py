@@ -39,9 +39,10 @@ def test_export_3d_data_integrity_and_bounds():
             assert len(c["text3d"]) == 3
             assert all(-1.0 <= v <= 1.0 for v in c["text3d"])
 
-        # True 30D nearest neighbors
+        # True 30D nearest & farthest neighbors
         assert len(c["nn_all"]) == 5
         assert len(c["nn_cross"]) == 3
+        assert len(c["nn_far"]) == 5
         for nid, sim_pct, cos_val in c["nn_all"]:
             assert nid != c["id"]
             assert nid in by_id
@@ -51,3 +52,8 @@ def test_export_3d_data_integrity_and_bounds():
             assert nid != c["id"]
             assert by_id[nid]["party"] != c["party"]
             assert 0.0 <= sim_pct <= 100.0
+        for nid, sim_pct, cos_val in c["nn_far"]:
+            assert nid != c["id"]
+            assert nid in by_id
+            assert 0.0 <= sim_pct <= 100.0
+        assert c["nn_far"][0][1] <= c["nn_all"][0][1]

@@ -490,6 +490,7 @@ function renderInspector3D() {
   const open2dBtn = document.getElementById("d3-open-2d-btn");
   const crossWrap = document.getElementById("d3-nn-cross");
   const allWrap = document.getElementById("d3-nn-all");
+  const farWrap = document.getElementById("d3-nn-far");
   const radarEl = document.getElementById("d3-radar-plot");
 
   if (!c) {
@@ -605,7 +606,7 @@ function renderInspector3D() {
   }
 
   // Helper to render clickable neighbor rows
-  const renderNeighborList = (container, list, isCross) => {
+  const renderNeighborList = (container, list, variant = "normal") => {
     if (!container) return;
     container.replaceChildren();
     for (const [nid, simPct, cosVal] of list || []) {
@@ -614,7 +615,7 @@ function renderInspector3D() {
       const d2d = Math.hypot(nb.x_2d - c.x_2d, nb.y_2d - c.y_2d);
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = `d3-neighbor-btn${isCross ? " is-cross" : ""}`;
+      btn.className = `d3-neighbor-btn${variant === "cross" ? " is-cross" : variant === "far" ? " is-far" : ""}`;
 
       const dot = document.createElement("span");
       dot.className = "v2-party-dot";
@@ -640,8 +641,9 @@ function renderInspector3D() {
     }
   };
 
-  renderNeighborList(crossWrap, c.nn_cross, true);
-  renderNeighborList(allWrap, c.nn_all, false);
+  renderNeighborList(crossWrap, c.nn_cross, "cross");
+  renderNeighborList(allWrap, c.nn_all, "normal");
+  renderNeighborList(farWrap, c.nn_far, "far");
 }
 
 function renderPartyCohesionTable() {
