@@ -183,11 +183,19 @@ function renderKpis3D(filtered) {
   }
 
   const selected = state3d.byId.get(state3d.selectedCandidateId);
-  if (selected && selected.nn_cross?.length > 0) {
-    const [topCrossId, simPct] = selected.nn_cross[0];
-    const neighbor = state3d.byId.get(topCrossId);
-    if (crossEl) crossEl.textContent = neighbor ? `${neighbor.name} (${neighbor.party})` : "–";
-    if (crossSub) crossSub.textContent = `30D-samankaltaisuus ${simPct.toFixed(1)} % (${selected.name})`;
+  if (selected) {
+    if (crossEl) crossEl.textContent = `${selected.name} (${selected.party})`;
+    if (selected.nn_cross?.length > 0) {
+      const [topCrossId, simPct] = selected.nn_cross[0];
+      const neighbor = state3d.byId.get(topCrossId);
+      if (crossSub) {
+        crossSub.textContent = neighbor
+          ? `Lähin ristikkäisnaapuri (30D): ${neighbor.name} (${neighbor.party}) · ${simPct.toFixed(1)} %`
+          : "";
+      }
+    } else if (crossSub) {
+      crossSub.textContent = "Klikkaa pistettä 3D-kuutiossa vaihtaaksesi";
+    }
   } else {
     if (crossEl) crossEl.textContent = "–";
     if (crossSub) crossSub.textContent = "Klikkaa pistettä 3D-kuutiossa";
@@ -421,10 +429,24 @@ function renderCube3D(filtered) {
   if (!plotEl.__bound3dClick) {
     plotEl.__bound3dClick = true;
     plotEl.on("plotly_click", (ev) => {
-      const pt = ev?.points?.[0];
-      const cid = pt?.customdata;
-      if (cid != null && state3d.byId.has(Number(cid))) {
-        state3d.selectedCandidateId = Number(cid);
+      const points = ev?.points || [];
+      let pickedId = null;
+      for (const pt of points) {
+        if (pt?.data?.type !== "scatter3d") continue;
+        const fromPt = Array.isArray(pt.customdata) ? pt.customdata[0] : pt.customdata;
+        const fromData =
+          Array.isArray(pt.data.customdata) && pt.pointNumber != null
+            ? pt.data.customdata[pt.pointNumber]
+            : null;
+        const rawCid = fromPt ?? fromData;
+        if (rawCid != null && state3d.byId.has(Number(rawCid))) {
+          pickedId = Number(rawCid);
+          // Suositaan muuta kuin jo korostettua timanttia jos käyttäjä klikkasi viereistä pistettä
+          if (pickedId !== state3d.selectedCandidateId) break;
+        }
+      }
+      if (pickedId != null) {
+        state3d.selectedCandidateId = pickedId;
         renderAll3D();
       }
     });
@@ -464,6 +486,8 @@ function renderInspector3D() {
   const nameEl = document.getElementById("d3-insp-name");
   const metaEl = document.getElementById("d3-insp-meta");
   const scoresEl = document.getElementById("d3-insp-scores");
+  const summaryEl = document.getElementById("d3-insp-summary");
+  const open2dBtn = document.getElementById("d3-open-2d-btn");
   const crossWrap = document.getElementById("d3-nn-cross");
   const allWrap = document.getElementById("d3-nn-all");
   const radarEl = document.getElementById("d3-radar-plot");
@@ -471,6 +495,8 @@ function renderInspector3D() {
   if (!c) {
     if (nameEl) nameEl.textContent = "Valitse ehdokas 3D-kuutiosta";
     if (metaEl) metaEl.textContent = "";
+    if (summaryEl) summaryEl.hidden = true;
+    if (open2dBtn) open2dBtn.disabled = true;
     return;
   }
 
@@ -478,6 +504,19 @@ function renderInspector3D() {
   if (nameEl) nameEl.textContent = `${c.name} (${c.party_name})`;
   if (metaEl) {
     metaEl.textContent = `${c.style || "Ehdokasprofiili"} · 2D-sijainti: X=${fmtSigned(c.x_2d)}, Y=${fmtSigned(c.y_2d)}${partyStat ? ` · Puolueen 4D-hajonta: ${partyStat.spread_4d.toFixed(2)}` : ""}`;
+  }
+  if (summaryEl) {
+    if (c.summary) {
+      summaryEl.hidden = false;
+      summaryEl.textContent = c.summary;
+    } else {
+      summaryEl.hidden = true;
+      summaryEl.textContent = "";
+    }
+  }
+  if (open2dBtn) {
+    open2dBtn.disabled = false;
+    open2dBtn.textContent = `Avaa ehdokkaan ${c.name} täysi profiili ja perustelut →`;
   }
 
   // 4D score pills
@@ -741,6 +780,15 @@ function bindEvents3D() {
       state3d.selectedCandidateId = Number(e.target.value);
       renderAll3D();
     }
+  });
+
+  document.getElementById("d3-open-2d-btn")?.addEventListener("click", () => {
+    if (state3d.selectedCandidateId == null) return;
+    window.dispatchEvent(
+      new CustomEvent("open-candidate-2d", {
+        detail: { candidateId: state3d.selectedCandidateId },
+      })
+    );
   });
 }
 

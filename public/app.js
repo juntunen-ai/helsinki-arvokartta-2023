@@ -1045,6 +1045,20 @@ function bindControls() {
   } else if (window.location.hash === "#3d") {
     activateTab(3);
   }
+
+  window.addEventListener("open-candidate-2d", (ev) => {
+    const cid = Number(ev?.detail?.candidateId);
+    if (!cid || !state.data) return;
+    const cand = state.data.candidates.find((c) => c.id === cid);
+    if (!cand) return;
+    state.selectedParties.add(cand.party);
+    state.selectedCandidateId = cid;
+    renderPartyPills();
+    activateTab(0);
+    history.replaceState(null, "", "#nelikentta");
+    renderAll();
+    document.getElementById("inspector-heading")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 }
 
 async function init() {

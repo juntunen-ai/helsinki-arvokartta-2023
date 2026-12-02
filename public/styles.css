@@ -1793,6 +1793,10 @@ input[type="range"]:disabled {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.d3-insp-actions {
   margin-bottom: 1.15rem;
 }
 
