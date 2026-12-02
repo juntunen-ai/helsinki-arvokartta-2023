@@ -1079,10 +1079,10 @@ input[type="range"]:disabled {
   gap: 1.15rem;
 }
 
-/* Pääkeltainen tausta + musta teksti */
+/* Valkoinen tausta + musta teksti */
 .v2-method-box {
-  background: var(--yellow-primary);
-  border: 2px solid var(--black);
+  background: var(--white);
+  border: 1px solid var(--gray-border);
   border-radius: var(--radius);
   padding: 1.1rem 1.3rem;
   color: var(--black);
