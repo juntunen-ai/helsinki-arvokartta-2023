@@ -551,7 +551,7 @@
               Erottaa Helsingin 2023 eduskuntavaaliehdokkaat (261 ehdokasta, 30 kysymystä) neljään selkeään ulottuvuuteen sekä ohjaamattomiin 3D-klustereihin:
             </p>
             <ul class="v2-method-list">
-              <li><strong>4 eksplisiittistä ulottuvuutta:</strong> Talous (uudelleenjako ↔ markkinat), Arvot &amp; Kulttuuri (progressiivinen ↔ perinteinen), Suvereniteetti (globalismi ↔ nationalismi) ja Kaupunki vs. Maaseutu.</li>
+              <li><strong>4 eksplisiittistä ulottuvuutta:</strong> Talous (-1 vasemmisto ↔ +1 oikeisto), Kulttuuri (-1 perinteinen ↔ +1 progressiivinen), Globalismi (-1 nationalismi ↔ +1 globaali) ja Kaupunki/Maaseutu (-1 maaseutu ↔ +1 urbaani).</li>
               <li><strong>3D-puoluekuoret (hulls) &amp; 4D-koheesio:</strong> Läpikuultavat 3D-tilavuudet näyttävät heti, mitkä puolueet ovat sisäisesti tiiviitä ja mitkä hajanaisia.</li>
               <li><strong>Aidot 30D-lähinaapurit &amp; 4D-tutkakuvio:</strong> Klikkaa mitä tahansa pistettä nähdäksesi ehdokkaan täyden 30 kysymyksen kosinisamankaltaisuudella lasketut lähimmät puoluerajat ylittävät naapurit.</li>
             </ul>
@@ -595,7 +595,7 @@
                 <select id="d3-axis-x" class="select-input">
                   <option value="econ" selected>Talous (Economic)</option>
                   <option value="cultural">Arvot &amp; Kulttuuri (Social/Cultural)</option>
-                  <option value="globalism">Suvereniteetti (Globalism/Nationalism)</option>
+                  <option value="globalism">Globalismi (-1 Nat · +1 Glob)</option>
                   <option value="urban_rural">Kaupunki vs. Maaseutu (Urban/Rural)</option>
                 </select>
               </div>
@@ -604,7 +604,7 @@
                 <select id="d3-axis-y" class="select-input">
                   <option value="econ">Talous (Economic)</option>
                   <option value="cultural" selected>Arvot &amp; Kulttuuri (Social/Cultural)</option>
-                  <option value="globalism">Suvereniteetti (Globalism/Nationalism)</option>
+                  <option value="globalism">Globalismi (-1 Nat · +1 Glob)</option>
                   <option value="urban_rural">Kaupunki vs. Maaseutu (Urban/Rural)</option>
                 </select>
               </div>
@@ -613,7 +613,7 @@
                 <select id="d3-axis-z" class="select-input">
                   <option value="econ">Talous (Economic)</option>
                   <option value="cultural">Arvot &amp; Kulttuuri (Social/Cultural)</option>
-                  <option value="globalism" selected>Suvereniteetti (Globalism/Nationalism)</option>
+                  <option value="globalism" selected>Globalismi (-1 Nat · +1 Glob)</option>
                   <option value="urban_rural">Kaupunki vs. Maaseutu (Urban/Rural)</option>
                 </select>
               </div>
@@ -741,10 +741,10 @@
                       <th scope="col">Lyhenne</th>
                       <th scope="col">Puolue</th>
                       <th scope="col" class="num">Ehdokkaita</th>
-                      <th scope="col" class="num">Talous</th>
-                      <th scope="col" class="num">Kulttuuri</th>
-                      <th scope="col" class="num">Suvereniteetti</th>
-                      <th scope="col" class="num">Kaupunki/Maaseutu</th>
+                      <th scope="col" class="num">Talous (+1 Oik)</th>
+                      <th scope="col" class="num">Kulttuuri (+1 Prog)</th>
+                      <th scope="col" class="num">Globalismi (+1 Glob)</th>
+                      <th scope="col" class="num">Kaupunki (+1 Urb)</th>
                       <th scope="col" class="num">4D-hajonta</th>
                     </tr>
                   </thead>

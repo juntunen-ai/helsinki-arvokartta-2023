@@ -3,9 +3,9 @@ sekä aito 30-ulotteinen lähinaapurihaku Helsingin 2023 eduskuntavaaliehdokkail
 
 Eksplisiittiset 4 ulottuvuutta välillä [-1.0, +1.0]:
 1. econ         : Talous                   (-1.0 Uudelleenjako / Vasemmisto ... +1.0 Markkinat / Oikeisto)
-2. cultural     : Arvot & Kulttuuri        (-1.0 Progressiivinen / Liberaali ... +1.0 Perinteinen / Konservatiivi)
-3. globalism    : Suvereniteetti           (-1.0 Kansainvälinen / Globalisti ... +1.0 Kansallinen / Suvereniteetti)
-4. urban_rural  : Kaupunki vs. Maaseutu    (-1.0 Urbaani / Metropoli         ... +1.0 Maaseutu / Resurssikäyttö)
+2. cultural     : Arvot & Kulttuuri        (-1.0 Perinteinen / Konservatiivi ... +1.0 Progressiivinen / Liberaali)
+3. globalism    : Globalismi               (-1.0 Nationalismi / Suvereniteetti ... +1.0 Globalismi / Kansainvälinen)
+4. urban_rural  : Maaseutu vs. Kaupunki    (-1.0 Maaseutu / Resurssikäyttö  ... +1.0 Urbaani / Metropoli)
 
 Vie kompaktin tiedoston `public/data_3d.json` 3D-selainta varten.
 """
@@ -47,25 +47,25 @@ DIMENSION_META: Dict[str, Dict[str, str]] = {
         "key": "cultural",
         "label": "Arvot & Kulttuuri (Social/Cultural)",
         "short": "Kulttuuri",
-        "neg_label": "Progressiivinen / Liberaali (-1)",
-        "pos_label": "Perinteinen / Konservatiivi (+1)",
-        "axis_title": "◄ Progressiivinen (-1) · KULTTUURI · Perinteinen (+1) ►",
+        "neg_label": "Perinteinen / Konservatiivi (-1)",
+        "pos_label": "Progressiivinen / Liberaali (+1)",
+        "axis_title": "◄ Perinteinen (-1) · KULTTUURI · Progressiivinen (+1) ►",
     },
     "globalism": {
         "key": "globalism",
-        "label": "Kansainvälisyys vs. Suvereniteetti",
-        "short": "Suvereniteetti",
-        "neg_label": "Globalisti / Kansainvälinen (-1)",
-        "pos_label": "Kansallinen / Suvereniteetti (+1)",
-        "axis_title": "◄ Globalismi (-1) · SUVERENITEETTI · Nationalismi (+1) ►",
+        "label": "Suvereniteetti vs. Globalismi",
+        "short": "Globalismi",
+        "neg_label": "Nationalismi / Suvereniteetti (-1)",
+        "pos_label": "Globalismi / Kansainvälinen (+1)",
+        "axis_title": "◄ Nationalismi (-1) · GLOBALISMI · Globalismi (+1) ►",
     },
     "urban_rural": {
         "key": "urban_rural",
-        "label": "Kaupunki vs. Maaseutu (Urban/Rural)",
+        "label": "Maaseutu vs. Kaupunki (Rural/Urban)",
         "short": "Kaupunki/Maaseutu",
-        "neg_label": "Urbaani / Metropoli (-1)",
-        "pos_label": "Maaseutu / Resurssikäyttö (+1)",
-        "axis_title": "◄ Urbaani (-1) · KAUPUNKI / MAASEUTU · Maaseutu (+1) ►",
+        "neg_label": "Maaseutu / Resurssikäyttö (-1)",
+        "pos_label": "Urbaani / Metropoli (+1)",
+        "axis_title": "◄ Maaseutu (-1) · KAUPUNKI / MAASEUTU · Urbaani (+1) ►",
     },
 }
 
@@ -90,29 +90,29 @@ FOUR_DIM_RULES: List[DimQuestionRule] = [
     DimQuestionRule(45, "econ", -1, 1.0),  # Maksuton terapia alle 30-vuotiaille
     DimQuestionRule(46, "econ", +1, 1.3),  # Lukukausimaksut korkeakouluihin
     DimQuestionRule(48, "econ", -1, 1.1),  # Takuueläkkeen korottaminen
-    # 2. Social/Cultural (-1 Progressive/Liberal ... +1 Traditional/Conservative)
-    DimQuestionRule(8, "cultural", -1, 1.5),   # Kannabiksen laillistaminen
-    DimQuestionRule(9, "cultural", -1, 1.6),   # Kolmas virallinen sukupuoli
-    DimQuestionRule(12, "cultural", +1, 1.5),  # Ei huumeiden käyttöhuoneita
-    DimQuestionRule(18, "cultural", +1, 1.3),  # Turkistarhauksen salliminen
-    DimQuestionRule(22, "cultural", -1, 1.1),  # Valtion ympäristöohjaus kulutukseen
-    DimQuestionRule(24, "cultural", -1, 1.3),  # Ilmastonmuutoksen edelläkävijyys
-    # 3. Nationalism/Globalism (-1 Internationalist/Open ... +1 Sovereign/Nationalist)
-    DimQuestionRule(26, "globalism", +1, 1.7),  # Vähemmän kiintiöpakolaisia
-    DimQuestionRule(27, "globalism", -1, 1.5),  # Työperäinen maahanmuutto tarpeen
-    DimQuestionRule(28, "globalism", -1, 1.4),  # Vapaus palkata EU:n ulkopuolelta ilman saatavuusharkintaa
-    DimQuestionRule(34, "globalism", +1, 0.9),  # Kiina-riippuvuudesta eroon
-    DimQuestionRule(36, "globalism", +1, 0.9),  # Ahvenanmaan demilitarisoinnista luopuminen
-    DimQuestionRule(40, "globalism", +1, 1.1),  # Ruotsin kieli vapaaehtoiseksi
-    DimQuestionRule(91, "globalism", -1, 1.3),  # Jousto kielivaatimuksista sote-työvoiman saamiseksi
-    # 4. Urban/Rural (-1 Urban/Metropolitan/Conservation ... +1 Rural/Car/Resource-use)
-    DimQuestionRule(16, "urban_rural", -1, 1.7),  # Hyväksyttävää vähemmän julkisia palveluja syrjäseuduilla
-    DimQuestionRule(90, "urban_rural", -1, 1.6),  # Helsingin seudun ruuhkamaksut
-    DimQuestionRule(15, "urban_rural", +1, 1.5),  # Bensan ja dieselin verotuksen alentaminen
-    DimQuestionRule(11, "urban_rural", -1, 1.4),  # Lihantuotannon tukien vähentäminen
-    DimQuestionRule(21, "urban_rural", -1, 1.4),  # Metsähakkuiden rajoittaminen hiilinieluiksi
-    DimQuestionRule(23, "urban_rural", -1, 1.3),  # Kaikkien luonnontilaisten metsien suojelu
-    DimQuestionRule(89, "urban_rural", -1, 0.9),  # Helsingin itsenäinen sote- ja pelastustuotanto
+    # 2. Social/Cultural (-1 Traditional/Conservative ... +1 Progressive/Liberal)
+    DimQuestionRule(8, "cultural", +1, 1.5),   # Kannabiksen laillistaminen
+    DimQuestionRule(9, "cultural", +1, 1.6),   # Kolmas virallinen sukupuoli
+    DimQuestionRule(12, "cultural", -1, 1.5),  # Ei huumeiden käyttöhuoneita
+    DimQuestionRule(18, "cultural", -1, 1.3),  # Turkistarhauksen salliminen
+    DimQuestionRule(22, "cultural", +1, 1.1),  # Valtion ympäristöohjaus kulutukseen
+    DimQuestionRule(24, "cultural", +1, 1.3),  # Ilmastonmuutoksen edelläkävijyys
+    # 3. Nationalism/Globalism (-1 Sovereign/Nationalist ... +1 Internationalist/Globalist)
+    DimQuestionRule(26, "globalism", -1, 1.7),  # Vähemmän kiintiöpakolaisia
+    DimQuestionRule(27, "globalism", +1, 1.5),  # Työperäinen maahanmuutto tarpeen
+    DimQuestionRule(28, "globalism", +1, 1.4),  # Vapaus palkata EU:n ulkopuolelta ilman saatavuusharkintaa
+    DimQuestionRule(34, "globalism", -1, 0.9),  # Kiina-riippuvuudesta eroon
+    DimQuestionRule(36, "globalism", -1, 0.9),  # Ahvenanmaan demilitarisoinnista luopuminen
+    DimQuestionRule(40, "globalism", -1, 1.1),  # Ruotsin kieli vapaaehtoiseksi
+    DimQuestionRule(91, "globalism", +1, 1.3),  # Jousto kielivaatimuksista sote-työvoiman saamiseksi
+    # 4. Rural/Urban (-1 Rural/Car/Resource-use ... +1 Urban/Metropolitan/Conservation)
+    DimQuestionRule(16, "urban_rural", +1, 1.7),  # Hyväksyttävää vähemmän julkisia palveluja syrjäseuduilla
+    DimQuestionRule(90, "urban_rural", +1, 1.6),  # Helsingin seudun ruuhkamaksut
+    DimQuestionRule(15, "urban_rural", -1, 1.5),  # Bensan ja dieselin verotuksen alentaminen
+    DimQuestionRule(11, "urban_rural", +1, 1.4),  # Lihantuotannon tukien vähentäminen
+    DimQuestionRule(21, "urban_rural", +1, 1.4),  # Metsähakkuiden rajoittaminen hiilinieluiksi
+    DimQuestionRule(23, "urban_rural", +1, 1.3),  # Kaikkien luonnontilaisten metsien suojelu
+    DimQuestionRule(89, "urban_rural", +1, 0.9),  # Helsingin itsenäinen sote- ja pelastustuotanto
 ]
 
 FI_STOPWORDS = {

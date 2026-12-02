@@ -57,3 +57,10 @@ def test_export_3d_data_integrity_and_bounds():
             assert nid in by_id
             assert 0.0 <= sim_pct <= 100.0
         assert c["nn_far"][0][1] <= c["nn_all"][0][1]
+
+    # Varmistetaan eksplisiittisten akseleiden +1-suunnat (+1 Oikeisto, +1 Progressiivinen, +1 Globalisti, +1 Urbaani)
+    harri = by_id[2027001]
+    assert harri["dims"]["econ"] > 0.80
+    assert harri["dims"]["cultural"] > 0.70
+    assert harri["dims"]["globalism"] > 0.60
+    assert harri["dims"]["urban_rural"] > 0.80

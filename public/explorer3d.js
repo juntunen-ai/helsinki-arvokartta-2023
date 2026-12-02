@@ -82,9 +82,9 @@ function getPointCoords(c) {
 
 const COMPACT_AXIS_TITLES = {
   econ: "Talous (-1 Vas · +1 Oik)",
-  cultural: "Kulttuuri (-1 Prog · +1 Per)",
-  globalism: "Suvereniteetti (-1 Glob · +1 Nat)",
-  urban_rural: "Kaupunki/Maaseutu (-1 Urb · +1 Maa)",
+  cultural: "Kulttuuri (-1 Per · +1 Prog)",
+  globalism: "Globalismi (-1 Nat · +1 Glob)",
+  urban_rural: "Kaupunki/Maaseutu (-1 Maa · +1 Urb)",
 };
 
 function getAxisTitles() {
@@ -256,7 +256,7 @@ function renderCube3D(filtered) {
         (c) =>
           `<b>${c.name}</b> (${c.party})<br>` +
           `Talous: ${fmtSigned(c.dims.econ)} · Kulttuuri: ${fmtSigned(c.dims.cultural)}<br>` +
-          `Suvereniteetti: ${fmtSigned(c.dims.globalism)} · Kaupunki/Maaseutu: ${fmtSigned(c.dims.urban_rural)}`
+          `Globalismi: ${fmtSigned(c.dims.globalism)} · Kaupunki/Maaseutu: ${fmtSigned(c.dims.urban_rural)}`
       ),
       hovertemplate: "%{text}<extra></extra>",
       marker: {
@@ -548,7 +548,7 @@ function renderInspector3D() {
 
   // 4-Axis Radar Chart (scatterpolar) vs Party Mean
   if (radarEl && window.Plotly) {
-    const thetaLabels = ["Talous", "Kulttuuri", "Suvereniteetti", "Kaupunki/Maaseutu", "Talous"];
+    const thetaLabels = ["Talous (+1 Oik)", "Kulttuuri (+1 Prog)", "Globalismi (+1 Glob)", "Kaupunki (+1 Urb)", "Talous (+1 Oik)"];
     const candR = [c.dims.econ, c.dims.cultural, c.dims.globalism, c.dims.urban_rural, c.dims.econ];
 
     const radarTraces = [];
