@@ -1983,3 +1983,386 @@ input[type="range"]:disabled {
   color: var(--black);
   font-weight: 500;
 }
+
+/* ==================== Data & Menetelmät ==================== */
+.meth-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.meth-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  background: var(--gray-bg);
+  border: 1px solid var(--gray-border);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+}
+
+.meth-toc-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--black);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-right: 0.25rem;
+}
+
+.meth-toc-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  background: var(--white);
+  border: 1px solid var(--gray-line);
+  color: var(--black);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.meth-toc-link:hover,
+.meth-toc-link:focus-visible {
+  background: var(--yellow-primary);
+  border-color: var(--black);
+  color: var(--black);
+}
+
+.meth-table-wrap {
+  container-type: inline-size;
+  overflow-x: auto;
+  max-inline-size: 100%;
+  background: var(--white);
+  border: 1px solid var(--gray-border);
+  border-radius: var(--radius);
+}
+
+.meth-overview-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.86rem;
+}
+
+.meth-overview-table caption {
+  text-align: left;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--black);
+  padding: 0.85rem 1rem 0.6rem;
+  background: var(--white);
+}
+
+.meth-overview-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--black);
+  color: var(--white);
+  font-weight: 800;
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 3px solid var(--yellow-primary);
+}
+
+.meth-overview-table tbody th,
+.meth-overview-table tbody td {
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid var(--gray-border);
+  vertical-align: top;
+  color: var(--text-body);
+  line-height: 1.48;
+}
+
+.meth-overview-table tbody th {
+  font-weight: 800;
+  color: var(--black);
+  background: var(--gray-bg);
+  min-width: 165px;
+}
+
+.meth-overview-table tbody tr:last-child th,
+.meth-overview-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+@container (width < 680px) {
+  .meth-overview-table,
+  .meth-overview-table thead,
+  .meth-overview-table tbody,
+  .meth-overview-table tr,
+  .meth-overview-table th,
+  .meth-overview-table td {
+    display: block;
+  }
+
+  .meth-overview-table thead {
+    display: none;
+  }
+
+  .meth-overview-table tbody tr {
+    border-bottom: 2px solid var(--gray-border);
+    padding: 0.5rem 0;
+  }
+
+  .meth-overview-table tbody th {
+    background: var(--black);
+    color: var(--yellow-bright);
+    padding: 0.55rem 0.85rem;
+  }
+
+  .meth-overview-table tbody td {
+    border-bottom: 1px solid var(--gray-border);
+    padding: 0.5rem 0.85rem;
+  }
+
+  .meth-overview-table tbody td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 800;
+    color: var(--black);
+  }
+}
+
+.meth-card {
+  background: var(--white);
+  border: 1px solid var(--gray-border);
+  border-top: 4px solid var(--black);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  scroll-margin-top: 1.25rem;
+}
+
+.meth-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--gray-border);
+}
+
+.meth-card-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.meth-num-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.45rem;
+  border-radius: 4px;
+  background: var(--black);
+  color: var(--yellow-bright);
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+}
+
+.meth-card-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--black);
+}
+
+.meth-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--black);
+  background: var(--yellow-primary);
+  color: var(--black);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.meth-jump-btn:hover,
+.meth-jump-btn:active {
+  background: var(--yellow-hover);
+}
+
+.meth-grid-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.meth-subblock {
+  background: var(--gray-bg);
+  border: 1px solid var(--gray-border);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+}
+
+.meth-subblock h3 {
+  margin: 0 0 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--black);
+}
+
+.meth-subblock p,
+.meth-subblock li {
+  font-size: 0.87rem;
+  color: var(--text-body);
+  line-height: 1.54;
+}
+
+.meth-subblock p {
+  margin: 0 0 0.5rem;
+}
+
+.meth-subblock p:last-child {
+  margin-bottom: 0;
+}
+
+.meth-subblock ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.meth-formula {
+  display: block;
+  margin: 0.55rem 0;
+  padding: 0.65rem 0.85rem;
+  background: var(--black);
+  color: var(--yellow-bright);
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+.meth-limits-box {
+  background: var(--white);
+  border: 1px solid var(--gray-border);
+  border-left: 4px solid var(--yellow-primary);
+  border-radius: 6px;
+  padding: 0.75rem 0.95rem;
+  font-size: 0.86rem;
+  color: var(--text-body);
+  line-height: 1.52;
+}
+
+.meth-limits-box strong {
+  color: var(--black);
+}
+
+.meth-inline-refs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.meth-inline-refs strong {
+  color: var(--black);
+}
+
+.meth-ref-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  background: var(--gray-bg);
+  border: 1px solid var(--gray-line);
+  color: var(--black);
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+
+.meth-ref-pill:hover,
+.meth-ref-pill:focus-visible {
+  background: var(--yellow-primary);
+  border-color: var(--black);
+  color: var(--black);
+}
+
+.meth-bib-group {
+  margin-bottom: 1.1rem;
+}
+
+.meth-bib-group:last-child {
+  margin-bottom: 0;
+}
+
+.meth-bib-group-title {
+  margin: 0 0 0.55rem;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--black);
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid var(--yellow-primary);
+}
+
+.meth-bib-list {
+  margin: 0;
+  padding-left: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.meth-bib-item {
+  font-size: 0.87rem;
+  color: var(--text-body);
+  line-height: 1.5;
+}
+
+.meth-bib-item strong {
+  color: var(--black);
+}
+
+.meth-bib-note {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.meth-doi-link {
+  color: var(--black);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--yellow-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+  word-break: break-word;
+}
+
+.meth-doi-link:hover,
+.meth-doi-link:active {
+  background: var(--yellow-hover);
+  color: var(--black);
+  text-decoration-color: var(--black);
+}
+
+@media (max-width: 900px) {
+  .meth-grid-two {
+    grid-template-columns: 1fr;
+  }
+}

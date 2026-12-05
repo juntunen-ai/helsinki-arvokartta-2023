@@ -135,6 +135,9 @@
           <button type="button" role="tab" id="tab-identity" class="view-tab" aria-selected="false" tabindex="-1">
             Identiteetti vs. Argumentaatio
           </button>
+          <button type="button" role="tab" id="tab-methods" class="view-tab" aria-selected="false" tabindex="-1">
+            Data &amp; Menetelmät
+          </button>
         </div>
       </header>
 
@@ -920,6 +923,464 @@
                   <tbody id="id-party-tbody"></tbody>
                 </table>
               </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div id="panel-methods" role="tabpanel" aria-labelledby="tab-methods" hidden>
+        <div class="meth-wrap">
+          <div class="v2-method-box">
+            <strong>Data, laskentamenetelmät ja tieteellinen viitekehys:</strong>
+            Tämä osio kuvaa läpinäkyvästi ja toistettavasti kunkin näkymän käyttämän raakadatan,
+            matemaattiset kaavat, NLP- ja tilastomenetelmät, tunnetut metodiset rajoitteet sekä
+            vertaisarvioidun politiikan tutkimuksen, psykometriikan ja tekstianalyysin kirjallisuuden,
+            johon sivuston visualisoinnit perustuvat. Koko laskentaputki ja yksikkötestit ovat avoimesti
+            tarkasteltavissa GitHubissa.
+          </div>
+
+          <nav class="meth-toc" aria-label="Menetelmäosion sisällysluettelo">
+            <span class="meth-toc-label">Hyppää osioon:</span>
+            <a class="meth-toc-link" href="#meth-s1">1. Nelikenttä 2023</a>
+            <a class="meth-toc-link" href="#meth-s2">2. Puolueiden muutos (2015–2023)</a>
+            <a class="meth-toc-link" href="#meth-s3">3. Liberaali vaalikone</a>
+            <a class="meth-toc-link" href="#meth-s4">4. 3D Arvokuutio (5D)</a>
+            <a class="meth-toc-link" href="#meth-s5">5. Identiteetti vs. Argumentaatio</a>
+            <a class="meth-toc-link" href="#meth-bib">Tutkimuskirjallisuus (24)</a>
+            <a class="meth-toc-link" href="#meth-sources">Avoimet datalähteet</a>
+          </nav>
+
+          <div tabindex="0" role="region" aria-labelledby="meth-overview-caption" class="meth-table-wrap">
+            <table class="meth-overview-table">
+              <caption id="meth-overview-caption">Yhteenveto sivuston viidestä analyysiosiosta</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Osio</th>
+                  <th scope="col">Data &amp; otos</th>
+                  <th scope="col">Päämenetelmä</th>
+                  <th scope="col">Visualisoinnit</th>
+                  <th scope="col">Lähdekoodi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">1. Nelikenttä 2023 (Helsinki)</th>
+                  <td data-label="Data &amp; otos">Yle Vaalikone 2023 (Helsingin vaalipiiri, 260 ehdokasta, 30 väittämää + avoimet perustelut) sekä Harri Juntunen 2027 (oma profiili, N = 261).</td>
+                  <td data-label="Päämenetelmä">Painotettu Likert-skaalaus (10 X + 15 Y), sokko laadullinen tekstipisteytys (Gemini / leksikaalinen varamoottori) ja hybridiyhdistelmä (α = 0,60).</td>
+                  <td data-label="Visualisoinnit">2D-hajontakartta, 1,5σ puolue-ellipsit, siirtymävektorit (num → laad.), ehdokaskortti suorine lainauksineen.</td>
+                  <td data-label="Lähdekoodi"><code>01..05_*.py</code>, <code>app.js</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">2. Puolueiden muutos (2015–2023)</th>
+                  <td data-label="Data &amp; otos">Ylen avoimet eduskuntavaalikoneaineistot 2015, 2019 ja 2023 (koko Suomi &amp; Helsinki, 10 seurattua puoluetta).</td>
+                  <td data-label="Päämenetelmä">Vuosikohtainen Z-standardointi suhteessa 8 pysyvän eduskuntapuolueen tasapainotettuun keskiarvoon ja hajontaan + 6 suoraa ankkurikysymystä (2019 → 2023).</td>
+                  <td data-label="Visualisoinnit">2D-aikasarjaliikerata (nuolet), X/Y-aikasarjakäyrät, ankkurikysymysten suora muutosvertailu.</td>
+                  <td data-label="Lähdekoodi"><code>06_export_history.py</code>, <code>app.js</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">3. Liberaali vaalikone (20 kysymystä)</th>
+                  <td data-label="Data &amp; otos">20 neutraalia trade-off-pääkysymystä (10 talous + 10 arvo) + anonyymit Cloud Firestore -vastaukset (<code>europe-north1</code>, 0 PII).</td>
+                  <td data-label="Päämenetelmä">6-portainen pakotettu Likert-asteikko, hybridijatkokysymykset (1. vakioitu, 2. adaptiivinen Gemini-tarkennus) ja puolue-invariantti sokkopisteytys epävarmuusvälein.</td>
+                  <td data-label="Visualisoinnit">Interaktiivinen haastattelukone, 20 kysymyksen lukunäkymä, henkilökohtainen sijaintikartta epävarmuusellipsillä ja top-ehdokasvertailulla.</td>
+                  <td data-label="Lähdekoodi"><code>src/vaalikone_v2/*</code>, <code>vaalikone2.js</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">4. 3D Arvokuutio (5D)</th>
+                  <td data-label="Data &amp; otos">Sama N = 261 ehdokasaineisto ja kaikki 30 raakakysymystä + avoimet suomenkieliset perustelutekstit.</td>
+                  <td data-label="Päämenetelmä">5 päällekkäisyyksistä vapaata eksplisiittistä ulottuvuutta ([-1, +1]), 30D PCA/SVD (59,3 % varianssista), TF-IDF + Truncated SVD -tekstiupotus, aito 30D-kosininaapurihaku.</td>
+                  <td data-label="Visualisoinnit">Interaktiivinen 3D WebGL -kuutio, puolueiden 3D-kuoret (mesh3d), 5-akselinen tutka, 30D lähimmät &amp; kauimmat naapurit.</td>
+                  <td data-label="Lähdekoodi"><code>07_export_3d.py</code>, <code>explorer3d.js</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">5. Identiteetti vs. Argumentaatio</th>
+                  <td data-label="Data &amp; otos">Sama N = 261 ehdokasaineisto, 30 raakavastausta sekä kaikki suomenkieliset avoimet perustelutekstit (Taso 1, 100 % deterministinen).</td>
+                  <td data-label="Päämenetelmä">5 ideologianeutraalia episteemistä akselia (0–100): premissisyvyys, puolueen mallivastaussamankaltaisuus (TF-IDF), 30D/PC1-blokkilukitus, symmetrinen tunnekehystys ja mustavalkoisuus.</td>
+                  <td data-label="Visualisoinnit">2D-episteeminen matriisi (4 datavetoista arkkityyppiä), 5D-rinnakkaiskoordinaatit, puoluelämpökartta, todistepohjainen 5D-ehdokaskortti.</td>
+                  <td data-label="Lähdekoodi"><code>08_export_identity.py</code>, <code>identity.js</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 1. Nelikenttä 2023 -->
+          <article id="meth-s1" class="meth-card">
+            <div class="meth-card-head">
+              <div class="meth-card-title-group">
+                <span class="meth-num-badge">01</span>
+                <h2 class="meth-card-title">Nelikenttä 2023 (Helsingin vaalipiiri)</h2>
+              </div>
+              <button type="button" class="meth-jump-btn" data-open-tab="0">Avaa Nelikenttä →</button>
+            </div>
+            <div class="meth-grid-two">
+              <div class="meth-subblock">
+                <h3>Data ja aineiston rajaus</h3>
+                <ul>
+                  <li><strong>Perusaineisto:</strong> Ylen Eduskuntavaalit 2023 -vaalikoneen avoin data (CC BY 4.0), rajattuna Helsingin vaalipiiriin (<strong>260 ehdokasta</strong>, 30 yhteistä valtakunnallista ja vaalipiirikohtaista Likert 1–5 -väittämää sekä ehdokkaiden avoimet suomenkieliset perustelut).</li>
+                  <li><strong>Oma 2027-profiili:</strong> Lisäksi aineistoon on liitetty Harri Juntusen oma 2027 vaalikoneprofiili (<code>id = 2027001</code>, N = 261), joka pisteytetään täysin samalla numeerisella ja laadullisella putkella ilman manuaalisia koordinaattipakotuksia.</li>
+                  <li><strong>Akseliluokittelu:</strong> 30 väittämästä 10 painotettua kysymystä muodostaa talousakselin (X) ja 15 arvo-/GAL–TAN-akselin (Y). Viisi ei-ideologista tai alueellista kysymystä (<code>Q34, Q36, Q39, Q49, Q89</code>) jätetään 2D-nelikentän ulkopuolelle.</li>
+                </ul>
+              </div>
+              <div class="meth-subblock">
+                <h3>Matemaattinen ja laadullinen menetelmä</h3>
+                <p>Kukin Likert-vastaus <code>v ∈ {1..5}</code> muunnetaan polariteetilla <code>p ∈ {-1, +1}</code> suljetulle välille <code>[-1, +1]</code> ja yhdistetään kysymyspainoilla <code>w_i</code>:</p>
+                <code class="meth-formula">s_i = p_i · (v_i − 3) / 2
+X_num = Σ(w_i · s_i) / Σ(w_i)    [−1 Vasemmisto … +1 Oikeisto]
+Y_num = Σ(w_j · s_j) / Σ(w_j)    [−1 Liberaali/GAL … +1 Konservatiivi/TAN]
+X_total = α · X_num + (1 − α) · X_qual   (oletus α = 0,60)</code>
+                <p>Avoimet perustelut arvioidaan laadullisesti (<code>03_qualitative_llm.py</code>: strukturoitu Gemini-pisteytys / deterministinen leksikaalinen varamoottori), ja numeerisen ja laadullisen aseman välinen poikkeama mitataan euklidisena siirtymävektorina <code>||Δ|| = √((X_qual − X_num)² + (Y_qual − Y_num)²)</code>. Puolue-ellipsit kuvaavat kunkin puolueen 2D-kovarianssimatriisiin perustuvaa 1,5σ hajonta-aluetta.</p>
+              </div>
+            </div>
+            <div class="meth-limits-box">
+              <strong>Metodiset rajoitteet:</strong> 2D-nelikenttä tiivistää moniulotteisen politiikan kahdeksi pääakseliksi (talous ja GAL–TAN), jolloin esimerkiksi globalismi, aluepolitiikka ja ekologia sulautuvat osittain Y-akseliin. Siksi sama data avataan tarkemmin 5-ulotteisessa 3D-arvokuutiossa. Jos ehdokas ei ole kirjoittanut avoimia perusteluita, malli palauttaa puhtaan numeerisen koordinaatin (<code>X_qual = X_num</code>).
+            </div>
+            <div class="meth-inline-refs">
+              <strong>Keskeinen kirjallisuus:</strong>
+              <a class="meth-ref-pill" href="https://doi.org/10.1177/001041402236310" target="_blank" rel="noopener noreferrer">Hooghe, Marks &amp; Wilson (2002)</a>
+              <a class="meth-ref-pill" href="https://doi.org/10.1111/j.1475-6765.2006.00644.x" target="_blank" rel="noopener noreferrer">Kriesi et al. (2006)</a>
+              <a class="meth-ref-pill" href="https://doi.org/10.1017/s0003055403000698" target="_blank" rel="noopener noreferrer">Laver, Benoit &amp; Garry (2003)</a>
+              <a class="meth-ref-pill" href="https://doi.org/10.1093/pan/mps028" target="_blank" rel="noopener noreferrer">Grimmer &amp; Stewart (2013)</a>
+              <a class="meth-ref-pill" href="https://doi.org/10.1073/pnas.2305016120" target="_blank" rel="noopener noreferrer">Gilardi, Alizadeh &amp; Kubli (2023)</a>
+            </div>
+          </article>
+
+          <!-- 2. Puolueiden muutos 2015–2023 -->
+          <article id="meth-s2" class="meth-card">
+            <div class="meth-card-head">
+              <div class="meth-card-title-group">
+                <span class="meth-num-badge">02</span>
+                <h2 class="meth-card-title">Puolueiden muutos (2015–2023)</h2>
+              </div>
+              <button type="button" class="meth-jump-btn" data-open-tab="1">Avaa aikasarja →</button>
+            </div>
+            <div class="meth-grid-two">
+              <div class="meth-subblock">
+                <h3>Data ja aikasarjan rakenne</h3>
+                <ul>
+                  <li><strong>Vaalivuodet:</strong> Kolme eduskuntavaalikierrosta — <strong>2015, 2019 ja 2023</strong> — Ylen avoimista vaalikone-CSV-aineistoista sekä koko Suomen että Helsingin vaalipiirin rajauksella.</li>
+                  <li><strong>Seuratut puolueet:</strong> 10 puoluetta (<code>KOK, VIHR, SDP, VAS, PS, RKP, KESK, KD, LIIK, LIB</code>), joista 8 pysyvää eduskuntapuoluetta toimii vakioituna vertailukehyksenä yli ajan.</li>
+                  <li><strong>Ankkurikysymykset:</strong> Lisäksi vertaillaan 6 teemaltaan ja muotoilultaan yhtenevää kysymystä suoraan alkuperäisellä Likert 1–5 -asteikolla vuosien 2019 ja 2023 välillä.</li>
+                </ul>
+              </div>
+              <div class="meth-subblock">
+                <h3>Z-standardointi yli vaihtuvien vaalikoneiden</h3>
+                <p>Koska Ylen vaalikoneen kysymyspatteristo ja pienpuolueiden ehdokasmäärä vaihtuvat vaaleittain, raakakeskiarvojen suora vertailu harhauttaisi tulkintaa. Siksi jokaisen vaalivuoden <code>t ∈ {2015, 2019, 2023}</code> puoluekeskiarvot standardoidaan Z-pisteiksi suhteessa 8 pysyvän ankkuripuolueen tasapainotettuun keskiarvoon <code>μ_8(t)</code> ja keskihajontaan <code>σ_8(t)</code>:</p>
+                <code class="meth-formula">Z_p(t) = (mean_p(t) − μ_8(t)) / σ_8(t)
+μ_8(t) = (1/8) · Σ_{k ∈ CORE_8} mean_k(t)</code>
+                <p>Menetelmä erottaa puolueiden suhteellisen liikkeen toisiinsa nähden vaalikoneen yksittäisten väittämien kovuuden vaihtelusta, ja ankkurikysymysvertailu tarkistaa absoluuttisen asennemuutoksen rinnalla.</p>
+              </div>
+            </div>
+            <div class="meth-limits-box">
+              <strong>Metodiset rajoitteet:</strong> Z-standardointi mittaa <em>suhteellista</em> sijaintia suomalaisen puoluejärjestelmän sisällä; jos kaikki 8 ankkuripuoluetta siirtyisivät yhtä paljon samaan suuntaan, muutos näkyy suorissa ankkurikysymyksissä muttei Z-pisteiden keskiarvossa. Siksi molemmat mittarit näytetään rinnakkain.
+            </div>
+            <div class="meth-inline-refs">
+              <strong>Keskeinen kirjallisuus:</strong>
+              <a class="meth-ref-pill" href="https://doi.org/10.2307/2111172" target="_blank" rel="noopener noreferrer">Poole &amp; Rosenthal (1985)</a>
+              <a class="meth-ref-pill" href="https://doi.org/10.1057/ap.2014.3" target="_blank" rel="noopener noreferrer">Germann et al. (2014)</a>
+              <a class="meth-ref-pill" href="https://doi.org/10.1111/1467-9477.12238" target="_blank" rel="noopener noreferrer">Kawecki (2022)</a>
+            </div>
+          </article>
+
+          <!-- 3. Liberaali vaalikone -->
+          <article id="meth-s3" class="meth-card">
+            <div class="meth-card-head">
+              <div class="meth-card-title-group">
+                <span class="meth-num-badge">03</span>
+                <h2 class="meth-card-title">Liberaali vaalikone (Malli A: 20 pääkysymystä + hybridihaastattelu)</h2>
+              </div>
+              <button type="button" class="meth-jump-btn" data-open-tab="2">Avaa Liberaali vaalikone →</button>
+            </div>
+            <div class="meth-grid-two">
+              <div class="meth-subblock">
+                <h3>Kysymyspatteristo ja tietosuoja</h3>
+                <ul>
+                  <li><strong>Ortogonaalinen tasapaino:</strong> 20 neutraalia vaihtoehtoiskustannuskysymystä (<code>10</code> talousakseli X + <code>10</code> arvoakseli Y), joissa polariteettien summa on tarkalleen <code>0</code> kummallakin akselilla myötäilyvinouman (acquiescence bias) torjumiseksi.</li>
+                  <li><strong>6-portainen pakotettu Likert-asteikko:</strong> Ei neutraalia keskipistettä (<code>1..6</code> → <code>[-1,0, -0,6, -0,2, +0,2, +0,6, +1,0]</code>), mikä vähentää keskihakuista vastaamista ja pakottaa ottamaan kantaa trade-offiin.</li>
+                  <li><strong>Anonyymi tallennus:</strong> Valmiit suoritukset tallentuvat kertaalleen (write-once) Google Cloud Firestoreen EU-alueelle (<code>europe-north1</code>, Hamina) tiukalla 16 kentän sallittujen kenttien listalla ilman henkilötietoja (0 PII, ei julkista luku- tai muokkausoikeutta).</li>
+                </ul>
+              </div>
+              <div class="meth-subblock">
+                <h3>Hybridijatkokysymykset ja sokkopisteytys</h3>
+                <p>Jokaisen vastauksen jälkeen esitetään enintään kaksi tarkentavaa jatkokysymystä:</p>
+                <code class="meth-formula">Jatkokysymys 1: 100 % vakioitu ja identtinen jokaiselle vastaajalle (vertailukelpoisuus)
+Jatkokysymys 2: Adaptiivinen tarkennus (Firebase AI Logic, gemini-3.5-flash-lite, T=0.0)
+X_final = w_num · X_likert + (1 − w_num) · X_text_blind  ±  SE (epävarmuusellipsi)</code>
+                <p>Avovastausten pisteytys on <strong>puolue- ja nimisokko</strong>: arvioija ei näe vastaajan puoluekantaa eikä henkilötietoja. Ympäripyöreät tai kiertävät vastaukset saavat matalamman konkretiapisteen ja leveämmän epävarmuusalueen (SE), mikä näkyy suoraan tuloskartan luottamusellipsinä.</p>
+              </div>
+            </div>
+            <div class="meth-limits-box">
+              <strong>Metodiset rajoitteet:</strong> Vaalikoneen 20 väittämää ovat erillinen kysymyspatteristo kuin Ylen 2023 koneen 30 väittämää, joten vertailu Helsingin 2023 ehdokkaisiin tapahtuu yhteisen standardoidun 2D-koordinaatiston (<code>[-1, +1]²</code>) kautta, ei kysymyskohtaisena 1:1-osumatarkkuutena.
+            </div>
+            <div class="meth-inline-refs">
+              <strong>Keskeinen kirjallisuus:</strong>
+              <a class="meth-ref-pill" href="https://doi.org/10.1002/poi3.140" target="_blank" rel="noopener noreferrer">Garzia &amp; Marschall (2016)</a>
+              <a class="meth-ref-pill" href="https://doi.org/10.1057/ap.2011.29" target="_blank" rel="noopener noreferrer">Wagner &amp; Ruusuvirta (2012)</a>
+              <a class="meth-ref-pill" href="https://doi.org/10.2307/1956436" target="_blank" rel="noopener noreferrer">Rabinowitz &amp; Macdonald (1989)</a>
+              <a class="meth-ref-pill" href="https://doi.org/10.1002/9780470165195" target="_blank" rel="noopener noreferrer">Saris &amp; Gallhofer (2007)</a>
+              <a class="meth-ref-pill" href="https://doi.org/10.1017/9781009000796.017" target="_blank" rel="noopener noreferrer">Thomander &amp; Krosnick (2024)</a>
+            </div>
+          </article>
+
+          <!-- 4. 3D Arvokuutio (5D) -->
+          <article id="meth-s4" class="meth-card">
+            <div class="meth-card-head">
+              <div class="meth-card-title-group">
+                <span class="meth-num-badge">04</span>
+                <h2 class="meth-card-title">3D Arvokuutio (5D eksplisiittinen hajotelma + 30D PCA &amp; tekstiupotus)</h2>
+              </div>
+              <button type="button" class="meth-jump-btn" data-open-tab="3">Avaa 3D Arvokuutio →</button>
+            </div>
+            <div class="meth-grid-two">
+              <div class="meth-subblock">
+                <h3>5 päällekkäisyyksistä vapaata poliittista ulottuvuutta</h3>
+                <p>Ylen 2023 vaalikoneen väittämät on hajotettu viiteen erilliseen ulottuvuuteen ilman kaksinkertaista keskiarvoistusta, ja jokaisen akselin <code>+1</code>-suunta on yhtenäistetty:</p>
+                <ul>
+                  <li><strong>Talous (<code>econ</code>, 8 kys.):</strong> <code>−1</code> Uudelleenjako/Vasemmisto … <code>+1</code> Markkinat/Oikeisto</li>
+                  <li><strong>Kulttuuri (<code>cultural</code>, 4 kys.):</strong> <code>−1</code> Perinteinen/Konservatiivi … <code>+1</code> Progressiivinen/Liberaali</li>
+                  <li><strong>Globalismi (<code>globalism</code>, 7 kys.):</strong> <code>−1</code> Nationalismi/Suvereniteetti … <code>+1</code> Globalismi/Kansainvälinen</li>
+                  <li><strong>Kaupunki–Maaseutu (<code>urban_rural</code>, 4 kys.):</strong> <code>−1</code> Maaseutu/Alueellinen … <code>+1</code> Urbaani/Metropoli</li>
+                  <li><strong>Ekologia (<code>ecology</code>, 5 kys.):</strong> <code>−1</code> Resurssikäyttö/Kasvu … <code>+1</code> Ekologinen/Luonnonsuojelu</li>
+                </ul>
+              </div>
+              <div class="meth-subblock">
+                <h3>Projektioiden ja 30D-etäisyyksien laskenta</h3>
+                <p>Käyttäjä voi valita vapaasti 3D-koordinaatit (X, Y, Z) sekä 4. ulottuvuuden värikoodauksen tai vaihtaa täysin datavetoisiin upotuksiin:</p>
+                <code class="meth-formula">3D PCA (SVD):   30 keskitettyä raakavastausta → 3 pääkomponenttia (59,3 % varianssista)
+3D Tekstiupotus: TF-IDF (unigrammit + bigrammit) → Truncated SVD (LSA, 3D)
+30D Samankaltaisuus: sim(a, b) = 50 · (1 + (v_a · v_b) / (||v_a|| · ||v_b||))  [0..100 %]</code>
+                <p>Lähimmät (Top 5 kaikki, Top 3 yli puoluerajojen) ja kauimmat/vastakkaisimmat (Top 5) naapurit lasketaan <strong>aidossa 30-ulotteisessa raakavastausavaruudessa</strong>, jotta 3D-projektiosta syntyvä perspektiiviharha ei vääristä ehdokasvertailua. Puolueiden 3D-kuoret lasketaan konveksina peitteenä (<code>mesh3d</code>).</p>
+              </div>
+            </div>
+            <div class="meth-limits-box">
+              <strong>Metodiset rajoitteet:</strong> 5D-akselien kysymysmäärät vaihtelevat (4–8 kysymystä/akseli) Ylen 2023 kysymyspatteriston rakenteen vuoksi, jolloin 4 kysymyksen akselilla yksittäisellä väittämällä on suurempi paino kuin 8 kysymyksen talousakselilla. 3D-näkymässä on lisäksi snap-to-plane (XY/XZ/YZ) -kamerapainikkeet syvyysilluusion eliminoimiseksi.
+            </div>
+            <div class="meth-inline-refs">
+              <strong>Keskeinen kirjallisuus:</strong>
+              <a class="meth-ref-pill" href="https://doi.org/10.1177/1465116512436995" target="_blank" rel="noopener noreferrer">Bakker, Jolly &amp; Polk (2012)</a>
+              <a class="meth-ref-pill" href="https://doi.org/10.1098/rsta.2015.0202" target="_blank" rel="noopener noreferrer">Jolliffe &amp; Cadima (2016)</a>
+              <a class="meth-ref-pill" href="https://doi.org/10.1016/0306-4573(88)90021-0" target="_blank" rel="noopener noreferrer">Salton &amp; Buckley (1988)</a>
+              <a class="meth-ref-pill" href="https://doi.org/10.1002/(sici)1097-4571(199009)41:6%3C391::aid-asi1%3E3.0.co;2-9" target="_blank" rel="noopener noreferrer">Deerwester et al. (1990)</a>
+            </div>
+          </article>
+
+          <!-- 5. Identiteetti vs. Argumentaatio -->
+          <article id="meth-s5" class="meth-card">
+            <div class="meth-card-head">
+              <div class="meth-card-title-group">
+                <span class="meth-num-badge">05</span>
+                <h2 class="meth-card-title">Identiteetti vs. Argumentaatio (5D episteeminen analyysi, Taso 1)</h2>
+              </div>
+              <button type="button" class="meth-jump-btn" data-open-tab="4">Avaa Identiteetti-osio →</button>
+            </div>
+            <div class="meth-grid-two">
+              <div class="meth-subblock">
+                <h3>Viisi ideologianeutraalia episteemistä ulottuvuutta (0–100)</h3>
+                <p>Osio ei mittaa <em>mitä</em> mieltä ehdokas on (vasemmisto–oikeisto), vaan <em>miten</em> ehdokas perustelee ja ryhmittyy — 100 % deterministisesti ilman kielimallia (Taso 1):</p>
+                <ul>
+                  <li><strong>Premissisyvyys (<code>premise_depth</code>):</strong> Perustelukattavuus, keskipituus, kausaalisten syy–seuraus-rakenteiden tiheys, vaihtoehtoiskustannus-/vastanäkökulmailmaisut ja kvantitatiiviset viitteet (<code>%, €, mrd.</code>).</li>
+                  <li><strong>Mallivastaussamankaltaisuus (<code>template_conformity</code>):</strong> Kysymyskohtainen saman puolueen sisäinen TF-IDF-kosinisamankaltaisuus (tunnistaa keskusjohtoisesti kopioidut puhelinjat).</li>
+                  <li><strong>Blokkilukitus (<code>party_lockin</code>):</strong> 60 % leave-one-out 30D-kosinisamankaltaisuus oman puolueen keskiarvoon + 40 % pääkomponentti-1-lukittuma (koko blokkipaketin noudattaminen).</li>
+                  <li><strong>Tunne- ja me–he-kehystys (<code>affective_framing</code>):</strong> Symmetrinen koko poliittisen kentän ryhmäidentiteetti- ja moraalileimasanasto per 100 sanaa + huutomerkit.</li>
+                  <li><strong>Mustavalkoisuus (<code>absolutism</code>):</strong> Perustelematon ääripäävastaaminen (1/5), kategoriset ehdottomuusilmaisut miinus nyanssi- ja reunaehtoilmaisut.</li>
+                </ul>
+              </div>
+              <div class="meth-subblock">
+                <h3>Yhdistelmämatriisi, arkkityypit ja 2D-moniulotteisuus</h3>
+                <p>Viisi ulottuvuutta esitetään ilman 3D-vääristymiä kolmella toisiaan täydentävällä 2D-näkymällä: yhdistelmämatriisilla, 5D-rinnakkaiskoordinaateilla (Parallel Coordinates) ja puoluetason lämpökartalla:</p>
+                <code class="meth-formula">X (Premissiperustaisuus) = 0,65·Premissit + 0,20·(100 − Mustavalkoisuus) + 0,15·(100 − Mallivastaus)
+Y (Identiteetti / Lauma) = 0,40·Blokkilukitus + 0,35·Mallivastaus + 0,25·Tunnekehystys</code>
+                <p>Matriisi jaetaan datan todellisten mediaanien mukaan neljään arkkityyppiin (<em>Itsenäinen premissiajattelija</em>, <em>Puolueuskollinen asiantuntija</em>, <em>Mallivastaus-/laumavastaaja</em>, <em>Tunne-/protestivastaaja</em>). Jokaiselle ehdokkaalle näytetään suora tekstitodiste (vahvin premissilause, tunnelause ja mahdollinen puoluetoverin mallivastausosuma).</p>
+              </div>
+            </div>
+            <div class="meth-limits-box">
+              <strong>Metodiset rajoitteet (Taso 1):</strong> Deterministinen sanasto- ja tilastoanalyysi (Taso 1) on täysin toistettava ja vapaa kielimallien satunnaisuudesta, mutta se mittaa argumentaation <em>rakennetta ja kielellisiä indikaattoreita</em> — ei väitteiden faktuaalista totuutta tai formaalia logiikkaa. Lisäksi <code>party_lockin</code> voi olla korkea myös silloin, kun ehdokas päätyy itsenäisesti samoihin johtopäätöksiin kuin puolueensa valtavirta; siksi kaikki 5 aladimensiota ja suorat lainaukset näytetään avoimesti erillään.
+            </div>
+            <div class="meth-inline-refs">
+              <strong>Keskeinen kirjallisuus:</strong>
+              <a class="meth-ref-pill" href="https://doi.org/10.1057/palgrave.cep.6110002" target="_blank" rel="noopener noreferrer">Steenbergen et al. (2003)</a>
+              <a class="meth-ref-pill" href="https://doi.org/10.1146/annurev-polisci-051117-073034" target="_blank" rel="noopener noreferrer">Iyengar et al. (2019)</a>
+              <a class="meth-ref-pill" href="https://doi.org/10.7208/chicago/9780226524689.001.0001" target="_blank" rel="noopener noreferrer">Mason (2018)</a>
+              <a class="meth-ref-pill" href="https://doi.org/10.1016/j.electstud.2021.102367" target="_blank" rel="noopener noreferrer">Kekkonen &amp; Ylä-Anttila (2021)</a>
+              <a class="meth-ref-pill" href="https://doi.org/10.1016/j.electstud.2020.102199" target="_blank" rel="noopener noreferrer">Wagner (2021)</a>
+              <a class="meth-ref-pill" href="https://doi.org/10.1017/s1930297500005271" target="_blank" rel="noopener noreferrer">Kahan (2013)</a>
+              <a class="meth-ref-pill" href="https://doi.org/10.1109/visual.1990.146402" target="_blank" rel="noopener noreferrer">Inselberg &amp; Dimsdale (1990)</a>
+            </div>
+          </article>
+
+          <!-- Tutkimuskirjallisuus -->
+          <section id="meth-bib" class="meth-card" aria-labelledby="meth-bib-heading">
+            <div class="meth-card-head">
+              <div class="meth-card-title-group">
+                <span class="meth-num-badge">REF</span>
+                <h2 id="meth-bib-heading" class="meth-card-title">Tutkimuskirjallisuus ja DOI-viitteet (24 vertaisarvioitua lähdettä)</h2>
+              </div>
+            </div>
+
+            <div class="meth-bib-group">
+              <h3 class="meth-bib-group-title">A. Poliittinen avaruus, GAL–TAN ja moniulotteisuus (Osio 1 &amp; 4)</h3>
+              <ol class="meth-bib-list">
+                <li class="meth-bib-item">
+                  <strong>Hooghe, L., Marks, G. &amp; Wilson, C. J. (2002).</strong> Does Left/Right Structure Party Positions on European Integration? <em>Comparative Political Studies</em>.
+                  <a class="meth-doi-link" href="https://doi.org/10.1177/001041402236310" target="_blank" rel="noopener noreferrer">https://doi.org/10.1177/001041402236310</a>
+                  <span class="meth-bib-note">GAL–TAN-arvoakselin (Green/Alternative/Libertarian vs. Traditional/Authoritarian/Nationalist) klassinen teoreettinen perusta.</span>
+                </li>
+                <li class="meth-bib-item">
+                  <strong>Kriesi, H., Grande, E., Lachat, R. &amp; Dolezal, M. (2006).</strong> Globalization and the transformation of the national political space: Six European countries compared. <em>European Journal of Political Research</em>.
+                  <a class="meth-doi-link" href="https://doi.org/10.1111/j.1475-6765.2006.00644.x" target="_blank" rel="noopener noreferrer">https://doi.org/10.1111/j.1475-6765.2006.00644.x</a>
+                  <span class="meth-bib-note">Integraatio–demarkaatio-ulottuvuus (globalismi vs. kansallinen suvereniteetti) eurooppalaisessa puoluekilpailussa.</span>
+                </li>
+                <li class="meth-bib-item">
+                  <strong>Bakker, R., Jolly, S. &amp; Polk, J. (2012).</strong> Complexity in the European party space: Exploring dimensionality with experts. <em>European Union Politics</em>.
+                  <a class="meth-doi-link" href="https://doi.org/10.1177/1465116512436995" target="_blank" rel="noopener noreferrer">https://doi.org/10.1177/1465116512436995</a>
+                  <span class="meth-bib-note">Empiirinen osoitus siitä, miksi 2D-karttaa kannattaa täydentää erillisillä talous-, arvo-, globalismi- ja ympäristöulottuvuuksilla (5D-kuutio).</span>
+                </li>
+                <li class="meth-bib-item">
+                  <strong>Poole, K. T. &amp; Rosenthal, H. (1985).</strong> A Spatial Model for Legislative Roll Call Analysis. <em>American Journal of Political Science</em>.
+                  <a class="meth-doi-link" href="https://doi.org/10.2307/2111172" target="_blank" rel="noopener noreferrer">https://doi.org/10.2307/2111172</a>
+                  <span class="meth-bib-note">Tilastollisen ideologia-avaruuden ja spatiaalisen asemoinnin (NOMINATE) menetelmällinen kivijalka.</span>
+                </li>
+                <li class="meth-bib-item">
+                  <strong>Kawecki, D. (2022).</strong> End of consensus? Ideology, partisan identity, and affective polarization in Finland 2003–2019. <em>Scandinavian Political Studies</em>.
+                  <a class="meth-doi-link" href="https://doi.org/10.1111/1467-9477.12238" target="_blank" rel="noopener noreferrer">https://doi.org/10.1111/1467-9477.12238</a>
+                  <span class="meth-bib-note">Suomalaisen puoluekentän ideologisen eriytymisen ja affektiivisen polarisaation pitkittäistutkimus.</span>
+                </li>
+              </ol>
+            </div>
+
+            <div class="meth-bib-group">
+              <h3 class="meth-bib-group-title">B. Tekstianalyysi, kielimallit ja ulottuvuusreduktio (Osio 1, 4 &amp; 5)</h3>
+              <ol class="meth-bib-list" start="6">
+                <li class="meth-bib-item">
+                  <strong>Laver, M., Benoit, K. &amp; Garry, J. (2003).</strong> Extracting Policy Positions from Political Texts Using Words as Data. <em>American Political Science Review</em>.
+                  <a class="meth-doi-link" href="https://doi.org/10.1017/s0003055403000698" target="_blank" rel="noopener noreferrer">https://doi.org/10.1017/s0003055403000698</a>
+                  <span class="meth-bib-note">Poliittisten tekstien (tässä ehdokkaiden avoimien perusteluiden) systemaattinen skaalaus politiikka-akseleille.</span>
+                </li>
+                <li class="meth-bib-item">
+                  <strong>Grimmer, J. &amp; Stewart, B. M. (2013).</strong> Text as Data: The Promise and Pitfalls of Automatic Content Analysis Methods for Political Texts. <em>Political Analysis</em>.
+                  <a class="meth-doi-link" href="https://doi.org/10.1093/pan/mps028" target="_blank" rel="noopener noreferrer">https://doi.org/10.1093/pan/mps028</a>
+                  <span class="meth-bib-note">Automaattisen poliittisen tekstianalyysin validointiperiaatteet: mallit täydentävät, eivät korvaa tekstin suoraa lukemista ja todistelainauksia.</span>
+                </li>
+                <li class="meth-bib-item">
+                  <strong>Gilardi, F., Alizadeh, M. &amp; Kubli, M. (2023).</strong> ChatGPT outperforms crowd workers for text-annotation tasks. <em>Proceedings of the National Academy of Sciences (PNAS)</em>.
+                  <a class="meth-doi-link" href="https://doi.org/10.1073/pnas.2305016120" target="_blank" rel="noopener noreferrer">https://doi.org/10.1073/pnas.2305016120</a>
+                  <span class="meth-bib-note">Tutkimusnäyttö suurten kielimallien (LLM) luotettavuudesta poliittisten tekstien strukturoidussa koodauksessa (Osio 1 &amp; 3).</span>
+                </li>
+                <li class="meth-bib-item">
+                  <strong>Jolliffe, I. T. &amp; Cadima, J. (2016).</strong> Principal component analysis: a review and recent developments. <em>Philosophical Transactions of the Royal Society A</em>.
+                  <a class="meth-doi-link" href="https://doi.org/10.1098/rsta.2015.0202" target="_blank" rel="noopener noreferrer">https://doi.org/10.1098/rsta.2015.0202</a>
+                  <span class="meth-bib-note">Pääkomponenttianalyysin (PCA/SVD) teoreettinen pohja 30D-raakavastausten 3D-projektiolle ja PC1-blokkilukitukselle.</span>
+                </li>
+                <li class="meth-bib-item">
+                  <strong>Salton, G. &amp; Buckley, C. (1988).</strong> Term-weighting approaches in automatic text retrieval. <em>Information Processing &amp; Management</em>.
+                  <a class="meth-doi-link" href="https://doi.org/10.1016/0306-4573(88)90021-0" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/0306-4573(88)90021-0</a>
+                  <span class="meth-bib-note">TF-IDF-termipainotus ja kosinisamankaltaisuus puolueen mallivastausten (<code>template_conformity</code>) ja tekstiupotusten laskennassa.</span>
+                </li>
+                <li class="meth-bib-item">
+                  <strong>Deerwester, S., Dumais, S., Furnas, G. W., Landauer, T. K. &amp; Harshman, R. (1990).</strong> Indexing by latent semantic analysis. <em>Journal of the American Society for Information Science</em>.
+                  <a class="meth-doi-link" href="https://doi.org/10.1002/(sici)1097-4571(199009)41:6%3C391::aid-asi1%3E3.0.co;2-9" target="_blank" rel="noopener noreferrer">https://doi.org/10.1002/(sici)1097-4571(199009)41:6&lt;391::aid-asi1&gt;3.0.co;2-9</a>
+                  <span class="meth-bib-note">Latentti semanttinen analyysi (TF-IDF + katkaistu SVD) avointen vaalikoneperusteluiden 3D-tekstiupotuksen perustana.</span>
+                </li>
+              </ol>
+            </div>
+
+            <div class="meth-bib-group">
+              <h3 class="meth-bib-group-title">C. Identiteettipolitiikka, affektiivinen polarisaatio ja argumentaation laatu (Osio 5)</h3>
+              <ol class="meth-bib-list" start="12">
+                <li class="meth-bib-item">
+                  <strong>Steenbergen, M. R., Bächtiger, A., Spörndli, M. &amp; Steiner, J. (2003).</strong> Measuring Political Deliberation: A Discourse Quality Index. <em>Comparative European Politics</em>.
+                  <a class="meth-doi-link" href="https://doi.org/10.1057/palgrave.cep.6110002" target="_blank" rel="noopener noreferrer">https://doi.org/10.1057/palgrave.cep.6110002</a>
+                  <span class="meth-bib-note">Discourse Quality Index (DQI): poliittisen perustelun premissisyvyyden ja syy–seuraus-rakenteen mittaamisen kansainvälinen standardi.</span>
+                </li>
+                <li class="meth-bib-item">
+                  <strong>Iyengar, S., Lelkes, Y., Levendusky, M., Malhotra, N. &amp; Westwood, S. J. (2019).</strong> The Origins and Consequences of Affective Polarization in the United States. <em>Annual Review of Political Science</em>.
+                  <a class="meth-doi-link" href="https://doi.org/10.1146/annurev-polisci-051117-073034" target="_blank" rel="noopener noreferrer">https://doi.org/10.1146/annurev-polisci-051117-073034</a>
+                  <span class="meth-bib-note">Affektiivisen polarisaation (sisäryhmä–ulkoryhmä-tunnekehystys) käsitteellinen ja empiirinen perusta.</span>
+                </li>
+                <li class="meth-bib-item">
+                  <strong>Mason, L. (2018).</strong> <em>Uncivil Agreement: How Politics Became Our Identity</em>. University of Chicago Press.
+                  <a class="meth-doi-link" href="https://doi.org/10.7208/chicago/9780226524689.001.0001" target="_blank" rel="noopener noreferrer">https://doi.org/10.7208/chicago/9780226524689.001.0001</a>
+                  <span class="meth-bib-note">Sosiaalisen identiteettilajittumisen (social sorting) teoria: miten blokkipakettiin lukkiutuminen eroaa asiakysymyskohtaisesta harkinnasta.</span>
+                </li>
+                <li class="meth-bib-item">
+                  <strong>Kekkonen, A. &amp; Ylä-Anttila, T. (2021).</strong> Affective blocs: Understanding affective polarization in multiparty systems. <em>Electoral Studies</em>.
+                  <a class="meth-doi-link" href="https://doi.org/10.1016/j.electstud.2021.102367" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.electstud.2021.102367</a>
+                  <span class="meth-bib-note">Suomalainen monipuoluetutkimus affektiivisista blokeista — suora konteksti <code>party_lockin</code>- ja tunnekehystysmittareille.</span>
+                </li>
+                <li class="meth-bib-item">
+                  <strong>Wagner, M. (2021).</strong> Affective polarization in multiparty systems. <em>Electoral Studies</em>.
+                  <a class="meth-doi-link" href="https://doi.org/10.1016/j.electstud.2020.102199" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.electstud.2020.102199</a>
+                  <span class="meth-bib-note">Affektiivisen polarisaation ja identiteettiblokkien mittaamisen metodologia eurooppalaisissa monipuoluejärjestelmissä.</span>
+                </li>
+                <li class="meth-bib-item">
+                  <strong>Kahan, D. M. (2013).</strong> Ideology, motivated reasoning, and cognitive reflection. <em>Judgment and Decision Making</em>.
+                  <a class="meth-doi-link" href="https://doi.org/10.1017/s1930297500005271" target="_blank" rel="noopener noreferrer">https://doi.org/10.1017/s1930297500005271</a>
+                  <span class="meth-bib-note">Identiteettisuojattu päättely (identity-protective cognition): miksi rationaaliselta vaikuttava kieli voi silti palvella ryhmäuskollisuutta (<em>Puolueuskollinen asiantuntija</em> -lohko).</span>
+                </li>
+                <li class="meth-bib-item">
+                  <strong>Inselberg, A. &amp; Dimsdale, B. (1990).</strong> Parallel coordinates: a tool for visualizing multi-dimensional geometry. <em>IEEE Visualization</em>.
+                  <a class="meth-doi-link" href="https://doi.org/10.1109/visual.1990.146402" target="_blank" rel="noopener noreferrer">https://doi.org/10.1109/visual.1990.146402</a>
+                  <span class="meth-bib-note">Rinnakkaiskoordinaattien (Parallel Coordinates) menetelmä 5-ulotteisen episteemisen avaruuden häviöttömään 2D-visualisointiin.</span>
+                </li>
+              </ol>
+            </div>
+
+            <div class="meth-bib-group">
+              <h3 class="meth-bib-group-title">D. Vaalikoneiden teoria, kyselysuunnittelu ja psykometriikka (Osio 2 &amp; 3)</h3>
+              <ol class="meth-bib-list" start="19">
+                <li class="meth-bib-item">
+                  <strong>Garzia, D. &amp; Marschall, S. (2016).</strong> Research on Voting Advice Applications: State of the Art and Future Directions. <em>Policy &amp; Internet</em>.
+                  <a class="meth-doi-link" href="https://doi.org/10.1002/poi3.140" target="_blank" rel="noopener noreferrer">https://doi.org/10.1002/poi3.140</a>
+                  <span class="meth-bib-note">Vaalikoneiden (VAA) suunnittelun, vastaavuusalgoritmien ja validiteetin kattava tutkimuskatsaus.</span>
+                </li>
+                <li class="meth-bib-item">
+                  <strong>Germann, M., Mendez, F., Wheatley, J. &amp; Serdült, U. (2014).</strong> Spatial maps in voting advice applications: The case for dynamic scale validation. <em>Acta Politica</em>.
+                  <a class="meth-doi-link" href="https://doi.org/10.1057/ap.2014.3" target="_blank" rel="noopener noreferrer">https://doi.org/10.1057/ap.2014.3</a>
+                  <span class="meth-bib-note">Vaalikonekarttojen asteikkojen validointi ja vertailtavuus yli vaalikierrosten.</span>
+                </li>
+                <li class="meth-bib-item">
+                  <strong>Wagner, M. &amp; Ruusuvirta, O. (2012).</strong> Matching voters to parties: Voting advice applications and models of party choice. <em>Acta Politica</em>.
+                  <a class="meth-doi-link" href="https://doi.org/10.1057/ap.2011.29" target="_blank" rel="noopener noreferrer">https://doi.org/10.1057/ap.2011.29</a>
+                  <span class="meth-bib-note">Etäisyys- ja suuntamallien vertailu vaalikoneiden ehdokassuosituksissa.</span>
+                </li>
+                <li class="meth-bib-item">
+                  <strong>Rabinowitz, G. &amp; Macdonald, S. E. (1989).</strong> A Directional Theory of Issue Voting. <em>American Political Science Review</em>.
+                  <a class="meth-doi-link" href="https://doi.org/10.2307/1956436" target="_blank" rel="noopener noreferrer">https://doi.org/10.2307/1956436</a>
+                  <span class="meth-bib-note">Suunta- ja voimakkuusäänestämisen teoria kosinisamankaltaisuuden ja 6-portaisen asteikon taustalla.</span>
+                </li>
+                <li class="meth-bib-item">
+                  <strong>Saris, W. E. &amp; Gallhofer, I. N. (2007).</strong> <em>Design, Evaluation, and Analysis of Questionnaires for Survey Research</em>. Wiley.
+                  <a class="meth-doi-link" href="https://doi.org/10.1002/9780470165195" target="_blank" rel="noopener noreferrer">https://doi.org/10.1002/9780470165195</a>
+                  <span class="meth-bib-note">Kysymysmuotoilun laatuvaatimukset, polariteettitasapaino ja mittausvirheen minimointi Liberaalissa vaalikoneessa.</span>
+                </li>
+                <li class="meth-bib-item">
+                  <strong>Thomander, S. D. &amp; Krosnick, J. A. (2024).</strong> Question and Questionnaire Design. <em>Cambridge University Press</em>.
+                  <a class="meth-doi-link" href="https://doi.org/10.1017/9781009000796.017" target="_blank" rel="noopener noreferrer">https://doi.org/10.1017/9781009000796.017</a>
+                  <span class="meth-bib-note">Vastaajan satisficing-ilmiön vähentäminen trade-off-kysymyksillä, ilman keskipistettä olevalla asteikolla ja vakioiduilla jatkokysymyksillä.</span>
+                </li>
+              </ol>
+            </div>
+          </section>
+
+          <details id="meth-sources" class="disclosure-card" open>
+            <summary>Avoimet datalähteet, lisenssit ja lähdekoodirepositorio</summary>
+            <div class="disclosure-body">
+              <ul class="meth-bib-list">
+                <li class="meth-bib-item">
+                  <strong>Yle Vaalikone – Eduskuntavaalit 2023 (avoin data, CC BY 4.0):</strong>
+                  <a class="meth-doi-link" href="https://old-vaalikone.yle.fi/vaalikone/eduskuntavaalit2023/Eduskuntavaalit%202023%20vastausdata%20-%20Kaikki%20vaalipiirit%20-%20anonyymi.csv" target="_blank" rel="noopener noreferrer">Eduskuntavaalit 2023 vastausdata (CSV)</a>
+                </li>
+                <li class="meth-bib-item">
+                  <strong>Yle Vaalikone – Eduskuntavaalit 2019 (avoin arkistodata, CC BY 4.0):</strong>
+                  <a class="meth-doi-link" href="https://raw.githubusercontent.com/jennilintum/vaalikone2019.github.io/master/eduskuntavaalit2019_data.csv" target="_blank" rel="noopener noreferrer">eduskuntavaalit2019_data.csv</a>
+                </li>
+                <li class="meth-bib-item">
+                  <strong>Yle Vaalikone – Eduskuntavaalit 2015 (CC BY 4.0, Koivisto/Yle-akselit):</strong>
+                  <a class="meth-doi-link" href="https://raw.githubusercontent.com/Koivisto/vaalikonedatavisu/master/data_yle.csv" target="_blank" rel="noopener noreferrer">data_yle.csv</a>
+                </li>
+                <li class="meth-bib-item">
+                  <strong>Sovelluksen avoin lähdekoodi, laskentaputki ja yksikkötestit:</strong>
+                  <a class="meth-doi-link" href="https://github.com/juntunen-ai/helsinki-arvokartta-2023" target="_blank" rel="noopener noreferrer">https://github.com/juntunen-ai/helsinki-arvokartta-2023</a>
+                </li>
+              </ul>
             </div>
           </details>
         </div>

@@ -982,7 +982,7 @@ function bindControls() {
     renderAll();
   });
 
-  // Välilehdet (Nelikenttä 2023 | Puolueiden muutos 2015–2023 | Liberaali vaalikone | 3D Arvokuutio | Identiteetti vs. Argumentaatio)
+  // Välilehdet (Nelikenttä 2023 | Puolueiden muutos 2015–2023 | Liberaali vaalikone | 3D Arvokuutio | Identiteetti vs. Argumentaatio | Data & Menetelmät)
   const appShell = document.querySelector(".app-shell");
   const tabs = [
     document.getElementById("tab-compass"),
@@ -990,6 +990,7 @@ function bindControls() {
     document.getElementById("tab-vaalikone2"),
     document.getElementById("tab-3d"),
     document.getElementById("tab-identity"),
+    document.getElementById("tab-methods"),
   ];
   const panels = [
     document.getElementById("panel-compass"),
@@ -997,8 +998,9 @@ function bindControls() {
     document.getElementById("panel-vaalikone2"),
     document.getElementById("panel-3d"),
     document.getElementById("panel-identity"),
+    document.getElementById("panel-methods"),
   ];
-  const tabHashes = ["#nelikentta", "#muutos", "#liberaali-vaalikone", "#3d", "#identiteetti"];
+  const tabHashes = ["#nelikentta", "#muutos", "#liberaali-vaalikone", "#3d", "#identiteetti", "#menetelmat"];
 
   const activateTab = async (idx) => {
     tabs.forEach((tab, i) => {
@@ -1007,6 +1009,7 @@ function bindControls() {
       tab.tabIndex = active ? 0 : -1;
       panels[i].hidden = !active;
     });
+    tabs[idx]?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
     const isFullWidth = idx !== 0;
     appShell.classList.toggle("history-mode", isFullWidth);
     if (idx === 1) {
@@ -1021,7 +1024,7 @@ function bindControls() {
     } else if (idx === 4) {
       await ensureIdentityLoaded();
       requestAnimationFrame(() => resizeIdentityPlots());
-    } else if (els.compassPlot?.data) {
+    } else if (idx === 0 && els.compassPlot?.data) {
       requestAnimationFrame(() => window.Plotly.Plots.resize(els.compassPlot));
     }
   };
@@ -1044,6 +1047,17 @@ function bindControls() {
     });
   });
 
+  document.querySelectorAll("[data-open-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetIdx = Number(btn.getAttribute("data-open-tab"));
+      if (Number.isInteger(targetIdx) && targetIdx >= 0 && targetIdx < tabs.length) {
+        activateTab(targetIdx);
+        history.replaceState(null, "", tabHashes[targetIdx]);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+  });
+
   if (window.location.hash === "#muutos") {
     activateTab(1);
   } else if (window.location.hash === "#liberaali-vaalikone" || window.location.hash === "#vaalikone2") {
@@ -1052,6 +1066,8 @@ function bindControls() {
     activateTab(3);
   } else if (window.location.hash === "#identiteetti") {
     activateTab(4);
+  } else if (window.location.hash === "#menetelmat" || window.location.hash === "#data") {
+    activateTab(5);
   }
 
   window.addEventListener("open-candidate-2d", (ev) => {
