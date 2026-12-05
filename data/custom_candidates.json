@@ -27,95 +27,95 @@
     "answers": {
       "1": {
         "answer": 5,
-        "explanation_fi": "Suomen kokonaisveroaste on noin 43 %, ja lisäverotus heikentää tutkimusnäytön perusteella työnteon kannustimia ja investointeja pitkällä aikavälillä. Vaikka menoleikkaukset edellyttävät vaikeita priorisointeja, julkisen talouden 6–10 miljardin euron rakenteellinen sopeutus johtaa kestävämpään tulokseen, kun karsitaan ensin ydintehtävien ulkopuolisia menoja ja yritystukia."
+        "explanation_fi": "Suomen kokonaisveroaste on noin 43 %, ja lisäverotus heikentää tutkimusnäytön perusteella työllistymisen kannustimia ja investointeja pitkällä aikavälillä. Vaikka menoleikkaukset edellyttävät vaikeita priorisointeja, julkisen talouden 6–10 miljardin euron rakenteellinen sopeutus johtaa kestävämpään tulokseen, kun karsitaan ensin perustehtävien ulkopuolisia menoja ja yritystukia."
       },
       "2": {
         "answer": 1,
-        "explanation_fi": "Valtionvelan korkomenot ylittävät jo 3 miljardia euroa vuodessa, koska alijäämää on katettu pysyvällä lainanotolla. Vaikka julkisten palveluiden priorisointi herättää huolta lyhyellä aikavälillä, lisävelka johtaa lopulta suurempiin leikkauksiin myöhemmin. Kestävyys edellyttää tuottavuuden parantamista, kilpailua ja palveluiden selkeää rajaamista ydintehtäviin."
+        "explanation_fi": "Keskushallinnon velanhoitokustannukset ylittävät jo 3 mrd. € vuodessa, koska alijäämää on katettu pysyvällä lainanotolla. Vaikka verovaroin tuotettujen tehtävien priorisointi herättää huolta lyhyellä aikavälillä, lisävelka johtaa lopulta suurempiin leikkauksiin myöhemmin. Kestävyys edellyttää tuottavuuden parantamista, kilpailua ja julkishallinnon selkeää rajaamista perustehtäviin."
       },
       "3": {
         "answer": 1,
-        "explanation_fi": "Pääomatuloveron (30–34 %) kiristäminen heikentäisi Suomen pääomakannan kasvua ja nostaisi yritysten rahoituskustannuksia, koska pääoma liikkuu kansainvälisesti. Toisaalta veropohjan tulee olla neutraali ja läpinäkyvä: erilaisten poikkeusten sijaan verojärjestelmää pitää yksinkertaistaa niin, että omistajuus ja riskinotto tuottavat pitkällä aikavälillä uusia työpaikkoja ja verotuloja."
+        "explanation_fi": "Pääomatuloveron (30–34 %) korottaminen supistaisi Suomen pääomakannan kasvua ja nostaisi elinkeinoelämän rahoituskustannuksia, koska sijoitusvarallisuus liikkuu rajat ylittävästi. Toisaalta veropohjan tulee olla neutraali ja läpinäkyvä: erilaisten poikkeusten asemesta verojärjestelmää pitää yksinkertaistaa niin, että omistajuus ja riskinotto tuottavat pitkällä aikavälillä uusia työpaikkoja ja verotuloja."
       },
       "5": {
         "answer": 5,
-        "explanation_fi": "Taloustieteellisen tutkimusnäytön mukaan ansiosidonnaisen työttömyysturvan porrastaminen ja keston lyhentäminen nopeuttavat työllistymistä, koska siirtymäkannustin uuteen työhön vahvistuu. Samalla on kuitenkin huomioitava taloudellinen riski yli 55-vuotiaille työnhakijoille: porrastus edellyttää rinnalleen joustavia työmarkkinoita ja nopeampaa uudelleenkoulutusta."
+        "explanation_fi": "Taloustieteellisen tutkimusnäytön mukaan ansioturvan porrastaminen ja enimmäispituuden lyhentäminen nopeuttavat työllistymistä, koska siirtymäkannustin uuteen tehtävään vahvistuu. Toisaalta on kuitenkin huomioitava taloudellinen riski yli 55-vuotiaille työnhakijoille: porrastus edellyttää rinnalleen joustavia työmarkkinoita ja nopeampaa uudelleenkoulutusta."
       },
       "6": {
         "answer": 5,
-        "explanation_fi": "Nykyisessä etuusjärjestelmässä efektiivinen marginaalivero nousee usein 70–90 prosenttiin työn vastaanottamisen yhteydessä, jotta tukien yhteensovitus luo todellisia kannustinloukkuja. Toisaalta työttömyys ei johdu pelkästään yksilön valinnoista, joten ratkaisuna tulee yhdistää yksinkertaisempi perustili- tai negatiivisen tuloveron malli ja kevyempi työn verotus."
+        "explanation_fi": "Nykyisessä etuusjärjestelmässä efektiivinen marginaalivero nousee monesti 70–90 prosenttiin työn vastaanottamisen yhteydessä, jotta etuuksien yhteensovitus luo todellisia työllistymisesteitä. Toisaalta työttömyys ei johdu pelkästään yksilön valinnoista, joten ratkaisuna tulee yhdistää yksinkertaisempi perustili- tai negatiivisen tuloveron rakenne ja kevyempi ansiotuloverotus."
       },
       "16": {
         "answer": 4,
-        "explanation_fi": "Julkisten palveluiden yksikkökustannus kasvaa merkittävästi harvaan asutuilla alueilla, koska väestöpohja on pieni. Vaikka yhdenvertainen saavutettavuus on tärkeä tavoite, resurssit on kohdennettava vaikuttavasti digitaalisten ja liikkuvien palveluiden avulla. Samalla maaseudun elinvoimaa tulee vahvistaa uudistamalla haitallinen tukijärjestelmä viljelijälähtöiseksi ja markkinavetoiseksi elinkeinopolitiikaksi."
+        "explanation_fi": "Julkisten palveluiden yksikkökustannus kasvaa merkittävästi harvaan asutuissa kunnissa, koska väestöpohja on pieni. Vaikka yhdenvertainen saavutettavuus on tärkeä tavoite, resurssit on kohdennettava vaikuttavasti digitaalisten ja liikkuvien palveluiden avulla. Samalla maaseudun elinvoimaa tulee vahvistaa uudistamalla haitallinen tukijärjestelmä viljelijälähtöiseksi ja markkinavetoiseksi elinkeinopolitiikaksi."
       },
       "28": {
         "answer": 5,
-        "explanation_fi": "Saatavuusharkinta hidastaa rekrytointia ja aiheuttaa kasvutappioita toimialoilla, joilla kotimaista työvoimaa ei tilastojen mukaan ole riittävästi tarjolla. Vaikka työehtojen noudattaminen on varmistettava tehokkaalla jälkivalvonnalla, yrityksillä tulee olla mahdollisuus palkata osaajia EU:n ulkopuolelta sujuvasti ilman erillistä hallinnollista lupamenettelyä."
+        "explanation_fi": "Ennakkolupaharkinta hidastaa rekrytointia ja aiheuttaa kasvutappioita toimialoilla, joilla kotimaisia hakijoita ei tilastojen mukaan ole riittävästi tarjolla. Vaikka työehtojen noudattaminen on varmistettava tehokkaalla jälkivalvonnalla, työnantajien on voitava rekrytoida osaajia EU-alueen rajojen takaa sujuvasti ilman erillistä hallinnollista lupamenettelyä."
       },
       "45": {
         "answer": 1,
-        "explanation_fi": "Varhainen psykoterapeuttinen tuki nuorille aikuisille kannattaa kustannusvaikuttavuussyistä, koska pitkittynyt uupumus johtaa kalliisiin eläköitymisiin. Kategorinen nollahinta kaikille tuloista riippumatta ei kuitenkaan kohdenna rajallista julkista budjettia tehokkaimmin: tulosidonnainen palvelusetelimalli ohjaa resurssit ensisijaisesti heikommassa asemassa oleville ilman turhaa jonojen kasvua."
+        "explanation_fi": "Ennaltaehkäisevä psykoterapeuttinen tuki nuorille aikuisille kannattaa kustannusvaikuttavuussyistä, koska pitkittynyt uupumus johtaa kalliisiin työkyvyttömyyseläkkeisiin. Kategorinen nollahinta koko ikäluokalle tulotasosta piittaamatta ei kuitenkaan kohdenna rajallista verorahoitteista budjettia tehokkaimmin: tulosidonnainen palvelusetelimalli ohjaa resurssit ensisijaisesti heikommassa asemassa oleville ilman turhaa jonojen kasvua."
       },
       "46": {
         "answer": 3,
-        "explanation_fi": "Yliopistojen kansainvälinen kilpailukyky edellyttää vahvempaa rahoituspohjaa, ja lukukausimaksut voisivat tuoda lisäresursseja sekä parantaa opintojen läpäisyä. Toisaalta koulutuksen tasa-arvoinen saavutettavuus on merkittävä sosiaalisen liikkuvuuden perusta, joten mahdolliset maksut toimisivat kestävästi vain tuloperusteisesti jälkikäteen maksettavina tai lisätutkintojen kohdalla."
+        "explanation_fi": "Yliopistosektorin kansainvälinen kilpailukyky edellyttää vahvempaa tulopohjaa, ja opintomaksut voisivat tuoda lisäresursseja sekä parantaa tutkintojen läpäisyä. Toisaalta opiskelun yhdenvertainen saavutettavuus on merkittävä sosiaalisen liikkuvuuden perusta, joten mahdolliset maksut toimisivat kestävästi ainoastaan tuloperusteisesti jälkikäteen maksettavina tai lisätutkintojen kohdalla."
       },
       "48": {
         "answer": 1,
-        "explanation_fi": "Julkisen talouden alijäämässä pysyvä yleiskorotus eläkkeisiin kasvattaisi menoja sadoilla miljoonilla euroilla vuodessa ilman kohdentumista todelliseen tarpeeseen. Vaikka pienituloisten eläkeläisten ostovoimasta on huolehdittava, kestävämpi keino on keventää verotusta ja laskea asumisen sekä arjen kustannuksia kaavoitusta ja kilpailua vapauttamalla."
+        "explanation_fi": "Julkisen talouden alijäämässä pysyvä yleiskorotus eläkkeisiin kasvattaisi menoja sadoilla miljoonilla euroilla vuodessa ilman kohdentumista todelliseen tarpeeseen. Vaikka pienituloisten ikäihmisten ostovoimasta on huolehdittava, kestävämpi ratkaisu on keventää verotusta ja laskea asumisen sekä arjen kustannuksia kaavoitusta ja kilpailua vapauttamalla."
       },
       "8": {
         "answer": 5,
-        "explanation_fi": "Kansainvälinen tutkimusnäyttö esimerkiksi Kanadasta ja osasta Yhdysvaltoja osoittaa, että säädelty myynti vähentää pimeiden markkinoiden osuutta, turvaa laadunvalvonnan ja tuottaa verotuloja. Vaikka terveysriskien ehkäisy edellyttää tiukkoja ikärajoja ja hoitoon ohjausta, aikuisten yksilönvapaus ja poliisiresurssien tehokas kohdentaminen puoltavat laillista sääntelyä."
+        "explanation_fi": "Kansainvälinen tutkimusnäyttö esimerkiksi Kanadasta ja osasta Yhdysvaltoja osoittaa, että valvottu vähittäiskauppa pienentää pimeiden markkinoiden osuutta, turvaa laadunvalvonnan ja tuottaa verotuloja. Vaikka terveysriskien ehkäisy edellyttää tiukkoja ikärajoja ja hoitoon ohjausta, aikuisten yksilönvapaus ja poliisiresurssien tehokas kohdentaminen puoltavat selkeää sääntelykehystä."
       },
       "9": {
         "answer": 5,
-        "explanation_fi": "Oikeusvaltiossa julkisen vallan tulee puuttua yksilön itsemääräämisoikeuteen vain silloin, kun siitä aiheutuu konkreettista haittaa muille. Kolmannen juridisen sukupuolimerkinnän käyttöönotto edellyttää pienen tietojärjestelmäpäivityksen kerran, mutta pitkällä aikavälillä se parantaa yhdenvertaisuutta ja vähentää tarpeetonta hallinnollista kitkaa ilman haittoja muille kansalaisille."
+        "explanation_fi": "Oikeusvaltiossa julkisen koneiston tulee puuttua yksilön itsemääräämisoikeuteen ainoastaan silloin, kun siitä aiheutuu konkreettista vahinkoa toisten oikeuksille. Uudenlaisen rekisterimerkinnän lisääminen edellyttää pienen tietojärjestelmäpäivityksen kerran, mutta pitkällä aikavälillä se parantaa yhdenvertaisuutta ja vähentää tarpeetonta hallinnollista kitkaa loukkaamatta ulkopuolisia."
       },
       "11": {
         "answer": 5,
-        "explanation_fi": "Nykyinen noin 2 miljardin euron maatalouden tukijärjestelmä on markkinoiden ja ympäristön kannalta haitallinen, koska se ohjaa tuotantoa tukiehtojen eikä kuluttajakysynnän mukaan ja ylläpitää korkeita päästöjä. Tarvitsemme viljelijälähtöisen ja markkinavetoisen maatalouspolitiikan, jossa haitallinen tukijärjestelmä uudistetaan hallitulla siirtymäajalla niin, että viljelijät menestyvät kilpailukykyisellä tuotannolla."
+        "explanation_fi": "Nykyinen noin 2 miljardin euron maatalouden tukijärjestelmä on markkinoiden, ilmaston ja suomalaisten vesistöjen elinvoimalle haitallinen, koska se ohjaa tuotantoa tukiehtojen eikä kuluttajakysynnän mukaan ja ylläpitää korkeaa hiilikuormaa. Tarvitsemme viljelijälähtöisen ja markkinavetoisen maatalouspolitiikan, jossa haitallinen tukijärjestelmä uudistetaan hallitulla siirtymäajalla niin, että vesistöt ja biodiversiteetti elpyvät ja viljelijät menestyvät kilpailukykyisellä tuotannolla!"
       },
       "12": {
         "answer": 1,
-        "explanation_fi": "Kansainvälinen terveystaloustieteellinen näyttö useista Euroopan suurkaupungeista osoittaa, että terveydenhuollon ammattilaisten valvomissa tiloissa yliannostuskuolleisuus ja veriteitse tarttuvat infektiot laskevat selvästi. Vaikka yksiköiden sijoittelu edellyttää paikallisen turvallisuuden huolellista varmistamista, hoitoon ohjautumisen kasvu ja sairaalakustannusten lasku puoltavat kokeilua."
+        "explanation_fi": "Kansainvälinen terveystaloustieteellinen näyttö useista Euroopan suurkaupungeista osoittaa, että terveydenhuollon ammattilaisten valvomissa yksiköissä yliannostuskuolleisuus ja veriteitse tarttuvat infektiot laskevat selvästi. Vaikka pisteiden sijoittelu edellyttää paikallisen turvallisuuden huolellista varmistamista, päihdekuntoutukseen ohjautumisen kasvu ja sairaalakustannusten lasku puoltavat kokeilua."
       },
       "15": {
         "answer": 1,
-        "explanation_fi": "Polttoaineveron alentaminen kasvattaisi valtion alijäämää sadoilla miljoonilla euroilla ja hidastaisi liikenteen sähköistymisen kannustimia, koska haittavero on markkinaehtoisin mekanismi hinnoitella päästöjä. Toisaalta pitkien etäisyyksien kustannusvaikutus on reaalinen, joten verokevennykset tulisi kohdentaa nimenomaan työn verotukseen polttoaineveron sijaan."
+        "explanation_fi": "Polttoaineveron alentaminen kasvattaisi valtion alijäämää sadoilla miljoonilla euroilla ja hidastaisi liikenteen sähköistymisen kannustimia, koska ulkoishaittavero on markkinaehtoisin mekanismi hinnoitella hiilidioksidikuormitusta ja suojella elinympäristöämme. Samalla pitkien etäisyyksien kustannusvaikutus on reaalinen, joten verokevennykset on kohdennettava nimenomaan ansiotuloverotukseen polttoaineveron asemesta."
       },
       "18": {
         "answer": 1,
-        "explanation_fi": "Elinkeinovapaus on tärkeä lähtökohta, mutta sen reunaehto tulee vastaan tilanteessa, jossa toimintaan liittyy tutkimusnäytön perusteella merkittäviä eläinten hyvinvointihaittoja ja tautiriskejä. Koska alan kannattavuus on lisäksi pitkälti riippuvainen julkisista tuista, hallittu alasajo kohtuullisella siirtymäajalla ja omaisuudensuojaa kunnioittaen on perusteltu ratkaisu."
+        "explanation_fi": "Elinkeinovapaus on tärkeä lähtökohta, mutta sen reunaehto tulee vastaan tilanteessa, jossa toimintaan liittyy tutkimusnäytön perusteella vakavia eläinten kärsimys- ja tautiriskejä. Koska ala ei edes menesty vapailla markkinoilla ilman julkisia tukiaisia, luopuminen kohtuullisella siirtymäajalla ja omaisuudensuojaa kunnioittaen on eettisesti ja markkinataloudellisesti kestävä ratkaisu."
       },
       "21": {
         "answer": 5,
-        "explanation_fi": "Maankäyttösektorin hiilinielun pieneneminen nostaa muiden toimialojen päästövähennyskustannuksia merkittävästi, koska EU-velvoitteet on katettava muualta. Samalla metsänomistajien omaisuudensuoja on kuitenkin ehdoton periaate: hakkuiden rajoittamisen tulee tapahtua pääosin markkinaehtoisilla hiilinielukorvauksilla ja vapaaehtoisilla sopimuksilla, jotta kustannukset jakautuvat oikeudenmukaisesti."
+        "explanation_fi": "Suomen metsäluonnon ja elintärkeän hiilinielun romahtaminen on luonnolle ja taloudelle peruuttamatonta ja kestämätöntä, koska EU-velvoitteiden alijäämä nostaa muiden toimialojen päästövähennyskustannuksia sadoilla miljoonilla euroilla. Toisaalta metsänomistajien omaisuudensuoja on kuitenkin keskeinen periaate: puunkorjuun tasapainottaminen on toteutettava markkinaehtoisilla hiilinielukorvauksilla ja vapaaehtoisilla hiilimarkkinasopimuksilla, jotta kustannukset jakautuvat oikeudenmukaisesti."
       },
       "22": {
         "answer": 3,
-        "explanation_fi": "Yksilöiden arjen kulutusvalintojen yksityiskohtainen sääntely ja kiellot johtavat tehottomuuteen ja heikentävät kansalaisten valinnanvapautta. Toisaalta ympäristön ulkoishaitat on sisällytettävä hintoihin, koska muuten markkinat toimivat vääristyneesti: päästökauppa ja haittaverot ovat täsmällisempi ja neutraalimpi ohjauskeino kuin suorat kulutusrajoitukset."
+        "explanation_fi": "Yksilöiden arjen kulutusvalintojen yksityiskohtainen sääntely ja kiellot johtavat tehottomuuteen ja heikentävät kansalaisten valinnanvapautta. Toisaalta ekologiset ulkoishaitat on sisällytettävä hintoihin, koska ilmastokustannusten jättäminen hintojen ulkopuolelle vääristää markkinoita: päästökauppa ja ulkoishaittaverotus ovat täsmällisempi ja neutraalimpi ohjauskeino kuin suorat kulutusrajoitukset."
       },
       "23": {
         "answer": 5,
-        "explanation_fi": "Etelä-Suomen vanhat koskemattomat metsäekosysteemit kattavat enää alle 2 % metsämaasta, joten niiden merkitys uhanalaisten lajien elinympäristönä on poikkeuksellisen suuri. Vaikka tiukka suojelu aiheuttaa vaihtoehtoiskustannuksen hakkuutuloille, se tulee toteuttaa täysimääräisin vapaaehtoisin markkinakorvauksin yksityisen omaisuudensuojan turvaamiseksi."
+        "explanation_fi": "Etelä-Suomen korvaamattomien vanhojen ikimetsien hakkaaminen on biodiversiteetille katastrofaalista — koskemattomia metsiä on tallella enää alle 2 % metsämaasta! Vaikka tiukka suojelu aiheuttaa vaihtoehtoiskustannuksen puuntuotannolle, juuri markkinamekanismi ratkaisee tämän kestävämmin: ekologiset arvot on hinnoiteltava täysimääräisin vapaaehtoisin suojelukorvauksin ja kompensaatioilla, jotta yksityinen omaisuudensuoja ja luonnonsuojelu vetävät samaan suuntaan."
       },
       "24": {
         "answer": 4,
-        "explanation_fi": "Kunnianhimoinen ilmastopolitiikka vauhdittaa puhtaan energian ja teollisuuden investointeja, mikä voi vahvistaa Suomen vientikilpailukykyä pitkällä aikavälillä. Toisaalta edelläkävijyydellä on kipuraja: toimien on perustuttava teknologianeutraaliin päästöhinnoitteluun ja kustannustehokkaisiin keinoihin, jotta teollisuuden investoinnit eivät karkaa heikomman sääntelyn maihin."
+        "explanation_fi": "Meillä on vahva moraalinen ja taloudellinen vastuu jättää elinvoimainen ilmasto ja puhtaat luonnonympäristöt tuleville sukupolville, ja kunnianhimoinen ilmastopolitiikka vauhdittaa samalla puhtaan energian vienti-investointeja pitkällä aikavälillä. Toisaalta kärjessä kulkemisella on kipuraja: ohjauksen on perustuttava teknologianeutraaliin päästöhinnoitteluun ja kustannustehokkaisiin markkinakeinoihin, jotta teollisuuden investoinnit eivät karkaa heikomman sääntelyn maihin."
       },
       "26": {
         "answer": 1,
-        "explanation_fi": "Kiintiöpakolaisjärjestelmä kohdentaa humanitaarisen avun YK:n seulonnan kautta kaikkein haavoittuvimmassa asemassa oleville, mikä tekee siitä hallitumman mekanismin kuin spontaani turvapaikanhaku. Samalla kotoutumisen kustannukset ja työllisyysvaikutukset edellyttävät järjestelmän uudistamista niin, että työnteko ja yrittäminen ovat mahdollisia mahdollisimman nopeasti."
+        "explanation_fi": "Kiintiöpakolaisjärjestelmä kohdentaa humanitaarisen suojelun YK:n seulonnalla kaikkein haavoittuvimmille pakolaisille, mikä tekee siitä hallitumman mekanismin kuin spontaani turvapaikanhaku. Samalla kotoutumisen kustannukset ja työllisyysvaikutukset edellyttävät järjestelmän uudistamista niin, että työnteko ja yrittäminen ovat mahdollisia mahdollisimman nopeasti."
       },
       "27": {
         "answer": 5,
-        "explanation_fi": "Väestöennusteiden mukaan Suomen työikäinen väestö supistuu ja huoltosuhde heikkenee seuraavien 15 vuoden aikana merkittävästi, mikä uhkaa julkisten ydintehtävien rahoituspohjaa. Vaikka kotimaisen työllisyysasteen nostaminen on yhtä tärkeää, avoin ja nopea työperäinen maahanmuutto on välttämätön mekanismi kasvun ja verokertymän turvaamiseksi."
+        "explanation_fi": "Väestöennusteiden mukaan Suomen työikäinen väestö supistuu ja väestön vanheneminen kiristyy seuraavien 15 vuoden aikana merkittävästi, mikä uhkaa julkisten perustehtävien rahoituspohjaa. Vaikka kotimaisen työllisyysasteen nostaminen on yhtä tärkeää, avoin ja nopea kansainvälinen osaajarekrytointi on välttämätön mekanismi kasvun ja verokertymän turvaamiseksi."
       },
       "40": {
         "answer": 1,
-        "explanation_fi": "Kaksikielisyys ja vahva pohjoismainen yhteys tuottavat Suomelle taloudellista, kulttuurista ja turvallisuuspoliittista hyötyä pitkällä aikavälillä. Toisaalta kieltenopetuksen resurssit ovat rajalliset, joten ratkaisuna tulee kehittää joustavampia opetusmenetelmiä ja laajentaa muiden vieraiden kielten valinnaisuutta heikentämättä kahden kansalliskielen asemaa."
+        "explanation_fi": "Kaksikielisyys ja vahva pohjoismainen yhteys tuottavat Suomelle taloudellista, kulttuurista ja turvallisuuspoliittista hyötyä pitkällä aikavälillä. Toisaalta kieltenopetuksen resurssit ovat rajalliset, joten ratkaisuna tulee kehittää joustavampia opetusmenetelmiä ja laajentaa vieraiden kielikurssien valinnaisuutta heikentämättä kahden kansalliskielen asemaa."
       },
       "90": {
         "answer": 5,
@@ -123,27 +123,27 @@
       },
       "91": {
         "answer": 5,
-        "explanation_fi": "Sote-alalla on tilastojen mukaan kymmenien tuhansien työntekijöiden vaje seuraavan 10 vuoden aikana, ja tiukat muotovaatimukset estävät pätevien ammattilaisten rekrytoinnin. Vaikka potilasturvallisuus ja riittävä kommunikaatio ovat ehdottomia reunaehtoja, ne voidaan varmistaa joustavasti englanninkielisissä tehtävissä ja työpaikalla tapahtuvalla kielenopetuksella."
+        "explanation_fi": "Sote-alalla on tilastojen mukaan kymmenien tuhansien työntekijöiden vaje seuraavan 10 vuoden aikana, ja tiukat muotovaatimukset estävät pätevien ammattilaisten rekrytoinnin. Vaikka hoitoturvallisuus ja riittävä kommunikaatio ovat ehdottomia reunaehtoja, ne voidaan varmistaa joustavasti englanninkielisissä rooleissa ja työpaikalla tapahtuvalla kielenopetuksella."
       },
       "34": {
         "answer": 4,
-        "explanation_fi": "Kriittisten toimitusketjujen ja tietoliikenneteknologian keskittyminen yhteen autoritaariseen valtioon luo merkittävän huoltovarmuusriskin pitkällä aikavälillä. Toisaalta täysi kaupallinen eristäytyminen nostaisi yritysten kustannuksia huomattavasti, joten järkevä tasapaino on strateginen hajauttaminen ja vapaakaupan syventäminen demokraattisten kumppanimaiden kanssa."
+        "explanation_fi": "Kriittisten toimitusketjujen ja tietoliikenneteknologian keskittyminen yhteen autoritaariseen valtioon luo merkittävän huoltovarmuusriskin pitkällä aikavälillä. Toisaalta täysi kaupallinen eristäytyminen nostaisi teollisuuden hankintakustannuksia huomattavasti, joten järkevä tasapaino on strateginen hajauttaminen ja vapaakaupan syventäminen demokraattisten kumppanimaiden kanssa."
       },
       "36": {
         "answer": 4,
-        "explanation_fi": "Pohjois-Euroopan heikentynyt turvallisuustilanne ja Suomen liittoutuminen edellyttävät saaristoalueiden puolustusvalmiuden päivittämistä ajantasaisen sotilaallisen riskiarvion pohjalta. Vaikka valtiosopimuksia ja saarelaisten itsehallintoa tulee kunnioittaa, vanhojen rajoitteiden toimivuus mahdollisessa kriisissä on arvioitava avoimesti vuoropuhelussa maakuntahallinnon ja liittolaisten kesken."
+        "explanation_fi": "Pohjois-Euroopan heikentynyt geostrateginen ympäristö ja Suomen liittoutuminen edellyttävät saaristoalueiden puolustusvalmiuden päivittämistä ajantasaisen sotilaallisen riskiarvion pohjalta. Vaikka valtiosopimuksia ja saarelaisten itsehallintoa tulee kunnioittaa, vanhojen rajoitteiden toimivuus mahdollisessa kriisissä on arvioitava avoimesti vuoropuhelussa maakuntahallinnon ja liittolaisten kesken."
       },
       "39": {
         "answer": 1,
-        "explanation_fi": "Edustuksellinen demokratia ja perustuslaillinen oikeusvaltio suojaavat vähemmistöjen oikeuksia ja mahdollistavat monimutkaisten lakihankkeiden vaikutusarvioinnin ennen päätöksentekoa. Vaikka kansalaisten kuuleminen valmisteluvaiheessa on tärkeää, sitovat kansanäänestykset yksinkertaistavat laajoja kokonaisuuksia kyllä–ei-asetelmiksi, kuten Brexit-esimerkki osoitti, mikä lisää epävakautta."
+        "explanation_fi": "Parlamentaarinen edustuksellisuus ja perustuslaillinen oikeusvaltio suojaavat vähemmistöjen oikeuksia ja mahdollistavat monimutkaisten lakihankkeiden vaikutusarvioinnin ennen päätöksentekoa. Vaikka äänestäjien kuuleminen valmisteluvaiheessa on tärkeää, sitovat suorat kansankuulemiset yksinkertaistavat laajoja kokonaisuuksia kaksinapaisiksi äänestysasetelmiksi — Britannian EU-erotapaus osoitti tämän lisäävän epävakautta."
       },
       "49": {
         "answer": 5,
-        "explanation_fi": "Kansanterveystutkimusten mukaan lasten ja nuorten arkiliikunnan väheneminen aiheuttaa pitkällä aikavälillä miljardiluokan terveydenhuoltokustannuksia ja heikentää oppimiskykyä. Vaikka perustaitojen, kuten matematiikan ja lukutaidon, tuntimäärää ei tule vaarantaa, koulupäivän liikunnallistaminen ja joustava päivärakenne parantavat tutkimusnäytön perusteella sekä terveyttä että oppimistuloksia."
+        "explanation_fi": "Kansanterveystutkimukset osoittavat koululaisten ja opiskelijoiden arkiliikunnan vähenemisen aiheuttavan pitkällä aikavälillä miljardiluokan terveydenhuoltokustannuksia ja heikentävän oppimiskykyä. Vaikka perustaitojen, kuten matematiikan ja lukutaidon, tuntimäärää ei pidä vaarantaa, lukujärjestyksen liikunnallistaminen ja joustava päivärakenne parantavat tutkimusnäytön perusteella sekä terveyttä että oppimistuloksia."
       },
       "89": {
         "answer": 5,
-        "explanation_fi": "Helsingin erillisratkaisu säilyttää suoran verotus- ja rahoitusvastuun paikallisilla päättäjillä, mikä luo selkeämmän kannustimen kustannustehokkuuteen kuin erillinen maakuntahallinto. Samalla palveluiden saatavuutta ja laatua tulee kuitenkin parantaa lisäämällä yksityisten toimijoiden kilpailua, läpinäkyvää vertailutietoa ja palvelusetelien käyttöä."
+        "explanation_fi": "Pääkaupungin erillisratkaisu säilyttää suoran verotus- ja rahoitusvastuun paikallisilla päättäjillä, mikä luo selkeämmän kannustimen kustannustehokkuuteen kuin erillinen maakuntahallinto. Samalla sote-toiminnan saatavuutta ja laatua tulee kuitenkin parantaa lisäämällä yksityisten toimijoiden kilpailua, läpinäkyvää vertailutietoa ja palvelusetelien käyttöä."
       }
     },
     "qualitative_override": {
