@@ -12,8 +12,8 @@
     "age": null,
     "gender": "",
     "education": "",
-    "occupation": "2027 tavoiteprofiili (simuloitu)",
-    "political_experience": "2027 tavoiteprofiili (X=+0.88, Y=-0.90 · Premissiperustaisuus >80, Lauma <20)",
+    "occupation": "Oma 2027 ehdokasprofiili",
+    "political_experience": "Omat 2027 vaalikonevastaukset (LIB)",
     "is_incumbent": false,
     "self_reported_left_right": null,
     "self_reported_lib_cons": null,
@@ -145,21 +145,6 @@
         "answer": 5,
         "explanation_fi": "Pääkaupungin erillisratkaisu säilyttää suoran verotus- ja rahoitusvastuun paikallisilla päättäjillä, mikä luo selkeämmän kannustimen kustannustehokkuuteen kuin erillinen maakuntahallinto. Samalla sote-toiminnan saatavuutta ja laatua tulee kuitenkin parantaa lisäämällä yksityisten toimijoiden kilpailua, läpinäkyvää vertailutietoa ja palvelusetelien käyttöä."
       }
-    },
-    "qualitative_override": {
-      "x_qualitative_score": 0.9,
-      "y_qualitative_score": -0.9,
-      "helsinki_focus_themes": [
-        "Valtiontalous ja verotus",
-        "Yksilönvapaus ja yhdenvertaisuus",
-        "Markkinaehtoinen ilmastopolitiikka",
-        "Viljelijälähtöinen, markkinavetoinen maatalouspolitiikka",
-        "Työperäinen maahanmuutto"
-      ],
-      "rhetorical_style": "Analyyttinen premissiajattelija (2027 profiili)",
-      "contradictions_or_nuances": "Simuloitu 2027 tavoiteprofiili: 30 väittämän numerovastaukset ja syy–seuraus- sekä vaihtoehtoiskustannusperustelut ovat täysin linjassa keskenään (2D: X=+0.88, Y=-0.90; 5D Kaupunki/Maaseutu=+0.85).",
-      "qualitative_summary": "Harri Juntunen 2027 (LIB) sijoittuu vahvasti oikeistoliberaaliin lohkoon ja edustaa itsenäistä premissiajattelua. Kaikissa 30 vaalikoneperustelussa korostuvat tutkimusnäyttö, vaihtoehtoiskustannusten punninta, tiukka menokuri, yksilönvapaus, avoin työperäinen maahanmuutto, päästöhinnoittelu sekä haitallisen tukijärjestelmän uudistaminen viljelijälähtöiseksi ja markkinavetoiseksi maatalouspolitiikaksi.",
-      "analysis_source": "custom_profile"
     }
   }
 ]
