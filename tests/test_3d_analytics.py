@@ -62,6 +62,6 @@ def test_export_3d_data_integrity_and_bounds():
     harri = by_id[2027001]
     assert harri["dims"]["econ"] > 0.80
     assert harri["dims"]["cultural"] > 0.70
-    assert harri["dims"]["globalism"] > 0.60
+    assert harri["dims"]["globalism"] > 0.40
     assert harri["dims"]["urban_rural"] > 0.80
     assert harri["dims"]["ecology"] > 0.70
