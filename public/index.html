@@ -132,6 +132,9 @@
           <button type="button" role="tab" id="tab-3d" class="view-tab" aria-selected="false" tabindex="-1">
             3D Arvokuutio (5D)
           </button>
+          <button type="button" role="tab" id="tab-identity" class="view-tab" aria-selected="false" tabindex="-1">
+            Identiteetti vs. Argumentaatio
+          </button>
         </div>
       </header>
 
@@ -751,6 +754,170 @@
                     </tr>
                   </thead>
                   <tbody id="d3-cohesion-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div id="panel-identity" role="tabpanel" aria-labelledby="tab-identity" hidden>
+        <div class="d3-wrap">
+          <section class="v2-method-box" aria-label="Identiteetti vs. Argumentaatio metodologiakuvaus">
+            <h2 class="v2-method-title">Identiteetti vs. Argumentaatio – 5-ulotteinen episteeminen analyysi (Taso 1, 100 % toistettava)</h2>
+            <p class="v2-method-lead">
+              Tarkastelee samaa 261 Helsingin ehdokkaan aineistoa täysin <strong>ideologianeutraalisti</strong>: ei vasemmisto–oikeisto-kannan, vaan <em>miten</em> ehdokas perustelee ja valitsee kantansa — premissien ja syy–seuraus-suhteiden vai lauma-, mallivastaus- ja tunnekehyksen pohjalta.
+            </p>
+            <ul class="v2-method-list">
+              <li><strong>Premissit (0–100):</strong> Syy–seuraus-rakenteiden, vaihtoehtoiskustannusten, lukujen ja konkreettisten mekanismien tiheys kaikissa 30 perustelussa.</li>
+              <li><strong>Mallivastaus (0–100):</strong> Kysymyskohtainen TF-IDF-samankaltaisuus saman puolueen muiden ehdokkaiden teksteihin — paljastaa puolueen valmiin muistilapun toiston vs. omaperäisen ajattelun.</li>
+              <li><strong>Blokkilukitus (0–100):</strong> 30 kysymyksen etäisyys oman puolueen linjaan ja ideologiapaketin tiukkuus vs. poikkileikkaava itsenäisyys.</li>
+              <li><strong>Tunnekehystys &amp; Mustavalkoisuus (0–100):</strong> Symmetrinen me-vs-he-ryhmäretoriikan, moraalileimojen ja kategorisen ehdottomuuden tiheys yli koko poliittisen kirjon.</li>
+            </ul>
+          </section>
+
+          <section class="d3-controls-card" aria-label="Identiteettianalyysin suodattimet">
+            <div class="d3-control-row">
+              <div class="toolbar-block">
+                <label for="id-archetype-select" class="control-label">Suodata arkkityypillä:</label>
+                <select id="id-archetype-select" class="select-input compact-select">
+                  <option value="ALL" selected>Kaikki 4 arkkityyppiä</option>
+                  <option value="Itsenäinen premissiajattelija">Itsenäinen premissiajattelija</option>
+                  <option value="Puolueuskollinen asiantuntija">Puolueuskollinen asiantuntija</option>
+                  <option value="Mallivastaus- / laumavastaaja">Mallivastaus- / laumavastaaja</option>
+                  <option value="Tunne- / protestivastaaja">Tunne- / protestivastaaja</option>
+                </select>
+              </div>
+              <div class="toolbar-block d3-toggles">
+                <label class="check-option">
+                  <input id="id-only-text" type="checkbox" />
+                  <span>Vain sanallisia perusteluita kirjoittaneet</span>
+                </label>
+              </div>
+              <div class="d3-search-box">
+                <label for="id-search-input" class="control-label">Hae ehdokasta:</label>
+                <input id="id-search-input" type="search" class="text-input" placeholder="Nimi, puolue, arkkityyppi..." autocomplete="off" />
+              </div>
+            </div>
+
+            <div class="d3-filter-row">
+              <div class="d3-party-bar">
+                <span class="control-label">Puolueet:</span>
+                <div class="party-quick-actions">
+                  <button type="button" id="id-btn-major" class="link-btn">Pääpuolueet</button>
+                  <button type="button" id="id-btn-all" class="link-btn">Kaikki</button>
+                  <button type="button" id="id-btn-clear" class="link-btn">Tyhjennä</button>
+                </div>
+                <div id="id-party-pills" class="party-pills"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="metrics-grid" aria-label="Identiteettianalyysin avainluvut">
+            <div class="metric-card">
+              <div class="metric-label">Näytetyt ehdokkaat</div>
+              <div id="id-kpi-count" class="metric-value">–</div>
+              <div id="id-kpi-count-sub" class="metric-subtext"></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Vahvin premissiargumentaatio</div>
+              <div id="id-kpi-prem" class="metric-value">–</div>
+              <div id="id-kpi-prem-sub" class="metric-subtext"></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Vahvin mallivastauskopiointi</div>
+              <div id="id-kpi-tmpl" class="metric-value">–</div>
+              <div id="id-kpi-tmpl-sub" class="metric-subtext"></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Valittu ehdokas</div>
+              <div id="id-kpi-sel" class="metric-value">–</div>
+              <div id="id-kpi-sel-sub" class="metric-subtext"></div>
+            </div>
+          </section>
+
+          <div class="chart-card">
+            <div class="card-header-bar">
+              <h3 class="card-title">Episteeminen 2D-matriisi (Premissiperustaisuus vs. Identiteetti-/Laumaohjautuvuus)</h3>
+              <span class="card-hint">Pisteen koko = kirjoitettujen perustelujen määrä · Katkoviivat = kaikkien ehdokkaiden mediaani · Klikkaa pistettä</span>
+            </div>
+            <div id="id-matrix-plot" class="id-matrix-plot" aria-label="Episteeminen 2D-matriisi">
+              <div class="loading-placeholder">Ladataan Identiteetti vs. Argumentaatio -aineistoa…</div>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="card-header-bar">
+              <h3 class="card-title">5D-rinnakkaiskoordinaatisto (Parallel Coordinates – ilman 3D:tä)</h3>
+              <span class="card-hint">Vedä hiirellä pystyakselin päällä rajataksesi esim. korkean premissitason ja matalan laumakonformismin ehdokkaat</span>
+            </div>
+            <div id="id-parcoords-plot" class="id-parcoords-plot" aria-label="5D rinnakkaiskoordinaatisto">
+              <div class="loading-placeholder">Ladataan rinnakkaiskoordinaatistoa…</div>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="card-header-bar">
+              <h3 class="card-title">Puolueiden 5D-profiililämpökartta (keskiarvot 0–100)</h3>
+              <span class="card-hint">Vertailee puoluekulttuurien eroja kaikilla 5 episteemisellä ja identiteettiakselilla</span>
+            </div>
+            <div id="id-heatmap-plot" class="id-heatmap-plot" aria-label="Puolueiden 5D-lämpökartta">
+              <div class="loading-placeholder">Ladataan lämpökarttaa…</div>
+            </div>
+          </div>
+
+          <section class="d3-inspector-card" aria-labelledby="id-insp-heading">
+            <div class="d3-inspector-top">
+              <div>
+                <h2 id="id-insp-heading" class="section-heading">Todistepohjainen 5D-ehdokaskortti</h2>
+                <div id="id-insp-name" class="d3-insp-name">–</div>
+                <div id="id-insp-meta" class="d3-insp-meta"></div>
+              </div>
+              <div class="d3-select-wrap">
+                <label for="id-candidate-select" class="control-label">Valitse ehdokas:</label>
+                <select id="id-candidate-select" class="select-input"></select>
+              </div>
+            </div>
+
+            <div id="id-insp-scores" class="d3-dim-grid"></div>
+            <div class="d3-insp-actions">
+              <button type="button" id="id-open-2d-btn" class="v2-btn v2-btn-primary">
+                Avaa ehdokkaan kaikki perustelut →
+              </button>
+            </div>
+
+            <div class="d3-inspector-grid">
+              <div class="d3-radar-col">
+                <h3 class="sub-heading">5-akselinen argumentaatiotutka vs. oman puolueen keskiarvo</h3>
+                <div id="id-radar-plot" class="d3-radar-plot" aria-label="5-akselinen argumentaatiotutka"></div>
+              </div>
+              <div class="d3-neighbors-col">
+                <h3 class="sub-heading">Konkreettiset tekstitodisteet ja mallivastausvertailu</h3>
+                <div id="id-evidence-box" class="id-evidence-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <details class="disclosure-card">
+            <summary>Puolueiden 5D-keskiarvot taulukkona (0–100)</summary>
+            <div class="disclosure-body">
+              <div tabindex="0" role="region" aria-label="Puolueiden identiteetti- ja argumentaatiotaulukko" class="table-wrapper">
+                <table class="summary-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Lyhenne</th>
+                      <th scope="col">Puolue</th>
+                      <th scope="col" class="num">Ehdokkaita</th>
+                      <th scope="col" class="num">Premissit</th>
+                      <th scope="col" class="num">Mallivastaus</th>
+                      <th scope="col" class="num">Blokkilukitus</th>
+                      <th scope="col" class="num">Tunnekehystys</th>
+                      <th scope="col" class="num">Mustavalkoisuus</th>
+                      <th scope="col" class="num">Premissiperustaisuus (X)</th>
+                      <th scope="col" class="num">Lauma/Identiteetti (Y)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="id-party-tbody"></tbody>
                 </table>
               </div>
             </div>

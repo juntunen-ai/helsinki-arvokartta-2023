@@ -1916,3 +1916,69 @@ input[type="range"]:disabled {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==================== Identiteetti vs. Argumentaatio (5D, ei 3D) ==================== */
+.id-matrix-plot {
+  width: 100%;
+  min-height: 580px;
+}
+
+.id-parcoords-plot {
+  width: 100%;
+  min-height: 410px;
+}
+
+.id-heatmap-plot {
+  width: 100%;
+  min-height: 360px;
+}
+
+.id-evidence-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.id-ev-box {
+  background: var(--gray-bg);
+  border: 1px solid var(--gray-border);
+  border-left: 5px solid var(--gray-line);
+  border-radius: var(--radius);
+  padding: 0.8rem 0.95rem;
+}
+
+.id-ev-box.premise {
+  background: var(--white);
+  border-left-color: var(--yellow-primary);
+}
+
+.id-ev-box.affective {
+  background: var(--gray-bg);
+  border-left-color: var(--black);
+}
+
+.id-ev-box.template-high {
+  background: var(--yellow-bright);
+  border: 2px solid var(--black);
+}
+
+.id-ev-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--black);
+  margin-bottom: 0.35rem;
+}
+
+.id-ev-text {
+  margin: 0 0 0.4rem;
+  font-size: 0.86rem;
+  font-weight: 400;
+  color: var(--text-body);
+  white-space: pre-line;
+  line-height: 1.48;
+}
+
+.id-ev-box.template-high .id-ev-text {
+  color: var(--black);
+  font-weight: 500;
+}

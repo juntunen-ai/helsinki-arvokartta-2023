@@ -1,6 +1,7 @@
 import { ensureHistoryLoaded, resizeHistoryPlots } from "/history.js";
 import { ensureVaalikone2Loaded, resizeVaalikone2Plots } from "/vaalikone2.js";
 import { ensure3DLoaded, resize3DPlots } from "/explorer3d.js";
+import { ensureIdentityLoaded, resizeIdentityPlots } from "/identity.js";
 
 const LIKERT_LABELS = {
   1: "1 – Täysin eri mieltä",
@@ -981,21 +982,23 @@ function bindControls() {
     renderAll();
   });
 
-  // Välilehdet (Nelikenttä 2023 | Puolueiden muutos 2015–2023 | Liberaali vaalikone | 3D Arvokuutio)
+  // Välilehdet (Nelikenttä 2023 | Puolueiden muutos 2015–2023 | Liberaali vaalikone | 3D Arvokuutio | Identiteetti vs. Argumentaatio)
   const appShell = document.querySelector(".app-shell");
   const tabs = [
     document.getElementById("tab-compass"),
     document.getElementById("tab-history"),
     document.getElementById("tab-vaalikone2"),
     document.getElementById("tab-3d"),
+    document.getElementById("tab-identity"),
   ];
   const panels = [
     document.getElementById("panel-compass"),
     document.getElementById("panel-history"),
     document.getElementById("panel-vaalikone2"),
     document.getElementById("panel-3d"),
+    document.getElementById("panel-identity"),
   ];
-  const tabHashes = ["#nelikentta", "#muutos", "#liberaali-vaalikone", "#3d"];
+  const tabHashes = ["#nelikentta", "#muutos", "#liberaali-vaalikone", "#3d", "#identiteetti"];
 
   const activateTab = async (idx) => {
     tabs.forEach((tab, i) => {
@@ -1015,6 +1018,9 @@ function bindControls() {
     } else if (idx === 3) {
       await ensure3DLoaded();
       requestAnimationFrame(() => resize3DPlots());
+    } else if (idx === 4) {
+      await ensureIdentityLoaded();
+      requestAnimationFrame(() => resizeIdentityPlots());
     } else if (els.compassPlot?.data) {
       requestAnimationFrame(() => window.Plotly.Plots.resize(els.compassPlot));
     }
@@ -1044,6 +1050,8 @@ function bindControls() {
     activateTab(2);
   } else if (window.location.hash === "#3d") {
     activateTab(3);
+  } else if (window.location.hash === "#identiteetti") {
+    activateTab(4);
   }
 
   window.addEventListener("open-candidate-2d", (ev) => {
